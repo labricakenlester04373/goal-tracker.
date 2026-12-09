@@ -269,6 +269,9 @@ ol.steps{margin:6px 0 0;padding-left:20px;font-size:14px}ol.steps li{margin:4px 
 .cards.ten .card{padding:8px 6px}.cards.ten .card .n{font-size:13px}
 #evolve .es{width:200px;height:200px;position:relative}
 #evolve .es>*{position:absolute;inset:0;width:100%;height:100%}
+#evolve .es img,#evolve .es svg{width:100%;height:100%;object-fit:contain;display:block}
+.comp img{max-width:170px;max-height:170px}
+.ov .xbtn{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);background:rgba(22,28,46,.8);font-size:20px;z-index:2}
 #evolve .old{animation:evOld 2.6s steps(1,end) forwards}
 #evolve .new{opacity:0;animation:evNew 2.6s forwards}
 #evolve .ef{pointer-events:none;border-radius:50%;background:radial-gradient(#fff,rgba(255,255,255,0) 70%);opacity:0;animation:evF 2.6s forwards;inset:-40px}
@@ -288,8 +291,8 @@ ol.steps{margin:6px 0 0;padding-left:20px;font-size:14px}ol.steps li{margin:4px 
 </nav>
 <div class="toast" id="toast"></div>
 <div class="ov" id="wishOv" aria-live="polite"><button class="xbtn" id="wX" aria-label="Close">✕</button><div class="trail"><i></i></div><div class="flash"></div><h3 id="wTitle" class="late">Your wish is answered</h3><div class="cards" id="wCards"></div><button class="btn late2" id="wOk">Continue</button></div>
-<div class="ov" id="evolve" aria-live="polite"><h3 id="evT">What?</h3><div class="es"><div class="ef"></div><div class="old" id="evOld"></div><div class="new" id="evNew"></div></div><p id="evP" style="margin:0"></p><button class="btn" id="evOk">Continue</button></div>
-<div class="ov" id="rankOv"><h3>Rank up</h3><div class="big" id="rankBig">2</div><p id="rankP" style="margin:0">Your adventure grows. +100 ✦</p><button class="btn" id="rankOk">Continue</button></div>
+<div class="ov" id="evolve" aria-live="polite"><button class="xbtn" id="evX" aria-label="Close">✕</button><h3 id="evT">What?</h3><div class="es"><div class="ef"></div><div class="old" id="evOld"></div><div class="new" id="evNew"></div></div><p id="evP" style="margin:0"></p><button class="btn" id="evOk">Continue</button></div>
+<div class="ov" id="rankOv"><button class="xbtn" id="rkX" aria-label="Close">✕</button><h3>Rank up</h3><div class="big" id="rankBig">2</div><p id="rankP" style="margin:0">Your adventure grows. +100 ✦</p><button class="btn" id="rankOk">Continue</button></div>
 <div class="ov" id="alarm" role="alertdialog" aria-labelledby="alName" style="background:radial-gradient(circle at 50% 40%,#5a3a10,#1a1206 75%)"><div class="big" id="alTime"></div><h3 id="alName"></h3><p style="margin:0">Your quest awaits.</p><div class="stack"><button class="btn" id="alFocus">Start focus</button><button class="btn" id="alDone">Mark done</button><button class="btn dark" id="alSnooze">Snooze 10 min</button></div></div>
 <div class="ov" id="focus" role="dialog" aria-labelledby="fcName"><h3 id="fcName" style="color:#d8d2c8"></h3><div class="big" id="fcLeft"></div><p style="max-width:300px;margin:0">Phone face down. The timer keeps counting while it's locked, and the quest completes when time is up.</p><div class="stack"><button class="btn" id="fcDone">I finished early</button><button class="btn" id="fcStop">Cancel</button></div></div>
 <div class="dlg" id="dlg"><div class="panel"><p id="dlgMsg"></p><div class="rowb"><button class="btn" id="dlgOk">Yes</button><button class="btn dark" id="dlgNo">Cancel</button></div></div></div>
@@ -417,13 +420,13 @@ const LINES=[['You can do it. One quest at a time.','I believe in you.'],['Let�
 $('#comp').onclick=()=>{const c=$('#comp');c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');const f=frac(TODAY),i=f==1?3:f>=.5?2:f>0?1:0,b=$('#bubble');b.textContent=LINES[i][Math.random()*2|0];b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),2600)};
 function checkEvolve(){const st=cStage(strongStreak());if(S.cstage===undefined){S.cstage=st;save();return}if(st>S.cstage){const f=S.cstage;S.cstage=st;save();showEvolve(f,st)}else if(st<S.cstage){S.cstage=st;save()}}
 function showEvolve(from,to){$('#evOld').innerHTML=compVisual(from);$('#evNew').innerHTML=compVisual(to);$('#evT').textContent='What? '+compName()+' is evolving!';$('#evP').textContent='';const ov=$('#evolve');ov.querySelectorAll('.old,.new,.ef').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});ov.classList.add('on');setTimeout(()=>{$('#evT').textContent=compName()+' became '+stageName(to)+'!';$('#evP').textContent=to<3?'Keep your streak going to evolve again.':'Final form reached.'},2600);try{arm();beep();setTimeout(beep,2400)}catch(_){}}
-$('#evOk').onclick=()=>$('#evolve').classList.remove('on');
+$('#evOk').onclick=$('#evX').onclick=()=>$('#evolve').classList.remove('on');
 
 /* ---------- HUD and rank ---------- */
 function renderHUD(){const t=totals(),r=rankOf(t.xp);$('#rankN').textContent=r.r;$('#xpT').textContent=fmtN(r.left)+' / '+fmtN(r.need)+' XP';$('#xpB').style.width=Math.min(100,r.left/r.need*100)+'%';$('#stoneN').textContent=fmtN(Math.max(0,t.stones));
   if(S.rankSeen==null){S.rankSeen=r.r;save()}else if(r.r>S.rankSeen){const gained=r.r-S.rankSeen;S.rankBonus=(S.rankBonus||0)+gained;S.rankSeen=r.r;save();$('#rankBig').textContent=r.r;$('#rankP').textContent='Your adventure grows. +'+(gained*100)+' ✦';$('#rankOv').classList.add('on');renderHUDOnly()}else if(r.r<S.rankSeen){S.rankSeen=r.r;save()}}
 function renderHUDOnly(){const t=totals();$('#stoneN').textContent=fmtN(Math.max(0,t.stones))}
-$('#rankOk').onclick=()=>$('#rankOv').classList.remove('on');
+$('#rankOk').onclick=$('#rkX').onclick=()=>$('#rankOv').classList.remove('on');
 
 /* ---------- quests ---------- */
 let day=TODAY;
@@ -521,8 +524,15 @@ $('#pool').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=f
 $('#compMode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;S.comp=b.dataset.m;save();renderSet();renderComp()});
 $('#cName').addEventListener('input',e=>{CR.name=e.target.value.trim();saveCR();renderComp()});
 $('#cSlots').addEventListener('change',e=>{const inp=e.target.closest('input[data-i]');if(!inp||!inp.files[0])return;const i=+inp.dataset.i,u=URL.createObjectURL(inp.files[0]),im=new Image();
-  im.onload=()=>{const mx=Math.max(im.width,im.height),k=mx>320?320/mx:1,c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.imageSmoothingEnabled=mx>640;x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const old=CR.img[i];CR.img[i]=c.toDataURL('image/png');if(!saveCR())CR.img[i]=old;renderSet();renderComp()};
+  im.onload=()=>{const mx=Math.max(im.width,im.height),k=mx>320?320/mx:1,c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.imageSmoothingEnabled=mx>640;x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);try{clearBg(x,c.width,c.height)}catch(_){}const old=CR.img[i];CR.img[i]=c.toDataURL('image/png');if(!saveCR())CR.img[i]=old;renderSet();renderComp()};
   im.onerror=()=>toast('Could not open that picture');im.src=u});
+function clearBg(x,w,h){const d=x.getImageData(0,0,w,h),a=d.data,at=(i,j)=>(j*w+i)*4;
+  const cs=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]].map(([i,j])=>at(i,j)),b=[0,1,2].map(k=>cs.reduce((s,p)=>s+a[p+k],0)/4);
+  if(cs.some(p=>a[p+3]<10))return;if(!cs.every(p=>Math.abs(a[p]-b[0])+Math.abs(a[p+1]-b[1])+Math.abs(a[p+2]-b[2])<60))return;
+  const seen=new Uint8Array(w*h),st=[];for(let i=0;i<w;i++){st.push(i,0,i,h-1)}for(let j=0;j<h;j++){st.push(0,j,w-1,j)}
+  const near=p=>Math.abs(a[p]-b[0])+Math.abs(a[p+1]-b[1])+Math.abs(a[p+2]-b[2])<70;
+  while(st.length){const j=st.pop(),i=st.pop(),k=j*w+i;if(i<0||j<0||i>=w||j>=h||seen[k])continue;seen[k]=1;const p=k*4;if(!near(p))continue;a[p+3]=0;st.push(i+1,j,i-1,j,i,j+1,i,j-1)}
+  x.putImageData(d,0,0)}
 $('#cTest').onclick=()=>{const cur=cStage(strongStreak());showEvolve(cur<3?cur:2,cur<3?cur+1:3)};
 $('#stGoal').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>0){S.screenGoal=v;save();renderAll()}});
 $('#motionBtn').onclick=()=>{S.motion=S.motion===false;save();renderSet();skyStart()};
