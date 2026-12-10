@@ -173,6 +173,7 @@ h2{font-size:19px;margin:0 0 8px}
   <div class="cnt2 serif" id="cnt2"></div>
   <p class="cap" id="cap"></p>
   <div class="card now" id="now"><div class="lbl" id="nowLbl">Now</div><div class="nm-big" id="nowName"></div><div class="sub" id="nowSub"></div><div class="cue" id="nowCue"></div><div class="btns" id="nowBtns"></div></div>
+  <div class="card" id="qf"><div class="lbl">Focus session</div><div class="seg" id="qfLen"><button data-m="25">25 min</button><button data-m="50">50 min</button><button data-m="90">90 min</button><button data-m="120">2 h</button></div><label class="small muted" style="display:block;margin-top:10px">For<select id="qfFor" style="margin-top:4px"></select></label><div class="btns"><button class="btn solid" id="qfGo">Start focus</button></div></div>
   <div id="nudges"></div>
   <div class="card" id="routCard" hidden><div class="lbl">Routines</div><div id="routList"></div></div>
   <div class="card"><div class="lbl">Today</div><p class="small muted" id="restBanner" style="margin:8px 0 0" hidden></p><ul class="list" id="list"></ul><details class="later" id="laterBox" hidden><summary id="laterSum"></summary><ul class="list" id="later"></ul></details></div>
@@ -224,7 +225,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" style="text-align:center;margin:18px 0 0">Version 23 · Focus and control</p>
+  <p class="small muted" style="text-align:center;margin:18px 0 0">Version 24 · Focus anytime</p>
 </section>
 </main>
 
@@ -314,7 +315,8 @@ function frame(now){const dt=last?Math.min(.1,(now-last)/1000):.016;last=now;fla
   gl.uniform3fv(U.C0,col[0]);gl.uniform3fv(U.C1,col[1]);gl.uniform3fv(U.C2,col[2]);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 function loop(now){raf=requestAnimationFrame(loop);frame(now)}
 size();
-return{size,start(){if(!raf){last=0;raf=requestAnimationFrame(loop)}},stop(){cancelAnimationFrame(raf);raf=0},still(){frame(performance.now())},
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0},false);
+return{size,lost(){return gl.isContextLost()||!cv.width||!cv.isConnected},start(){if(!raf){last=0;raf=requestAnimationFrame(loop)}},stop(){cancelAnimationFrame(raf);raf=0},still(){frame(performance.now())},
   grow(v,now){tg=Math.max(0,Math.min(1,v));if(now)g=tg},flare(v){flare=Math.min(1.5,flare+(v||1))},color(name){tcol=PAL[name]||PAL.orange;col=col.map(r=>r.slice())},look(x,y){tlook=[x,y]},names:Object.keys(PAL)}
 }
 </script>
@@ -392,7 +394,7 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!Array.isArray(S.habits)){S={habits:[],log:{},notes:{}};importInto(S,SEED)}
 const DEF=[['wake','04:00',0],['detox','04:15',60],['study','05:30',180],['water','07:00',0],['quizlet','19:30',30],['sleep','22:30',0]];
 if(!S.v2){for(const h of S.habits){const m=DEF.find(([k])=>h.name.toLowerCase().includes(k));if(m&&h.time===undefined){h.time=m[1];h.mins=m[2]}}S.v2=1}
-S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.seenRev=S.seenRev||{};
+S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.qf=S.qf||{m:25,id:'free'};S.seenRev=S.seenRev||{};
 if(S.focus&&!S.focus.pe){const o=S.focus;S.focus={id:o.id,mins:Math.max(1,Math.round((o.end-(o.start||o.end-15e5))/6e4)),phase:'work',work:0,round:1,leaves:0,away:0,t0:o.start||Date.now(),ps:o.start||Date.now(),pe:o.end}}if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto';
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
@@ -468,7 +470,11 @@ function rowHTML(x,pop){const dn=isDone(TODAY,x.id),pt=isPart(TODAY,x.id),meta=[
 $('#restBtns').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;if(b.dataset.r=='undo'){delete S.rest[TODAY];save();renderToday()}else ask('Use this week’s rest day today? Nothing will be due today, and tomorrow starts fresh.',()=>{S.rest[TODAY]=1;save();renderToday();toast('Rest day. Recharge.')})});
 const EN=['Drained','Low','Okay','Good','Great'];
 $('#energy').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const v=+b.dataset.e;if(S.energy[TODAY]==v)delete S.energy[TODAY];else S.energy[TODAY]=v;save();renderExtras()});
-function renderExtras(){$('#energy').innerHTML=EN.map((t,i)=>'<button data-e="'+(i+1)+'" class="'+(S.energy[TODAY]==i+1?'on':'')+'" aria-label="Energy '+(i+1)+', '+t+'"><b>'+(i+1)+'</b>'+t+'</button>').join('');
+function renderQF(){document.querySelectorAll('#qfLen button').forEach(b=>b.classList.toggle('on',+b.dataset.m==S.qf.m));const sel=$('#qfFor');if(document.activeElement!=sel){sel.innerHTML='<option value="free">Just focus</option>'+S.habits.map(h=>'<option value="'+esc(h.id)+'">'+esc(h.name)+'</option>').join('');sel.value=S.habits.some(h=>h.id==S.qf.id)?S.qf.id:'free'}$('#qf').hidden=!!S.focus}
+$('#qfLen').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;S.qf.m=+b.dataset.m;save();renderQF()});
+$('#qfFor').addEventListener('change',e=>{S.qf.id=e.target.value;save()});
+$('#qfGo').onclick=()=>{const h=getH(S.qf.id)||getH('free');startFocus(h,S.qf.m)};
+function renderExtras(){renderQF();$('#energy').innerHTML=EN.map((t,i)=>'<button data-e="'+(i+1)+'" class="'+(S.energy[TODAY]==i+1?'on':'')+'" aria-label="Energy '+(i+1)+', '+t+'"><b>'+(i+1)+'</b>'+t+'</button>').join('');
   $('#goalCard').hidden=!S.goals.length;$('#goalList').innerHTML=S.goals.map(goalHTML).join('');renderRoutines();renderNudges()}
 /* goals */
 function goalProg(g){const since=g.from||'0000',all=!g.ids||!g.ids.length;let v=0;if(g.type=='hours'){for(const x of S.sessions)if(x.d>=since&&(all||g.ids.includes(x.id)))v+=x.mins;return Math.round(v/6)/10}for(const d in S.log)if(d>=since)for(const id of S.log[d])if(all||g.ids.includes(id))v++;return v}
@@ -543,7 +549,7 @@ function energyInsight(){const ds=Object.keys(S.energy).filter(d=>d>=addDays(TOD
 function renderFocusStats(){const tot=d=>S.sessions.filter(x=>x.d==d).reduce((a,x)=>a+x.mins,0),mon=monOf(TODAY);let wk=0;for(let i=0;i<7;i++)wk+=tot(addDays(mon,i));
   const last=[6,5,4,3,2,1,0].map(i=>addDays(TODAY,-i)),vals=last.map(tot),mx=Math.max(30,...vals),f=m=>m>=60?(Math.round(m/6)/10)+' h':m+' m';
   const by={};for(const x of S.sessions)if(x.d>=mon){by[x.id]=(by[x.id]||0)+x.mins}
-  $('#fstats').innerHTML='<div class="stat"><div><b>'+f(tot(TODAY))+'</b><span>today</span></div><div><b>'+f(wk)+'</b><span>this week</span></div><div><b>'+f(S.sessions.reduce((a,x)=>a+x.mins,0))+'</b><span>all time</span></div></div><div class="fbars">'+last.map((d,i)=>'<div class="'+(d==TODAY?'today':'')+'"><i style="height:'+Math.round(vals[i]/mx*70)+'px"></i>'+'SMTWTFS'[parse(d).getDay()]+'</div>').join('')+'</div>'+Object.keys(by).map(id=>{const h=S.habits.find(x=>x.id==id);return h?'<div class="hrow"><div class="top">'+esc(h.name)+'<span>'+f(by[id])+' this week</span></div></div>':''}).join('')}
+  $('#fstats').innerHTML='<div class="stat"><div><b>'+f(tot(TODAY))+'</b><span>today</span></div><div><b>'+f(wk)+'</b><span>this week</span></div><div><b>'+f(S.sessions.reduce((a,x)=>a+x.mins,0))+'</b><span>all time</span></div></div><div class="fbars">'+last.map((d,i)=>'<div class="'+(d==TODAY?'today':'')+'"><i style="height:'+Math.round(vals[i]/mx*70)+'px"></i>'+'SMTWTFS'[parse(d).getDay()]+'</div>').join('')+'</div>'+Object.keys(by).map(id=>{const h=getH(id);return h?'<div class="hrow"><div class="top">'+esc(h.name)+'<span>'+f(by[id])+' this week</span></div></div>':''}).join('')}
 
 /* ---------- settings ---------- */
 let pending=null;
@@ -618,7 +624,7 @@ $('#alDone').onclick=()=>{const h=alarmH;closeAlarm();if(h)markDone(h.id)};
 $('#alSnooze').onclick=()=>{const h=alarmH;closeAlarm();if(h){snooze[h.id]=nowMin()+10;toast('I’ll remind you in 10 minutes')}};
 $('#alFocus').onclick=()=>{const h=alarmH;closeAlarm();if(h)startFocus(h)};
 let wakeL=null;async function wakeLock(on){try{if(on&&'wakeLock' in navigator){if(!wakeL||wakeL.released)wakeL=await navigator.wakeLock.request('screen')}else if(!on&&wakeL){await wakeL.release();wakeL=null}}catch(_){}}
-const FFIRE=(()=>{try{return FlameSpirit($('#ffire'))}catch(_){return null}})();
+let FFIRE=(()=>{try{return FlameSpirit($('#ffire'))}catch(_){return null}})();
 let SND=null;function stopSound(){if(SND){SND.stop();SND=null}}
 function sound(kind){stopSound();if(!kind||kind=='none')return;arm();if(!ac)return;try{
   const len=2*ac.sampleRate,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;if(kind=='rain')d[i]=w;else{l=(l+.02*w)/1.02;d[i]=l*3.5}}
@@ -628,10 +634,11 @@ function sound(kind){stopSound();if(!kind||kind=='none')return;arm();if(!ac)retu
   if(kind!='noise')iv=setInterval(()=>{const n=kind=='fire'?(Math.random()<.55?1:0):(Math.random()*3|0);for(let k=0;k<n;k++){const t=ac.currentTime+Math.random()*.15,b=ac.createBufferSource(),bf=ac.createBiquadFilter(),gg=ac.createGain();b.buffer=buf;bf.type='bandpass';bf.frequency.value=kind=='fire'?1500+Math.random()*2800:2500+Math.random()*3500;bf.Q.value=kind=='fire'?1.5:5;gg.gain.setValueAtTime(kind=='fire'?.25+Math.random()*.45:.05+Math.random()*.06,t);gg.gain.exponentialRampToValueAtTime(.0001,t+(kind=='fire'?.025+Math.random()*.07:.02));b.connect(bf).connect(gg).connect(ac.destination);b.start(t,Math.random()*1.5,.12)}},kind=='fire'?170:90);
   SND={stop(){clearInterval(iv);try{src.stop()}catch(_){}}}}catch(_){}}
 $('#snd').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;S.sound=b.dataset.s;save();sound(S.sound);document.querySelectorAll('#snd button').forEach(x=>x.classList.toggle('on',x==b))});
+const getH=id=>id=='free'?{id:'free',name:'Focus session',mins:S.qf.m}:S.habits.find(x=>x.id==id);
 const roundLen=f=>Math.min(S.pomo.on?S.pomo.work:f.mins,f.mins-f.work/6e4)*6e4;
-function startFocus(h){const now=Date.now(),f={id:h.id,mins:h.mins||25,phase:'work',work:0,round:1,leaves:0,away:0,t0:now,ps:now};f.pe=now+roundLen(f);S.focus=f;save();arm();wakeLock(true);showFocus();renderToday();fireRun();sound(S.sound)}
+function startFocus(h,mins){const now=Date.now(),f={id:h.id,mins:mins||h.mins||25,phase:'work',work:0,round:1,leaves:0,away:0,t0:now,ps:now};f.pe=now+roundLen(f);S.focus=f;save();arm();wakeLock(true);showFocus();renderToday();fireRun();sound(S.sound)}
 const workNow=f=>f.work+(f.phase=='work'?Math.max(0,Math.min(Date.now(),f.pe)-f.ps):0);
-function showFocus(){const f=S.focus,h=f&&S.habits.find(x=>x.id==f.id);if(!h){$('#focus').classList.remove('on');return}$('#fcName').textContent=h.name;$('#fcCue').textContent=h.cue||'';$('#focus').classList.add('on');document.querySelectorAll('#snd button').forEach(b=>b.classList.toggle('on',b.dataset.s==S.sound));if(FFIRE){FFIRE.size();FFIRE.color(S.fireColor||'orange');if(motionOn())FFIRE.start();else FFIRE.still()}focusTick()}
+function showFocus(){relight();const f=S.focus,h=f&&getH(f.id);if(!h){$('#focus').classList.remove('on');return}$('#fcName').textContent=h.name;$('#fcCue').textContent=h.cue||'';$('#focus').classList.add('on');document.querySelectorAll('#snd button').forEach(b=>b.classList.toggle('on',b.dataset.s==S.sound));if(FFIRE){FFIRE.size();FFIRE.color(S.fireColor||'orange');if(motionOn())FFIRE.start();else FFIRE.still()}focusTick()}
 function focusTick(){const f=S.focus;if(!f)return;const now=Date.now();
   if(now>=f.pe){if(f.phase=='work'){f.work+=f.pe-f.ps;if(f.work>=f.mins*6e4-1e3){endFocus(true);ring(true);setTimeout(()=>ring(false),8000);return}f.phase='break';f.ps=now;f.pe=now+S.pomo.brk*6e4;bell();toast('Round done. Take a short break.')}else{f.phase='work';f.round++;f.ps=now;f.pe=now+roundLen(f);bell();toast('Break over. Round '+f.round+'.')}save()}
   const left=Math.max(0,f.pe-now),sec=Math.ceil(left/1000),wn=workNow(f),prog=Math.min(1,wn/(f.mins*6e4)),rounds=S.pomo.on&&f.mins>S.pomo.work?Math.ceil(f.mins/S.pomo.work):1;
@@ -644,7 +651,7 @@ $('#fcSkip').onclick=()=>{if(S.focus&&S.focus.phase=='break'){S.focus.pe=Date.no
 function endFocus(done){const f=S.focus;if(!f)return;const wn=workNow(f),mins=Math.round(wn/6e4);delete S.focus;if(mins>=1)S.sessions.push({d:TODAY,id:f.id,mins,left:f.leaves||0,away:f.away||0,full:!!done,at:f.t0});save();
   $('#focus').classList.remove('on');wakeLock(false);stopSound();if(FFIRE)FFIRE.stop();setTimeout(fireRun,50);
   const stayed=wn>0?Math.max(0,Math.round(100-(f.away*1000)/(wn+f.away*1000)*100)):100;
-  if(done){markDone(f.id,true);setTimeout(()=>info('Focus complete: '+(mins>=1?fmtM(mins):'under a minute')+' focused. '+(f.leaves?'You left the app '+f.leaves+(f.leaves==1?' time':' times')+', and stayed '+stayed+'% of the time.':'You never left the app. Excellent.')),S.run?0:400)}else{renderToday();if(mins>=1)toast(fmtM(mins)+' of focus saved.')}
+  if(done){if(f.id!='free')markDone(f.id,true);else renderToday();setTimeout(()=>info('Focus complete: '+(mins>=1?fmtM(mins):'under a minute')+' focused. '+(f.leaves?'You left the app '+f.leaves+(f.leaves==1?' time':' times')+', and stayed '+stayed+'% of the time.':'You never left the app. Excellent.')),S.run?0:400)}else{renderToday();if(mins>=1)toast(fmtM(mins)+' of focus saved.')}
   goalCheck();if(S.run){const r=S.run;setTimeout(()=>runOpen(r.rid,done?r.idx+1:r.idx),done?300:200)}}
 $('#fcDone').onclick=()=>endFocus(true);$('#fcStop').onclick=()=>ask('Stop this focus session? The minutes so far are saved.',()=>endFocus(false));
 document.addEventListener('visibilitychange',()=>{const f=S.focus;if(!f)return;if(document.hidden){if(f.phase=='work'&&!f.hid){f.hid=Date.now();f.leaves=(f.leaves||0)+1;save()}}else if(f.hid){const a=Math.round((Date.now()-f.hid)/1000);f.away=(f.away||0)+a;delete f.hid;save();wakeLock(true);if(a>=2)toast('Welcome back. You were away '+(a>=60?Math.round(a/60)+' min':a+' s')+'.')}});
@@ -657,7 +664,8 @@ function tick(){const d=new Date();if(ymd(d)!=TODAY){location.reload();return}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastMin=-1;tick()}});
 
 /* ---------- living flame ---------- */
-const FIRE=(()=>{try{return FlameSpirit($('#fire'))}catch(_){return null}})();
+let FIRE=(()=>{try{return FlameSpirit($('#fire'))}catch(_){return null}})();
+function relight(){try{if(FIRE&&FIRE.lost()&&$('#fire').clientWidth){FIRE.stop();const o=$('#fire'),n=o.cloneNode(false);o.replaceWith(n);FIRE=FlameSpirit(n);fireOn=false;fireFirst=true;if(FIRE){FIRE.color(S.fireColor||'orange');FIRE._c=S.fireColor}}}catch(_){}try{if(FFIRE&&FFIRE.lost()&&$('#ffire').clientWidth){FFIRE.stop();const o=$('#ffire'),n=o.cloneNode(false);o.replaceWith(n);FFIRE=FlameSpirit(n)}}catch(_){}}
 const FC=[['orange','Orange',1,'#F07A1E'],['blue','Blue',3,'#2F7BEA'],['purple','Purple',7,'#A54BE8'],['green','Green',14,'#36C24A'],['white','White',21,'#E6ECFA']];
 const daysLit=()=>Object.keys(S.log).filter(d=>d<=TODAY&&showed(d)).length;
 const fireStage=n=>n>=21?'Inferno':n>=14?'Blaze':n>=7?'Flame':n>=3?'Little flame':'Ember';
@@ -671,8 +679,8 @@ function renderFireSet(){const n=daysLit();$('#fireInfo').textContent=fireStage(
 $('#swatches').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b||b.disabled)return;S.fireColor=b.dataset.c;save();fireUpdate();renderFireSet();if(FIRE)(glowFlare(),FIRE).flare(.8)});
 $('#ringw').addEventListener('click',()=>{if(!FIRE)return;const u=unlocked(),i=u.findIndex(c=>c[0]==S.fireColor);(glowFlare(),FIRE).flare(1);if(u.length>1){const c=u[(i+1)%u.length];S.fireColor=c[0];save();fireUpdate();toast(c[1]+' flame')}else toast('Keep showing up to unlock new colours')});
 let fireOn=false;
-function fireRun(){if(!FIRE)return;const want=$('#v-today').classList.contains('on')&&!document.hidden&&!S.focus&&motionOn();if(want&&!fireOn){FIRE.start();fireOn=true}else if(!want&&fireOn){FIRE.stop();fireOn=false}if(!want)FIRE.still()}
-document.addEventListener('visibilitychange',fireRun);addEventListener('resize',()=>{if(FIRE){FIRE.size();if(!fireOn)FIRE.still()}});
+function fireRun(){relight();if(!FIRE)return;const want=$('#v-today').classList.contains('on')&&!document.hidden&&!S.focus&&motionOn();if(want&&!fireOn){FIRE.start();fireOn=true}else if(!want&&fireOn){FIRE.stop();fireOn=false}if(!want)FIRE.still()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){fireFirst=true;fireUpdate()}fireRun()});addEventListener('pageshow',()=>{relight();fireRun()});addEventListener('resize',()=>{if(FIRE){FIRE.size();if(!fireOn)FIRE.still()}});
 /* ---------- burn to ash ---------- */
 const BC=document.createElement('canvas');BC.id='burn';BC.setAttribute('aria-hidden','true');document.body.appendChild(BC);const bx=BC.getContext('2d');let BW=0,BH=0;
 function bsize(){const k=Math.min(2,devicePixelRatio||1);BW=innerWidth;BH=innerHeight;BC.width=BW*k;BC.height=BH*k;bx.setTransform(k,0,0,k,0,0)}bsize();addEventListener('resize',bsize);
