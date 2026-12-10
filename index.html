@@ -268,7 +268,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 36 · Notifications and instant sync</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 37 · Flame recovers after leaving the app</p>
 </section>
 </main>
 
@@ -831,7 +831,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastMin=-
 
 /* ---------- living flame ---------- */
 let FIRE=(()=>{try{return FlameSpirit($('#fire'))}catch(_){return null}})();
-function relight(){try{if(FIRE&&FIRE.lost()&&$('#fire').clientWidth){FIRE.stop();const o=$('#fire'),n=o.cloneNode(false);o.replaceWith(n);FIRE=FlameSpirit(n);fireOn=false;fireFirst=true;if(FIRE){FIRE.color(S.fireColor||'orange');FIRE._c=S.fireColor}}}catch(_){}try{if(FFIRE&&FFIRE.lost()&&$('#ffire').clientWidth){FFIRE.stop();const o=$('#ffire'),n=o.cloneNode(false);o.replaceWith(n);FFIRE=FlameSpirit(n)}}catch(_){}}
+let hidAt=0,forceLight=false;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>1500)forceLight=true},true);
+function dropGL(c){try{const g=c.getContext('webgl')||c.getContext('experimental-webgl');const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(_){}}
+function relight(){const force=forceLight;forceLight=false;try{if((!FIRE||force||FIRE.lost())&&$('#fire').clientWidth){if(FIRE)FIRE.stop();const o=$('#fire');dropGL(o);const n=o.cloneNode(false);o.replaceWith(n);FIRE=FlameSpirit(n);fireOn=false;fireFirst=true;if(FIRE){FIRE.color(S.fireColor||'orange');FIRE._c=S.fireColor}}}catch(_){}try{if((FFIRE&&(force||FFIRE.lost())||!FFIRE)&&$('#ffire').clientWidth){if(FFIRE)FFIRE.stop();const o=$('#ffire');dropGL(o);const n=o.cloneNode(false);o.replaceWith(n);FFIRE=FlameSpirit(n)}}catch(_){}}
 const FC=[['orange','Orange',1,'#F07A1E'],['blue','Blue',3,'#2F7BEA'],['purple','Purple',7,'#A54BE8'],['green','Green',14,'#36C24A'],['white','White',21,'#E6ECFA']];
 const daysLit=()=>Object.keys(S.log).filter(d=>d<=TODAY&&showed(d)).length;
 const fireStage=n=>n>=21?'Inferno':n>=14?'Blaze':n>=7?'Flame':n>=3?'Little flame':'Ember';
