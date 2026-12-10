@@ -184,7 +184,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn" id="exportBtn">Export backup</button><label class="btn file">Import CSV<input type="file" id="importIn" accept=".csv,text/csv,text/plain"></label><button class="btn quiet" id="resetBtn">Erase all</button></div>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" style="text-align:center;margin:18px 0 0">Version 19 · Smooth burn</p>
+  <p class="small muted" style="text-align:center;margin:18px 0 0">Version 20 · Clean burn</p>
 </section>
 </main>
 
@@ -500,27 +500,43 @@ const BURNS=[],ASH=[];let braf=0,blast=0;
 const vh=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)},vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let f=x-i,g=y-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const a=vh(i,j),b=vh(i+1,j),c=vh(i,j+1),d=vh(i+1,j+1);return a+(b-a)*f+(c-a)*g+(a-b-c+d)*f*g},
   fbm2=(x,y)=>{let v=0,a=.5;for(let o=0;o<4;o++){v+=a*vn(x,y);x=x*2.03+1.7;y=y*2.03+9.2;a*=.5}return v};
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function snap(el){const r=el.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(r.width*k));c.height=Math.max(1,Math.ceil(r.height*k));const x=c.getContext('2d');x.scale(k,k);x.translate(-r.left,-r.top);
+  const px=v=>parseFloat(v)||0,rr=(a,b,w,h,rad)=>{x.beginPath();if(x.roundRect&&rad>0)x.roundRect(a,b,w,h,rad);else x.rect(a,b,w,h)},clear=c2=>!c2||c2=='transparent'||/rgba\([^)]*,\s*0\)$/.test(c2);
+  for(const e of[el,...el.querySelectorAll('*')]){if(e.closest('svg'))continue;const cs=getComputedStyle(e);if(cs.visibility=='hidden'||cs.display=='none'||px(cs.opacity)===0&&cs.opacity!=='')continue;const b=e.getBoundingClientRect();if(!b.width||!b.height)continue;const rad=Math.min(px(cs.borderTopLeftRadius),b.height/2,b.width/2);
+    if(!clear(cs.backgroundColor)){x.fillStyle=cs.backgroundColor;rr(b.left,b.top,b.width,b.height,rad);x.fill()}
+    const bt=px(cs.borderTopWidth),bb=px(cs.borderBottomWidth),bl=px(cs.borderLeftWidth),br=px(cs.borderRightWidth);
+    if(bt>0&&bt==bb&&bt==bl&&bt==br&&cs.borderTopStyle!='none'){x.strokeStyle=cs.borderTopColor;x.lineWidth=bt;rr(b.left+bt/2,b.top+bt/2,b.width-bt,b.height-bt,Math.max(0,rad-bt/2));x.stroke()}
+    else{const side=(w,col,x1,y1,x2,y2)=>{if(w>0){x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke()}};if(cs.borderBottomStyle!='none')side(bb,cs.borderBottomColor,b.left,b.bottom-bb/2,b.right,b.bottom-bb/2);if(cs.borderTopStyle!='none')side(bt,cs.borderTopColor,b.left,b.top+bt/2,b.right,b.top+bt/2)}}
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const raw=n.nodeValue;if(!raw.trim())continue;const pe=n.parentElement;if(!pe||pe.closest('svg'))continue;const cs=getComputedStyle(pe);if(cs.visibility=='hidden')continue;const rg=document.createRange();rg.selectNodeContents(n);const rects=[...rg.getClientRects()].filter(q=>q.width>0);if(!rects.length)continue;
+    x.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;x.fillStyle=cs.color;x.textBaseline='middle';try{x.letterSpacing=cs.letterSpacing=='normal'?'0px':cs.letterSpacing}catch(_){}
+    let t=raw.replace(/\s+/g,' ').trim();if(cs.textTransform=='uppercase')t=t.toUpperCase();
+    if(rects.length==1)x.fillText(t,rects[0].left,rects[0].top+rects[0].height/2);else{const ws=t.split(' ');let wi=0;for(const q of rects){let line='';while(wi<ws.length){const tl=line?line+' '+ws[wi]:ws[wi];if(line&&x.measureText(tl).width>q.width+2)break;line=tl;wi++}x.fillText(line,q.left,q.top+q.height/2)}}}
+  return c}
 function burnEl(el,x,y,done){if(!el||S.motion===false){done&&done();return}const r=el.getBoundingClientRect(),k=1.5,w=Math.max(4,Math.ceil(r.width/k)),h=Math.max(4,Math.ceil(r.height/k)),N=new Float32Array(w*h),sx=Math.random()*50,sy=Math.random()*50;let mn=9,mx=-9;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=fbm2(i*k/52+sx,j*k/52+sy)*.72+(i/w)*.28;N[j*w+i]=v;if(v<mn)mn=v;if(v>mx)mx=v}for(let q=0;q<N.length;q++)N[q]=(N[q]-mn)/(mx-mn);
-  const night=document.documentElement.classList.contains('night'),pap=night?[28,27,25]:[243,239,231],cardc=night?[38,36,33]:[250,247,240],bg=el.classList.contains('card')?pap:cardc;
-  const bc=document.createElement('canvas'),gc=document.createElement('canvas');bc.width=gc.width=w;bc.height=gc.height=h;const bctx=bc.getContext('2d'),gctx=gc.getContext('2d');
-  el.style.pointerEvents='none';BURNS.push({el,w,h,N,bg,bc,bctx,bimg:bctx.createImageData(w,h),gc,gctx,gimg:gctx.createImageData(w,h),t0:performance.now(),dur:2300,done});if(!braf){blast=0;braf=requestAnimationFrame(bloop)}}
+  let shot=null;try{shot=snap(el)}catch(_){}if(!shot){done&&done();return}
+  const off=document.createElement('canvas');off.width=shot.width;off.height=shot.height;
+  const mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x2=c.getContext('2d');return{c,x:x2,img:x2.createImageData(w,h)}};
+  el.style.pointerEvents='none';el.style.visibility='hidden';
+  BURNS.push({el,w,h,N,shot,off,ox:off.getContext('2d'),H:mk(),C:mk(),G:mk(),t0:performance.now(),dur:2300,done});if(!braf){blast=0;braf=requestAnimationFrame(bloop)}}
 const RES=[];
 function tongue(px,py,H,w,dx,dy,col,al){bx.globalAlpha=al;bx.fillStyle=col;bx.beginPath();bx.moveTo(px-dy*w,py+dx*w);bx.quadraticCurveTo(px+dx*H*.55-dy*w*.9,py+dy*H*.55+dx*w*.9,px+dx*H,py+dy*H);bx.quadraticCurveTo(px+dx*H*.55+dy*w*.9,py+dy*H*.55-dx*w*.9,px+dy*w,py-dx*w);bx.fill()}
 function bloop(now){const dt=blast?Math.min(3,(now-blast)/16.7):1;blast=now;bx.clearRect(0,0,BW,BH);const night=document.documentElement.classList.contains('night'),P=BPAL[S.fireColor]||BPAL.orange,c0=hex(P[0]),c1=hex(P[1]),c2=hex(P[2]),ch=night?[24,12,6]:[62,32,14];
   bx.globalCompositeOperation=night?'lighter':'source-over';
   for(let i=RES.length-1;i>=0;i--){const f=RES[i];f.life-=f.dec*dt;if(f.life<=0){RES.splice(i,1);continue}const fl=.6+.4*Math.sin(now/60+f.ph),H=f.h*f.life*fl;tongue(f.x,f.y,H*1.15,f.w*f.life,.12,-1,P[0],.7*f.life);tongue(f.x,f.y,H*.8,f.w*.75*f.life,.1,-1,P[1],.85*f.life);bx.globalAlpha=.85*f.life;bx.fillStyle=P[2];bx.beginPath();bx.ellipse(f.x,f.y-H*.18,f.w*.4*f.life,H*.18+.5,0,0,6.283);bx.fill()}
-  for(let i=BURNS.length-1;i>=0;i--){const b=BURNS[i],r=b.el.getBoundingClientRect(),p=Math.min(1,(now-b.t0)/b.dur),T=-.06+(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2)*1.16,B=b.bimg.data,Gd=b.gimg.data,sxk=r.width/b.w,syk=r.height/b.h,bg=b.bg;let spawn=0;
+  for(let i=BURNS.length-1;i>=0;i--){const b=BURNS[i],r=b.el.getBoundingClientRect(),p=Math.min(1,(now-b.t0)/b.dur),T=-.06+(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2)*1.16,HD=b.H.img.data,CD=b.C.img.data,GD=b.G.img.data,sxk=r.width/b.w,syk=r.height/b.h;let spawn=0;
     for(let q=0;q<b.N.length;q++){const d=b.N[q]-T,o=q*4;
-      const gone=Math.min(1,Math.max(0,-d/.012)),ch=d>0&&d<.07?Math.pow(1-d/.07,1.6)*.85:0;
-      B[o]=bg[0]*gone+ (night?18:52)*(1-gone);B[o+1]=bg[1]*gone+(night?10:28)*(1-gone);B[o+2]=bg[2]*gone+(night?5:12)*(1-gone);B[o+3]=Math.min(255,(gone+ch*(1-gone))*255);
-      const e=d>=0?Math.max(0,1-d/.022):Math.max(0,1+d/.06)*.65;
-      if(e>0){const m=Math.min(1,e*1.25),cA=m>.6?c1:c0,cB=m>.6?c2:c1,u=m>.6?(m-.6)/.4:m/.6;Gd[o]=cA[0]+(cB[0]-cA[0])*u;Gd[o+1]=cA[1]+(cB[1]-cA[1])*u;Gd[o+2]=cA[2]+(cB[2]-cA[2])*u;Gd[o+3]=Math.pow(e,1.3)*255;
+      HD[o+3]=Math.min(255,Math.max(0,-d/.014)*255);
+      const ch=d>-.01&&d<.07?Math.pow(Math.max(0,1-Math.max(d,0)/.07),1.6)*.9:0;CD[o]=night?20:46;CD[o+1]=night?11:24;CD[o+2]=night?6:10;CD[o+3]=ch*255;
+      const e=d>=0?Math.max(0,1-d/.024):Math.max(0,1+d/.06)*.6;
+      if(e>0){const m=Math.min(1,e*1.25),cA=m>.6?c1:c0,cB=m>.6?c2:c1,u=m>.6?(m-.6)/.4:m/.6;GD[o]=cA[0]+(cB[0]-cA[0])*u;GD[o+1]=cA[1]+(cB[1]-cA[1])*u;GD[o+2]=cA[2]+(cB[2]-cA[2])*u;GD[o+3]=Math.pow(e,1.4)*255;
         if(e>.85&&d>=0&&Math.random()<.003*dt&&spawn<8){spawn++;const px=r.left+(q%b.w+.5)*sxk,py=r.top+(Math.floor(q/b.w)+.5)*syk;if(Math.random()<.45)RES.push({x:px,y:py,h:7+Math.random()*12,w:2+Math.random()*2,life:1,dec:.03+Math.random()*.03,ph:Math.random()*9});ASH.push({x:px,y:py,vx:(Math.random()-.5)*.6,vy:-(.3+Math.random()*.9),life:1,sz:1.3+Math.random()*2.4,rot:Math.random()*6,vr:(Math.random()-.5)*.2,em:Math.random()<.5})}}
-      else Gd[o+3]=0}
-    b.bctx.putImageData(b.bimg,0,0);b.gctx.putImageData(b.gimg,0,0);
-    bx.save();bx.globalCompositeOperation='source-over';bx.imageSmoothingEnabled=true;if(bx.imageSmoothingQuality)bx.imageSmoothingQuality='high';bx.globalAlpha=1;bx.drawImage(b.bc,r.left,r.top,r.width,r.height);
-    bx.globalCompositeOperation=night?'lighter':'source-over';bx.drawImage(b.gc,r.left,r.top,r.width,r.height);bx.shadowColor=P[1];bx.shadowBlur=14;bx.globalAlpha=.7;bx.drawImage(b.gc,r.left,r.top,r.width,r.height);bx.restore();
+      else GD[o+3]=0}
+    b.H.x.putImageData(b.H.img,0,0);b.C.x.putImageData(b.C.img,0,0);b.G.x.putImageData(b.G.img,0,0);
+    const ox=b.ox,OW=b.off.width,OH=b.off.height;ox.globalCompositeOperation='copy';ox.globalAlpha=1;ox.drawImage(b.shot,0,0);ox.imageSmoothingEnabled=true;try{ox.imageSmoothingQuality='high'}catch(_){}
+    ox.globalCompositeOperation='source-atop';ox.drawImage(b.C.c,0,0,OW,OH);ox.globalCompositeOperation='destination-out';ox.drawImage(b.H.c,0,0,OW,OH);
+    bx.save();bx.globalCompositeOperation='source-over';bx.imageSmoothingEnabled=true;try{bx.imageSmoothingQuality='high'}catch(_){}bx.globalAlpha=1;bx.drawImage(b.off,r.left,r.top,r.width,r.height);
+    bx.globalCompositeOperation=night?'lighter':'source-over';bx.drawImage(b.G.c,r.left,r.top,r.width,r.height);bx.shadowColor=P[1];bx.shadowBlur=14;bx.globalAlpha=.7;bx.drawImage(b.G.c,r.left,r.top,r.width,r.height);bx.restore();
     if(p>=1){b.el.style.visibility='hidden';BURNS.splice(i,1);const el=b.el,cb=b.done;setTimeout(()=>{el.style.webkitMaskImage=el.style.maskImage='';el.style.visibility='';el.style.pointerEvents='';el.classList.add('reborn');setTimeout(()=>el.classList.remove('reborn'),700);cb&&cb()},260)}}
   bx.globalCompositeOperation='source-over';
   for(let i=ASH.length-1;i>=0;i--){const a=ASH[i];a.life-=.012*dt;a.vy+=(a.life<.5?.012:-.004)*dt;a.vx+=Math.sin(now/300+i)*.01*dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.rot+=a.vr*dt;if(a.life<=0){ASH.splice(i,1);continue}
