@@ -101,7 +101,7 @@ h2{font-size:19px;margin:0 0 8px}
 .past b{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .mrow{border-bottom:1px solid var(--line);padding:12px 0}.mrow:last-child{border:0}
 .mtop{display:flex;gap:8px}.mtop button{width:38px;flex:none;border:1px solid var(--line);border-radius:10px;color:var(--ink2)}
-.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}.opts label{display:block;min-width:0}.opts input,.opts select{display:block;min-width:0;max-width:100%;width:100%;height:44px;margin-top:4px;box-sizing:border-box;text-align:left}.opts input[type=time]{-webkit-appearance:none;appearance:none}.opts input::-webkit-date-and-time-value{text-align:left}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}.opts label{display:block;min-width:0}.opts input,.opts select{display:block;min-width:0;max-width:100%;width:100%;height:44px;margin-top:4px;box-sizing:border-box;text-align:left}.opts input[type=time],.opts input[type=date]{-webkit-appearance:none;appearance:none;min-height:44px;box-sizing:border-box;max-width:100%;min-width:0}.opts input::-webkit-date-and-time-value{text-align:left}.opts input::-webkit-date-and-time-value{text-align:left}
 #burn{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}.reborn{animation:fade .6s ease}
 .opts label{font-size:12px;color:var(--mute)}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:8px}
@@ -143,7 +143,7 @@ body.nfon #burn{z-index:70}
 @keyframes nfPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
 
 .tdadd{display:flex;gap:8px;margin-top:12px}.tdadd input{flex:1;min-width:0}
-.tdopt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}.tdopt label{font-size:12px;color:var(--mute)}.tdopt input{width:100%;margin-top:3px}
+.tdopt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}.tdopt label{font-size:12px;color:var(--mute)}.tdopt label{display:block;min-width:0}.tdopt input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-top:3px;-webkit-appearance:none;appearance:none;min-height:44px;text-align:left}.tdopt input::-webkit-date-and-time-value{text-align:left}
 .tdfoot{display:flex;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
 .row.todo .tx .n{cursor:text}.row.todo .tx .t.over{color:var(--seal)}
 .row .tdx{flex:none;width:30px;height:30px;border-radius:50%;color:var(--mute);font-size:15px;opacity:.6}
@@ -294,7 +294,7 @@ body.nfon #burn{z-index:70}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 49 · To-do list</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 50 · To-do day and time boxes fit</p>
 </section>
 </main>
 
