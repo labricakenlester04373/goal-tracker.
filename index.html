@@ -107,6 +107,7 @@ h2{font-size:19px;margin:0 0 8px}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:8px}
 .seg button{flex:1;border-radius:999px;padding:7px;font-size:14px;color:var(--ink2)}
 .seg button.on{background:var(--ink);color:var(--paper)}
+.setseg{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:5;background:var(--paper);margin:10px 0 14px;box-shadow:0 6px 14px -8px rgba(0,0,0,.18)}.setseg button{padding:8px 4px;font-size:13.5px;white-space:nowrap}
 .steps{padding-left:20px;margin:8px 0 0;font-size:14px;color:var(--ink2)}.steps li{margin:6px 0}
 .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink2);width:56px}.sw i{width:36px;height:36px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px var(--line)}.sw.on i{border-color:var(--ink)}.sw.lock{opacity:.4}
 .wmprev{display:flex;gap:14px;align-items:center;margin-top:10px}
@@ -199,43 +200,44 @@ h2{font-size:19px;margin:0 0 8px}
 
 <section class="view" id="v-set">
   <h1>Settings</h1>
-  <div class="card"><h2>Habits</h2><div id="mList"></div>
+  <div class="seg setseg" id="setSeg"><button data-p="habits">Habits</button><button data-p="plans">Goals</button><button data-p="focus">Focus</button><button data-p="app">App</button></div>
+  <div class="card" data-pane="habits"><h2>Habits</h2><div id="mList"></div>
     <form id="addForm" class="strow" style="margin-top:12px"><input id="newHabit" maxlength="60" placeholder="Add a habit" style="max-width:none"><button class="btn solid" style="flex:none">Add</button></form></div>
-  <div class="card"><h2>Routines</h2><p class="small muted" style="margin:0">Chain habits into one routine, like a morning routine. Tap Start on the Today screen and it walks you through each step.</p><div id="rList" style="margin-top:8px"></div>
+  <div class="card" data-pane="plans"><h2>Routines</h2><p class="small muted" style="margin:0">Chain habits into one routine, like a morning routine. Tap Start on the Today screen and it walks you through each step.</p><div id="rList" style="margin-top:8px"></div>
     <form id="rAdd" class="strow" style="margin-top:12px"><input id="rName" maxlength="40" placeholder="Morning routine" style="max-width:none"><button class="btn solid" style="flex:none">Add</button></form></div>
-  <div class="card"><h2>Big goals</h2><p class="small muted" style="margin:0">Link habits to something bigger. Progress counts from the day you add the goal.</p><div id="gList" style="margin-top:8px"></div>
+  <div class="card" data-pane="plans"><h2>Big goals</h2><p class="small muted" style="margin:0">Link habits to something bigger. Progress counts from the day you add the goal.</p><div id="gList" style="margin-top:8px"></div>
     <form id="gForm" style="margin-top:12px"><input id="gName" maxlength="50" placeholder="Pass the board exam"><div class="opts"><label>Measure<select id="gType"><option value="hours">Focus hours</option><option value="times">Times done</option></select></label><label>Target<input id="gTarget" type="number" min="1" max="10000" inputmode="numeric" placeholder="300"></label></div>
     <label class="small muted" style="display:block;margin-top:8px">Finish by (optional)<input id="gDue" type="date" style="margin-top:4px"></label><div class="small muted" style="margin-top:8px">Counts these habits (none ticked counts all)</div><div id="gHabits"></div><p class="small" id="gErr" style="color:var(--seal);margin:6px 0 0" hidden></p><div class="btns"><button class="btn solid">Add goal</button></div></form></div>
-  <div class="card"><h2>Focus</h2>
+  <div class="card" data-pane="focus"><h2>Focus</h2>
     <div class="lbl">Pomodoro rounds</div><div class="seg" id="pomoSeg"><button data-p="1">On</button><button data-p="0">Off</button></div>
     <div class="opts"><label>Work<select id="pWork"><option>25</option><option>30</option><option>45</option><option>50</option></select></label><label>Break<select id="pBrk"><option>5</option><option>10</option><option>15</option></select></label></div>
     <p class="small muted" style="margin:8px 0 0">Longer sessions are split into rounds (minutes) with a short break between. The screen stays on during focus, and leaving the app is counted.</p>
     <div class="lbl" style="margin-top:14px">Lock-in reminder</div><div class="seg" id="lockSeg"><button data-l="1">Show</button><button data-l="0">Hide</button></div>
     <div class="lbl" style="margin-top:14px">Focus sound</div><div class="seg" id="sndSeg"><button data-s="none">Quiet</button><button data-s="rain">Rain</button><button data-s="fire">Fire</button><button data-s="noise">Noise</button></div></div>
-  <div class="card"><h2>Look</h2>
+  <div class="card" data-pane="app"><h2>Look</h2>
     <div class="lbl">Paper</div><div class="seg" id="themeSeg"><button data-t="auto">Auto</button><button data-t="paper">Day</button><button data-t="night">Night</button></div>
     <p class="small muted" style="margin:6px 0 0">Auto switches to night ink from 7 PM to 5 AM.</p>
     <div class="lbl" style="margin-top:14px">Movement (flame and mist)</div><div class="seg" id="motionSeg"><button data-m="1">On</button><button data-m="0">Off</button></div>
   </div>
-  <div class="card"><h2>Your flame</h2><p class="small muted" style="margin:0">It grows on every day you finish at least one habit, and unlocks a new colour as it grows. Tap the flame on the Today screen to switch colours.</p>
+  <div class="card" data-pane="app"><h2>Your flame</h2><p class="small muted" style="margin:0">It grows on every day you finish at least one habit, and unlocks a new colour as it grows. Tap the flame on the Today screen to switch colours.</p>
     <p id="fireInfo" style="margin:12px 0 4px"></p><div class="swatches" id="swatches"></div></div>
-  <div class="card"><h2>Screen time</h2>
+  <div class="card" data-pane="app"><h2>Screen time</h2>
     <label class="small muted">Daily goal in hours<input type="number" id="stGoal" min="0.5" max="16" step="0.5" inputmode="decimal" style="margin-top:6px"></label>
     <p class="small" style="margin:12px 0 0">This app can't block other apps, but Apple's Screen Time can:</p>
     <ol class="steps"><li>Settings → Screen Time → App Limits: limit Social and Games, for example 1 hour a day.</li><li>Screen Time → Downtime: 10:30 PM to 4:00 AM.</li><li>Turn on Share Across Devices so your iPad follows the same limits.</li><li>Ask someone you trust to set a Screen Time passcode.</li><li>Shortcuts → Automation → App → pick TikTok or Instagram → Is Opened → Open URL with this app's link, so your habits show up first.</li></ol></div>
-  <div class="card" id="syncCard"><h2>Sync between devices</h2>
+  <div class="card" data-pane="app" id="syncCard"><h2>Sync between devices</h2>
     <p class="small" id="syncStatus" style="margin:0;color:var(--ink2)"></p>
     <div id="syncSetup"><ol class="steps"><li>Tap <b>Get a sync key</b>. GitHub opens with the key already set up. Sign in if asked, set <b>Expiration</b> to <b>No expiration</b>, then scroll down and tap <b>Generate token</b>.</li><li>Copy the key (it starts with <b>ghp_</b>), come back here, paste it below and tap <b>Connect</b>.</li><li>Do the same on your other device. Both use the same private sync file in your GitHub account.</li></ol>
       <div class="btns"><a class="btn" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Goal%20Tracker%20sync" target="_blank" rel="noopener">Get a sync key</a></div>
       <div class="strow" style="margin-top:10px"><input id="syncTok" type="password" placeholder="ghp_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sync key" style="max-width:none"><button class="btn solid" id="syncGo" style="flex:none">Connect</button></div>
       <p class="small" id="syncErr" style="color:var(--seal);margin:6px 0 0" hidden></p></div>
     <div class="btns" id="syncOn" hidden><button class="btn" id="syncNowBtn">Sync now</button><button class="btn quiet" id="syncOff">Disconnect</button></div></div>
-  <div class="card"><h2>Alarms and backup</h2>
+  <div class="card" data-pane="app"><h2>Alarms and backup</h2>
     <p class="small muted" style="margin:0">Alarms here chime only while the app is open. For alarms when your phone is locked, add your habit times to Calendar.</p>
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" style="text-align:center;margin:18px 0 0">Version 28 · Sync between devices</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 29 · Settings in sections</p>
 </section>
 </main>
 
@@ -813,7 +815,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SY.token)
 setInterval(()=>{if(SY.token&&!document.hidden)syncNow()},45000);setInterval(()=>{if($('#v-set').classList.contains('on'))syncStatus()},15000);
 
 /* ---------- views ---------- */
-const R={today:()=>renderToday(),journal:()=>{renderJournal();fireRun()},set:()=>{renderSet();fireRun()}};
+let setP='habits';try{setP=localStorage.getItem('goalTracker.setPane')||'habits'}catch(_){}
+function setPane(p){setP=p;try{localStorage.setItem('goalTracker.setPane',p)}catch(_){}document.querySelectorAll('#v-set [data-pane]').forEach(x=>x.hidden=x.dataset.pane!=p);document.querySelectorAll('#setSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p==p))}
+$('#setSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;setPane(b.dataset.p);window.scrollTo(0,0)});
+const R={today:()=>renderToday(),journal:()=>{renderJournal();fireRun()},set:()=>{renderSet();setPane(setP);fireRun()}};
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));R[v]();window.scrollTo(0,0)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 applyTheme();renderToday();if(S.focus)showFocus();fireRun();if(SY.token)setTimeout(syncNow,800);setInterval(tick,1000);tick();
