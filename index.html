@@ -130,6 +130,17 @@ h2{font-size:19px;margin:0 0 8px}
 .ev .cd{flex:none;font-size:12.5px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}.ev .cd.hot{border-color:var(--seal);color:var(--seal)}
 /*evd*/#subDlg .steps li{margin-bottom:4px}.linkb{color:var(--seal);font-size:inherit;padding:0;text-decoration:underline}
 .cal button .evd.soon{background:transparent;box-shadow:inset 0 0 0 1px var(--seal)}.cal button .evd{position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--seal);z-index:1}
+
+body.nfon #burn{z-index:70}
+#nf{background:radial-gradient(ellipse at 50% 38%,rgba(255,120,40,.16),transparent 60%),var(--paper)}
+.nfwrap{position:relative;width:min(92vw,440px);padding-top:250px}
+#nfFire{position:absolute;left:50%;top:-40px;width:300px;height:380px;margin-left:-150px;pointer-events:none}
+.nfglow{position:absolute;left:50%;top:40px;width:360px;height:360px;margin-left:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,50,.35),rgba(255,90,20,.08) 45%,transparent 70%);animation:nfPulse 2.4s ease-in-out infinite;pointer-events:none}
+.nfcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;text-align:center;animation:nfIn 1.8s cubic-bezier(.2,.8,.2,1) both}
+.nfcard .aname{animation:nfText 2.2s ease-out both}
+@keyframes nfIn{0%{opacity:0;transform:translateY(40px) scale(.92);filter:blur(10px) brightness(1.8)}45%{opacity:1;filter:blur(2px) brightness(1.4)}100%{opacity:1;transform:none;filter:none}}
+@keyframes nfText{0%{color:#fff3c4;text-shadow:0 0 18px #ff8a2a,0 0 40px #ff5a14}60%{text-shadow:0 0 10px rgba(255,138,42,.7)}100%{text-shadow:none}}
+@keyframes nfPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
 .setseg{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:5;background:var(--paper);margin:10px 0 14px;box-shadow:0 6px 14px -8px rgba(0,0,0,.18)}.setseg button{padding:8px 4px;font-size:13.5px;white-space:nowrap}
 .steps{padding-left:20px;margin:8px 0 0;font-size:14px;color:var(--ink2)}.steps li{margin:6px 0}
 .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink2);width:56px}.sw i{width:36px;height:36px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px var(--line)}.sw.on i{border-color:var(--ink)}.sw.lock{opacity:.4}
@@ -268,7 +279,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 37 · Flame recovers after leaving the app</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 38 · Fiery notifications</p>
 </section>
 </main>
 
@@ -324,6 +335,7 @@ h2{font-size:19px;margin:0 0 8px}
   <ol class="steps"><li>Tap <b>Copy link</b>.</li><li>Open the <b>Settings</b> app → <b>Calendar</b> → <b>Accounts</b> → <b>Add Account</b> → <b>Other</b> → <b>Add Subscribed Calendar</b>.</li><li>Paste the link in <b>Server</b> and tap <b>Next</b>.</li><li>Turn <b>off</b> “Remove Alerts” (or “Remove Alarms”), then tap <b>Save</b>.</li><li>Back in <b>Calendar</b> → <b>Accounts</b> → <b>Fetch New Data</b>, set the new account to <b>Fetch</b> → <b>Every 15 Minutes</b>.</li></ol>
   <input id="subUrl" readonly style="font-size:12px;margin-top:4px"><div class="btns"><button class="btn solid" id="subCopy">Copy link</button><button class="btn" id="subDone">I’ve subscribed</button><button class="btn quiet" id="subClose2">Close</button></div>
   <p class="small muted" style="margin:8px 0 0">New activities show up in Calendar within about 15 minutes. The link is private, but anyone who has it can see your activities, so don’t share it.</p></div></div></div>
+<div class="ov" id="nf" role="dialog" aria-modal="true" aria-labelledby="nfTitle"><div class="nfwrap"><div class="nfglow"></div><canvas id="nfFire"></canvas><div class="nfcard" id="nfCard"><div class="lbl" id="nfLbl">Reminder</div><div class="aname" id="nfTitle"></div><div class="cue" id="nfBody"></div><div class="btns" style="justify-content:center;margin-top:18px"><button class="btn solid" id="nfOk">Got it</button></div></div></div></div>
 <div class="ov" id="evAlarm" role="dialog" aria-modal="true" aria-labelledby="eaName">
   <button class="x" id="eaX" aria-label="Close">✕</button>
   <div class="lbl" id="eaWhen">Reminder</div>
@@ -956,6 +968,20 @@ $('#subToSync').onclick=()=>{subClose();show('set');setPane('app');setTimeout(()
 $('#subCopy').onclick=async()=>{const u=calUrl();if(!u)return;try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(_){const i=$('#subUrl');i.focus();i.select();try{document.execCommand('copy');toast('Link copied')}catch(_){toast('Select the link and copy it')}}};
 $('#subDone').onclick=()=>{try{localStorage.setItem(CSK,'1')}catch(_){}subClose();renderSubLine();toast('Your iPhone Calendar will remind you now.')};
 
+
+/* notification tap: fiery reveal, burns away on Got it */
+let NF=null;
+function openNF(t,b){t=String(t||'Goal Tracker').replace(/^🔥\s*/,'');const m=t.match(/^(In \d+ days?|Tomorrow|Today|In 1 hour|It’s time): (.*)$/);
+  $('#nfLbl').textContent=m?m[1]:'Reminder';$('#nfTitle').textContent=m?m[2]:t;$('#nfBody').textContent=b||'';
+  const c=$('#nfCard');c.style.visibility='';c.style.animation='none';void c.offsetWidth;c.style.animation='';$('#nf').classList.add('on');
+  try{arm();bell()}catch(_){}
+  setTimeout(()=>{try{if(!NF&&motionOn()){NF=FlameSpirit($('#nfFire'));if(NF){NF.size();NF.color(S.fireColor||'orange');NF.grow(1,true);NF.start();NF.flare(1.5);setTimeout(()=>NF&&NF.flare(1),700)}}}catch(_){}},60)}
+function closeNF(){const done=()=>{$('#nf').classList.remove('on');if(NF){NF.stop();const o=$('#nfFire');dropGL(o);const n=o.cloneNode(false);o.replaceWith(n);NF=null}};
+  if(NF)NF.flare(1.2);const c=$('#nfCard'),r=c.getBoundingClientRect();document.body.classList.add('nfon');burnEl(c,r.left+20,r.top+r.height/2,()=>{c.style.visibility='hidden';setTimeout(()=>{done();document.body.classList.remove('nfon')},1600)})}
+$('#nfOk').onclick=closeNF;
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.nf)openNF(d.t,d.b)});
+(()=>{try{const q=new URLSearchParams(location.search);if(q.has('nf')){const t=q.get('nf'),b=q.get('nb');history.replaceState(null,'',location.pathname);setTimeout(()=>openNF(t,b),700)}}catch(_){}})();
+
 /* ---------- push notifications + instant sync (Supabase, Singapore) ---------- */
 const SB='https://kyaeqelkfuqdhqbvhjxe.supabase.co',SBK_='sb_publishable_OqsV5j_D4Hr6yecb5qpCqQ_8teSFgwn',VAPID='BDTOMXUWzaskFLERArujiHwvYbgp1I5lfjI1i5hYEdscYk5BKkruu-ReJHS1Qf3gFpX7RDkMiB66Jkn5nSH-BWA',PUK='goalTracker.push';
 const DEV=(()=>{try{let d=localStorage.getItem('goalTracker.dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('goalTracker.dev',d)}return d}catch(_){return'x'}})();
@@ -977,14 +1003,14 @@ async function pushSave(sub){const j=sub.toJSON?sub.toJSON():{endpoint:sub.endpo
   await sbRpc('gt_save_sub',{p_space:ensureSpace(),p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_device:(/iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent)?'iPad':'iPhone')+' '+DEV})}
 async function pushRefresh(){if(!pushOn()||!('serviceWorker' in navigator))return;try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await pushSave(sub);localStorage.setItem(PUK,sub.endpoint)}else{localStorage.removeItem(PUK);renderPushLine()}}catch(_){}}
 async function pushDisable(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){try{await sbRpc('gt_drop_sub',{p_space:S.space||'',p_endpoint:sub.endpoint})}catch(_){}await sub.unsubscribe()}}catch(_){}localStorage.removeItem(PUK);renderPushLine();toast('Notifications are off on this device')}
-async function pushTest(){const at=new Date(Date.now()+40000);try{await remindNow([{key:'test|'+Date.now(),at:at.toISOString(),title:'Goal Tracker',body:'Test notification. Reminders will look like this.'}]);toast('Test arrives in about a minute. You can close the app.')}catch(_){toast('Couldn’t send the test. Check your internet.')}}
+async function pushTest(){const at=new Date(Date.now()+40000);try{await remindNow([{key:'test|'+Date.now(),at:at.toISOString(),title:'🔥 In 3 days: Test activity',body:'Tap me to see the flame.'}]);toast('Test arrives in about a minute. You can close the app.')}catch(_){toast('Couldn’t send the test. Check your internet.')}}
 function remindRows(){const out=[],now=Date.now(),H=60;
   for(const e of S.events||[]){for(let i=0;i<=H;i++){const d=addDays(TODAY,i);if(!evOcc(e,d))continue;const ttl=e.title;
     for(const r of evRems(e,d)){const t=r.when.getTime();if(t<now-60000)continue;const n=dDiff(d,TODAY),k=r.k;
-      const title=/^\dd$/.test(k)?(k=='1d'?'Tomorrow: ':'In '+parseInt(k)+' days: ')+ttl:k=='1h'?'In 1 hour: '+ttl:k=='0'?'It’s time: '+ttl:'Today: '+ttl;
+      const title='🔥 '+(/^\dd$/.test(k)?(k=='1d'?'Tomorrow: ':'In '+parseInt(k)+' days: ')+ttl:k=='1h'?'In 1 hour: '+ttl:k=='0'?'It’s time: '+ttl:'Today: '+ttl);
       out.push({key:e.id+'|'+d+'|'+k,at:r.when.toISOString(),title,body:occTxt(e,d)+(e.note?' · '+e.note:'')})}}}
   for(let i=0;i<3;i++){const d=addDays(TODAY,i);for(const h of S.habits){if(!h.time||isDone(d,h.id)||!dueOn(h,d))continue;const w=parse(d),[hh,mm]=h.time.split(':').map(Number);w.setHours(hh,mm,0,0);if(w.getTime()<now-60000)continue;
-    out.push({key:'h|'+h.id+'|'+d,at:w.toISOString(),title:'It’s time: '+h.name,body:(h.cue||'Gently, one thing at a time.')+(h.mins?' · '+fmtM(h.mins):'')})}}
+    out.push({key:'h|'+h.id+'|'+d,at:w.toISOString(),title:'🔥 It’s time: '+h.name,body:(h.cue||'Gently, one thing at a time.')+(h.mins?' · '+fmtM(h.mins):'')})}}
   return out.sort((a,b)=>a.at.localeCompare(b.at)).slice(0,1500)}
 let remT=0,remLast='';function remindSoon(){clearTimeout(remT);remT=setTimeout(()=>remindNow().catch(()=>{}),3000)}
 async function remindNow(extra){if(!S.space&&!pushOn())return;ensureSpace();const rows=remindRows();let keep=[];try{keep=JSON.parse(localStorage.getItem('goalTracker.pushExtra')||'[]').filter(x=>Date.parse(x.at)>Date.now()-60000)}catch(_){}
