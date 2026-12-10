@@ -93,7 +93,7 @@ h2{font-size:19px;margin:0 0 8px}
 .cal button b{position:relative;font-weight:400}
 .cal button.dark b{color:var(--paper)}
 .cal button.sel{box-shadow:0 0 0 1.5px var(--seal)}
-.cal button:disabled{opacity:.3}
+.cal button:disabled,.cal button.fu b{opacity:.35}
 .bar{height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink2);border-radius:2px}
 .hrow{padding:10px 0;border-bottom:1px solid var(--line)}.hrow:last-child{border:0}
 .hrow .top{display:flex;justify-content:space-between;font-size:15px}.hrow .top span{color:var(--mute);font-size:13px}
@@ -128,7 +128,8 @@ h2{font-size:19px;margin:0 0 8px}
 .ev .when{flex:none;width:52px;text-align:center;line-height:1.1}.ev .when b{display:block;font:400 22px/1 var(--serif,Georgia,serif)}.ev .when span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .ev .what{min-width:0;flex:1}.ev .what div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.ev .what small{display:block;font-size:12.5px;color:var(--mute)}
 .ev .cd{flex:none;font-size:12.5px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}.ev .cd.hot{border-color:var(--seal);color:var(--seal)}
-.cal button .evd{position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--seal);z-index:1}
+/*evd*/#subDlg .steps li{margin-bottom:4px}.linkb{color:var(--seal);font-size:inherit;padding:0;text-decoration:underline}
+.cal button .evd.soon{background:transparent;box-shadow:inset 0 0 0 1px var(--seal)}.cal button .evd{position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--seal);z-index:1}
 .setseg{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:5;background:var(--paper);margin:10px 0 14px;box-shadow:0 6px 14px -8px rgba(0,0,0,.18)}.setseg button{padding:8px 4px;font-size:13.5px;white-space:nowrap}
 .steps{padding-left:20px;margin:8px 0 0;font-size:14px;color:var(--ink2)}.steps li{margin:6px 0}
 .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink2);width:56px}.sw i{width:36px;height:36px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px var(--line)}.sw.on i{border-color:var(--ink)}.sw.lock{opacity:.4}
@@ -218,7 +219,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="card"><div class="lbl">Weekly reflection</div><p class="small muted" style="margin:6px 0 8px">What went well this week? What would make next week lighter?</p><textarea id="refl" rows="3" maxlength="1200" placeholder="A few honest lines"></textarea><details class="later" id="pastBox" hidden><summary id="pastSum">Past weeks</summary><div id="pastR"></div></details></div>
   </div>
   <div data-jp="cal">
-    <div class="card"><div class="jhead"><div class="lbl">Activities</div><button class="btn solid sm" id="evAddTop">+ Add</button></div><div id="upCal"></div></div>
+    <div class="card"><div class="jhead"><div class="lbl">Activities</div><button class="btn solid sm" id="evAddTop">+ Add</button></div><div id="upCal"></div><div id="subLine" class="small muted" style="margin-top:10px"></div></div>
     <div class="card"><div class="calh"><button id="calP" aria-label="Previous month">‹</button><h2 id="calT" style="margin:0"></h2><button id="calN" aria-label="Next month">›</button></div><p class="small muted" id="calSum" style="text-align:center;margin:2px 0 0"></p><div class="cal" id="cal"></div><div class="daysheet" id="dayBox"></div></div>
     <div class="card"><div class="lbl">Last 30 days</div><p class="small muted" style="margin:4px 0 0">Each mark is one day, oldest on the left.</p><div id="h30"></div></div>
   </div>
@@ -267,7 +268,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 34 · Fire sound from preview 1</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 35 · Calendar reminders when closed</p>
 </section>
 </main>
 
@@ -317,6 +318,12 @@ h2{font-size:19px;margin:0 0 8px}
   <p class="small" id="evErr" style="color:var(--seal);margin:6px 0 0" hidden></p>
   <div class="btns" style="justify-content:space-between"><button class="btn quiet" id="evDel">Delete</button><span style="display:flex;gap:8px;margin-left:auto"><button class="btn quiet" id="evCancel">Cancel</button><button class="btn solid" id="evSave">Save</button></span></div>
   <button class="btn" id="evIcs" style="width:100%;margin-top:10px">Add to iPhone Calendar</button></div></div>
+<div class="dlg" id="subDlg"><div class="card evcard"><h2 style="margin:0 0 8px">Reminders when the app is closed</h2>
+  <div id="subNeed"><p class="small" style="margin:0">This uses your sync key. Connect it first in <b>Settings → App → Sync between devices</b>, then come back here.</p><div class="btns"><button class="btn solid" id="subToSync">Open sync settings</button><button class="btn quiet" id="subClose1">Close</button></div></div>
+  <div id="subHave"><p class="small" style="margin:0">Your iPhone Calendar will follow your activities and ring for every reminder, even when this app is closed. Do this once on each device.</p>
+  <ol class="steps"><li>Tap <b>Copy link</b>.</li><li>Open the <b>Settings</b> app → <b>Calendar</b> → <b>Accounts</b> → <b>Add Account</b> → <b>Other</b> → <b>Add Subscribed Calendar</b>.</li><li>Paste the link in <b>Server</b> and tap <b>Next</b>.</li><li>Turn <b>off</b> “Remove Alerts” (or “Remove Alarms”), then tap <b>Save</b>.</li><li>Back in <b>Calendar</b> → <b>Accounts</b> → <b>Fetch New Data</b>, set the new account to <b>Fetch</b> → <b>Every 15 Minutes</b>.</li></ol>
+  <input id="subUrl" readonly style="font-size:12px;margin-top:4px"><div class="btns"><button class="btn solid" id="subCopy">Copy link</button><button class="btn" id="subDone">I’ve subscribed</button><button class="btn quiet" id="subClose2">Close</button></div>
+  <p class="small muted" style="margin:8px 0 0">New activities show up in Calendar within about 15 minutes. The link is private, but anyone who has it can see your activities, so don’t share it.</p></div></div></div>
 <div class="ov" id="evAlarm" role="dialog" aria-modal="true" aria-labelledby="eaName">
   <button class="x" id="eaX" aria-label="Close">✕</button>
   <div class="lbl" id="eaWhen">Reminder</div>
@@ -453,7 +460,7 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!Array.isArray(S.habits)){S={habits:[],log:{},notes:{}};importInto(S,SEED)}
 const DEF=[['wake','04:00',0],['detox','04:15',60],['study','05:30',180],['water','07:00',0],['quizlet','19:30',30],['sleep','22:30',0]];
 if(!S.v2){for(const h of S.habits){const m=DEF.find(([k])=>h.name.toLowerCase().includes(k));if(m&&h.time===undefined){h.time=m[1];h.mins=m[2]}}S.v2=1}
-function fixS(){S.habits=S.habits||[];S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.events=S.events||[];S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.qf=S.qf||{m:25,id:'free'};S.seenRev=S.seenRev||{};if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto'}fixS();
+function fixS(){S.habits=S.habits||[];S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.events=S.events||[];if(!S.evMig){for(const e of S.events){const r=e.rem||[];if(r.includes('4d')&&r.includes('1d')&&!r.includes('3d')&&!r.includes('2d'))e.rem=[...r,'3d','2d']}S.evMig=1}S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.qf=S.qf||{m:25,id:'free'};S.seenRev=S.seenRev||{};if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto'}fixS();
 if(S.focus&&!S.focus.pe){const o=S.focus;S.focus={id:o.id,mins:Math.max(1,Math.round((o.end-(o.start||o.end-15e5))/6e4)),phase:'work',work:0,round:1,leaves:0,away:0,t0:o.start||Date.now(),ps:o.start||Date.now(),pe:o.end}}if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto';
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
 const saveRaw=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
@@ -572,10 +579,10 @@ let calM=parse(TODAY.slice(0,8)+'01'),sel=TODAY;
 function renderJournal(){jPane(jP);const y=calM.getFullYear(),m=calM.getMonth();$('#calT').textContent=MON[m]+' '+y;
   const first=ymd(calM),off=(calM.getDay()+6)%7,days=new Date(y,m+1,0).getDate();let h='MTWTFSS'.split('').map(c=>'<div class="h">'+c+'</div>').join('');let full=0,any=0,past=0;
   for(let i=0;i<off;i++)h+='<div></div>';
-  for(let i=0;i<days;i++){const d=addDays(first,i),fu=d>TODAY,f=fu?0:frac(d),a=(f*.85).toFixed(2);if(!fu){past++;if(showed(d))any++;if(allDone(d))full++}h+='<button data-d="'+d+'"'+(fu?' disabled':'')+' class="'+(f>.55?'dark ':'')+(isRest(d)?'rest ':'')+(d==sel?'sel':'')+'" aria-label="'+d+(isRest(d)?', rest day':'')+'"><i style="opacity:'+a+'"></i><b>'+(i+1)+'</b>'+(evOn(d).length?'<span class="evd"></span>':'')+'</button>'}
+  for(let i=0;i<days;i++){const d=addDays(first,i),fu=d>TODAY,f=fu?0:frac(d),a=(f*.85).toFixed(2);if(!fu){past++;if(showed(d))any++;if(allDone(d))full++}h+='<button data-d="'+d+'" class="'+(fu?'fu ':'')+(f>.55?'dark ':'')+(isRest(d)?'rest ':'')+(d==sel?'sel':'')+'" aria-label="'+d+(isRest(d)?', rest day':'')+'"><i style="opacity:'+a+'"></i><b>'+(i+1)+'</b>'+(evOn(d).length?'<span class="evd"></span>':evSoon(d).length?'<span class="evd soon"></span>':'')+'</button>'}
   $('#cal').innerHTML=h;$('#calN').style.visibility=y*12+m>=new Date().getFullYear()*12+new Date().getMonth()?'hidden':'visible';
   $('#calSum').textContent=past?any+' of '+past+' days lit · '+full+(full==1?' day':' days')+' all done':'';
-  const sd=parse(sel);$('#dayBox').innerHTML='<div class="lbl">'+WD[sd.getDay()]+', '+MON[sd.getMonth()]+' '+sd.getDate()+(S.energy[sel]?' · energy '+S.energy[sel]+' of 5':'')+'</div>'+evDay(sel)+'<ul class="list">'+S.habits.map(x=>{const dn=isDone(sel,x.id);return'<li class="row'+(dn?' done':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span>'+(isPart(sel,x.id)?'<span class="small muted"> · small version</span>':'')+'</div></li>'}).join('')+'</ul>'+(S.notes[sel]?'<div class="past"><b>Note</b>'+esc(S.notes[sel])+'</div>':'')+(S.screen[sel]!=null?'<p class="small muted" style="margin:4px 0 0">Screen time: '+S.screen[sel]+' h</p>':'');
+  const sd=parse(sel);$('#dayBox').innerHTML='<div class="lbl">'+WD[sd.getDay()]+', '+MON[sd.getMonth()]+' '+sd.getDate()+(S.energy[sel]?' · energy '+S.energy[sel]+' of 5':'')+'</div>'+evDay(sel)+(sel>TODAY?'':'<ul class="list">'+S.habits.map(x=>{const dn=isDone(sel,x.id);return'<li class="row'+(dn?' done':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span>'+(isPart(sel,x.id)?'<span class="small muted"> · small version</span>':'')+'</div></li>'}).join('')+'</ul>')+(S.notes[sel]?'<div class="past"><b>Note</b>'+esc(S.notes[sel])+'</div>':'')+(S.screen[sel]!=null?'<p class="small muted" style="margin:4px 0 0">Screen time: '+S.screen[sel]+' h</p>':'');
   $('#h30').innerHTML=S.habits.length?S.habits.map(x=>{let c=0,dd=0,cells='';for(let i=29;i>=0;i--){const d=addDays(TODAY,-i),due=dueOn(x,d),dn=isDone(d,x.id);if(due||dn)dd++;if(dn)c++;cells+='<i class="'+(dn?(isPart(d,x.id)?'p':'d'):due?'':'x')+'"></i>'}dd=Math.max(dd,c,1);return'<div class="hrow"><div class="top">'+esc(x.name)+'<span>'+c+' of '+dd+'</span></div><div class="strip">'+cells+'</div></div>'}).join(''):'<p class="small muted">No habits yet.</p>';
   const wk=monOf(TODAY);if(document.activeElement!=$('#refl'))$('#refl').value=S.reflect[wk]||'';
   renderReview();renderFocusStats();renderUp();
@@ -698,12 +705,14 @@ function cdTxt(occ){const n=dDiff(occ,TODAY);return n==0?'Today':n==1?'Tomorrow'
 function occTxt(e,occ){const d=parse(occ);return WD[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate()+(e.time?' · '+fmtT(e.time):'')}
 function evRow(e,occ,showDate){const d=parse(occ),n=dDiff(occ,TODAY);return'<button class="ev" data-ev="'+esc(e.id)+'">'+(showDate?'<div class="when"><b>'+d.getDate()+'</b><span>'+MON[d.getMonth()].slice(0,3)+'</span></div>':'')+'<div class="what"><div>'+esc(e.title)+'</div><small>'+(showDate?WD[d.getDay()].slice(0,3)+(e.time?' · '+fmtT(e.time):' · all day'):(e.time?fmtT(e.time):'All day'))+(e.repeat&&e.repeat!='none'?' · repeats':'')+'</small></div>'+(showDate?'<span class="cd'+(n<=1?' hot':'')+'">'+cdTxt(occ)+'</span>':'')+'</button>'}
 function upList(days){const L=[];for(const e of S.events||[]){const o=evNext(e,TODAY);if(o&&dDiff(o,TODAY)<=days)L.push({e,o})}return L.sort((a,b)=>(a.o+(a.e.time||'')).localeCompare(b.o+(b.e.time||'')))}
-function renderUp(){const t=upList(7);$('#upToday').hidden=!t.length;$('#upTodayL').innerHTML=t.map(x=>evRow(x.e,x.o,true)).join('');
+function renderSubLine(){$('#subLine').innerHTML=calSubOn()?'Reminders ring from your iPhone Calendar, even when this app is closed. <button class="linkb" id="subRe">How it works</button>':'<button class="btn sm" id="subGo">Get reminders when the app is closed</button>'}
+function renderUp(){renderSubLine();const t=upList(7);$('#upToday').hidden=!t.length;$('#upTodayL').innerHTML=t.map(x=>evRow(x.e,x.o,true)).join('');
   const c=upList(60);$('#upCal').innerHTML=c.length?c.slice(0,8).map(x=>evRow(x.e,x.o,true)).join(''):'<p class="small muted" style="margin:8px 0 0">Add exams, appointments or deadlines. You’ll get reminded days before.</p>'}
-function evDay(d){const L=evOn(d);return(L.length?'<div style="margin:6px 0 4px">'+L.map(e=>evRow(e,d,false)).join('')+'</div>':'')+(d>=TODAY?'<button class="btn quiet sm" id="evAddDay" style="margin:8px 0 4px">+ Add activity on this day</button>':'')}
+function evSoon(d){const L=[];for(const e of S.events||[])for(let n=1;n<=4;n++){const o=addDays(d,n);if(evOcc(e,o)&&(e.rem||[]).includes(n+'d')){L.push({e,n});break}}return L}
+function evDay(d){const L=evOn(d),C=evSoon(d);return(C.length?'<div class="small" style="margin:6px 0 2px;color:var(--seal)">'+C.map(x=>esc(x.e.title)+' in '+x.n+(x.n==1?' day':' days')).join(' · ')+'</div>':'')+(L.length?'<div style="margin:6px 0 4px">'+L.map(e=>evRow(e,d,false)).join('')+'</div>':'')+(d>=TODAY?'<button class="btn quiet sm" id="evAddDay" style="margin:8px 0 4px">+ Add activity on this day</button>':'')}
 let evCur=null;
 function evOpen(id,date){const e=id?S.events.find(x=>x.id==id):null;if(id&&!e)return;evCur=id||null;$('#evEdT').textContent=e?'Edit activity':'New activity';$('#evTitle').value=e?e.title:'';$('#evDate').value=e?e.date:(date&&date>=TODAY?date:TODAY);$('#evTime').value=e?e.time||'':'';$('#evRep').value=e?e.repeat||'none':'none';$('#evRT').value=e?e.rtime||'07:00':'07:00';$('#evNote').value=e?e.note||'':'';
-  const on=e?e.rem||[]:['4d','1d','morn','1h','0'];$('#evRem').innerHTML=REM.map(([k,l])=>'<button type="button" data-k="'+k+'" class="'+(on.includes(k)?'on':'')+'">'+l+'</button>').join('');evRemState();$('#evDel').hidden=!e;$('#evErr').hidden=true;$('#evEd').classList.add('on');if(!e)setTimeout(()=>$('#evTitle').focus(),80)}
+  const on=e?e.rem||[]:['4d','3d','2d','1d','morn','1h','0'];$('#evRem').innerHTML=REM.map(([k,l])=>'<button type="button" data-k="'+k+'" class="'+(on.includes(k)?'on':'')+'">'+l+'</button>').join('');evRemState();$('#evDel').hidden=!e;$('#evIcs').hidden=calSubOn();$('#evErr').hidden=true;$('#evEd').classList.add('on');if(!e)setTimeout(()=>$('#evTitle').focus(),80)}
 function evRemState(){const t=!!$('#evTime').value;document.querySelectorAll('#evRem button').forEach(b=>{if(b.dataset.k=='1h'||b.dataset.k=='0')b.disabled=!t})}
 $('#evTime').addEventListener('input',evRemState);
 $('#evRem').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b&&!b.disabled)b.classList.toggle('on')});
@@ -713,22 +722,26 @@ function evForm(){const title=$('#evTitle').value.trim(),date=$('#evDate').value
 function evPut(e){const i=S.events.findIndex(x=>x.id==e.id);if(i>=0)S.events[i]=e;else S.events.push(e);save();renderUp();if($('#v-journal').classList.contains('on'))renderJournal()}
 $('#evCancel').onclick=()=>$('#evEd').classList.remove('on');
 $('#evSave').onclick=()=>{const e=evForm();if(!e)return;const isNew=!evCur;evPut(e);$('#evEd').classList.remove('on');sel=evNext(e,TODAY)||e.date;
-  if(isNew)choose('Saved. Add it to your iPhone Calendar too, so it rings even when this app is closed?','Add to Calendar','Not now',()=>evIcs(e));else toast('Saved. If it’s in your iPhone Calendar, add it again there too.')};
+  if(calSubOn())toast('Saved. Your iPhone Calendar will ring for it.');else if(isNew)choose('Saved. Want it to remind you even when the app is closed?','Set up','Not now',subOpen);else toast('Saved.')};
 $('#evDel').onclick=()=>{const id=evCur;ask('Delete this activity? If you added it to your iPhone Calendar, delete it there too.',()=>{S.events=S.events.filter(x=>x.id!=id);save();$('#evEd').classList.remove('on');renderUp();if($('#v-journal').classList.contains('on'))renderJournal()})};
 $('#evIcs').onclick=()=>{const e=evForm();if(!e)return;evPut(e);$('#evEd').classList.remove('on');evIcs(e)};
 $('#evAddTop').onclick=()=>evOpen(null,sel);
+$('#subLine').addEventListener('click',e=>{if(e.target.closest('#subGo,#subRe'))subOpen()});
 $('#upCal').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b)evOpen(b.dataset.ev)});
 $('#upTodayL').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b)evOpen(b.dataset.ev)});
-function evIcs(e){const stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,''),cl=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n'),D=d=>d.replace(/-/g,''),T=t=>t.replace(':','')+'00';
+function icsEvents(e,stamp){const cl=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n'),D=d=>d.replace(/-/g,''),T=t=>t.replace(':','')+'00';
   const rr={week:'RRULE:FREQ=WEEKLY',month:'RRULE:FREQ=MONTHLY',year:'RRULE:FREQ=YEARLY'}[e.repeat]||'',al=(trig,txt)=>['BEGIN:VALARM','ACTION:DISPLAY','TRIGGER'+trig,'DESCRIPTION:'+cl(txt),'END:VALARM'];
   const V=(uid,start,end,sum,desc,alarms)=>['BEGIN:VEVENT','UID:'+uid+'@goal-tracker','DTSTAMP:'+stamp,...start,...end,...(rr?[rr]:[]),'SUMMARY:'+cl(sum),...(desc?['DESCRIPTION:'+cl(desc)]:[]),...alarms,'END:VEVENT'];
   const rem=e.rem||[],ev=[];let main=[];
   if(e.time){if(rem.includes('1h'))main.push(...al(':-PT1H',e.title+' in 1 hour'));if(rem.includes('0'))main.push(...al(':PT0M',e.title));ev.push(V('gt-'+e.id,['DTSTART:'+D(e.date)+'T'+T(e.time)],['DURATION:PT1H'],e.title,e.note,main))}
   else{if(rem.includes('morn'))main.push(...al(';RELATED=START:PT'+toMin(e.rtime||'07:00')+'M',e.title+' is today'));ev.push(V('gt-'+e.id,['DTSTART;VALUE=DATE:'+D(e.date)],['DTEND;VALUE=DATE:'+D(addDays(e.date,1))],e.title,e.note,main))}
-  const extra=rem.filter(k=>/^\dd$/.test(k)||(k=='morn'&&e.time));
-  for(const k of extra){const n=k=='morn'?0:parseInt(k),d=addDays(e.date,-n),t=k=='morn'&&e.time&&toMin(e.time)<toMin(e.rtime||'07:00')?e.time:(e.rtime||'07:00');
-    ev.push(V('gt-'+e.id+'-'+k,['DTSTART:'+D(d)+'T'+T(t)],['DURATION:PT5M'],(n?'In '+n+(n==1?' day: ':' days: '):'Today: ')+e.title,occTxt(e,e.date)+(e.note?'\n'+e.note:''),al(':PT0M',(n?'In '+n+(n==1?' day: ':' days: '):'Today: ')+e.title)))}
-  try{saveFile(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Goal Tracker//EN','CALSCALE:GREGORIAN',...ev.flat(),'END:VCALENDAR'].join('\r\n'),'text/calendar',(e.title.replace(/[^\w ]+/g,'').trim().slice(0,30)||'activity')+'.ics');toast(ev.length>1?'Open the file and tap Add All':'Open the file and tap Add to Calendar')}catch(_){toast('Could not create the calendar file')}}
+  for(const k of rem.filter(k=>/^\dd$/.test(k)||(k=='morn'&&e.time))){const n=k=='morn'?0:parseInt(k),d=addDays(e.date,-n),t=k=='morn'&&e.time&&toMin(e.time)<toMin(e.rtime||'07:00')?e.time:(e.rtime||'07:00'),lab=(n?'In '+n+(n==1?' day: ':' days: '):'Today: ')+e.title;
+    ev.push(V('gt-'+e.id+'-'+k,['DTSTART:'+D(d)+'T'+T(t)],['DURATION:PT5M'],lab,occTxt(e,e.date)+(e.note?'\n'+e.note:''),al(':PT0M',lab)))}
+  return ev.flat()}
+const icsWrap=(lines,sub)=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Goal Tracker//EN','CALSCALE:GREGORIAN',...(sub?['METHOD:PUBLISH','X-WR-CALNAME:Goal Tracker','REFRESH-INTERVAL;VALUE=DURATION:PT15M','X-PUBLISHED-TTL:PT15M']:[]),...lines,'END:VCALENDAR'].join('\r\n');
+function calIcs(){return icsWrap((S.events||[]).flatMap(e=>icsEvents(e,'20260101T000000Z')),true)}
+function evIcs(e){const stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,''),L=icsEvents(e,stamp),n=L.filter(x=>x=='BEGIN:VEVENT').length;
+  try{saveFile(icsWrap(L),'text/calendar',(e.title.replace(/[^\w ]+/g,'').trim().slice(0,30)||'activity')+'.ics');toast(n>1?'Open the file and tap Add All':'Open the file and tap Add to Calendar')}catch(_){toast('Could not create the calendar file')}}
 let evFired={},evSnz={},evAlCur=null,evLastChk=0;try{evFired=JSON.parse(localStorage.getItem('goalTracker.evFired'))||{}}catch(_){}
 function evCheck(){const now=Date.now();if(now-evLastChk<15000)return;evLastChk=now;
   for(const k in evSnz)if(now>=evSnz[k].t){const x=evSnz[k];delete evSnz[k];evAlarm(x.e,x.o,x.k);return}
@@ -891,7 +904,7 @@ const saveSY=()=>{try{localStorage.setItem(SYK,JSON.stringify(SY))}catch(_){}};
 const getBase=()=>{try{return JSON.parse(localStorage.getItem(SBK))}catch(_){return null}},setBase=b=>{try{localStorage.setItem(SBK,JSON.stringify(b))}catch(_){}};
 async function gh(path,opt){opt=opt||{};const r=await fetch(GH+path,{method:opt.method||'GET',body:opt.body,cache:'no-store',headers:Object.assign({'Authorization':'token '+SY.token,'Accept':'application/vnd.github+json'},opt.body?{'Content-Type':'application/json'}:{})});if(r.status==401||r.status==403)throw new Error('auth');if(!r.ok)throw new Error('http');return r.status==204?null:r.json()}
 async function findGist(){for(let pg=1;pg<=3;pg++){const l=await gh('/gists?per_page=100&page='+pg);const g=l.find(x=>x.description==GDESC&&x.files&&x.files[GFILE]);if(g)return g.id;if(l.length<100)break}return null}
-async function readGist(id){const g=await gh('/gists/'+id);const f=g.files&&g.files[GFILE];if(!f)return null;let c=f.content;if(f.truncated){const rr=await fetch(f.raw_url,{cache:'no-store'});c=await rr.text()}try{return JSON.parse(c)}catch(_){return null}}
+async function readGist(id){const g=await gh('/gists/'+id);if(g.owner&&g.owner.login&&SY.login!=g.owner.login){SY.login=g.owner.login;saveSY()}SY.calOk=!!(g.files&&g.files['calendar.ics']);const f=g.files&&g.files[GFILE];if(!f)return null;let c=f.content;if(f.truncated){const rr=await fetch(f.raw_url,{cache:'no-store'});c=await rr.text()}try{return JSON.parse(c)}catch(_){return null}}
 const writeGist=(id,d)=>gh('/gists/'+id,{method:'PATCH',body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(d)}}})});
 const createGist=d=>gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:JSON.stringify(d)}}})}).then(g=>g.id);
 const LOCALK=['focus','run'];const strip=o=>{const c=JSON.parse(JSON.stringify(o));for(const k of LOCALK)delete c[k];return c};const J=JSON.stringify;
@@ -918,6 +931,7 @@ async function syncNow(){if(!SY.token||document.hidden)return;if(syncing){syncAg
   try{if(!SY.gist){SY.gist=await findGist();saveSY()}const local=strip(S);let remote=SY.gist?await readGist(SY.gist):null;
     if(!remote){if(SY.gist)await writeGist(SY.gist,local);else{SY.gist=await createGist(local)}setBase(local)}
     else{const res=mergeS(local,remote,getBase());if(J(res)!==J(remote))await writeGist(SY.gist,res);setBase(res);applyS(res)}
+    try{const ics=calIcs();if(SY.gist&&(ics!==SY.ics||!SY.calOk)){await gh('/gists/'+SY.gist,{method:'PATCH',body:JSON.stringify({files:{'calendar.ics':{content:ics}}})});SY.ics=ics;SY.calOk=true}if(!SY.login){const g=await gh('/gists/'+SY.gist);SY.login=g.owner&&g.owner.login}}catch(_){}
     SY.last=Date.now();delete SY.err;saveSY();syncStatus()}
   catch(e){SY.err=e.message=='auth'?'GitHub didn’t accept the sync key. Disconnect and connect again with a new key.':'Couldn’t reach GitHub. It will sync when you’re back online.';saveSY();syncStatus()}
   finally{syncing=false;if(syncAgain){syncAgain=false;setTimeout(syncNow,600)}}}
@@ -929,6 +943,15 @@ async function syncConnect(tok){SY={token:tok};const err=$('#syncErr');err.hidde
       async()=>{localStorage.removeItem(SBK);await syncNow();toast('Both devices combined.')},
       async()=>{setBase(remote);applyS(JSON.parse(J(remote)));SY.last=Date.now();saveSY();syncStatus();toast('This device now matches your other device.')})}
   catch(e){SY={};saveSY();err.hidden=false;err.textContent=e.message=='auth'?'That key didn’t work. Make sure you copied the whole key and ticked "gist".':'Couldn’t reach GitHub. Check your internet and try again.';syncStatus()}}
+
+const CSK='goalTracker.calSub';const calSubOn=()=>{try{return!!localStorage.getItem(CSK)&&!!SY.token}catch(_){return false}};
+const calUrl=()=>SY.login&&SY.gist?'https://gist.githubusercontent.com/'+SY.login+'/'+SY.gist+'/raw/calendar.ics':'';
+async function subOpen(){$('#evEd').classList.remove('on');const have=!!SY.token;$('#subNeed').hidden=have;$('#subHave').hidden=!have;$('#subDlg').classList.add('on');
+  if(have){$('#subUrl').value=calUrl()||'Preparing your link…';if(!calUrl()||!SY.calOk){try{await syncNow()}catch(_){}$('#subUrl').value=calUrl()||'Couldn’t make the link. Check your internet and try again.'}}}
+const subClose=()=>$('#subDlg').classList.remove('on');$('#subClose1').onclick=$('#subClose2').onclick=subClose;
+$('#subToSync').onclick=()=>{subClose();show('set');setPane('app');setTimeout(()=>$('#syncCard').scrollIntoView({behavior:'smooth'}),80)};
+$('#subCopy').onclick=async()=>{const u=calUrl();if(!u)return;try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(_){const i=$('#subUrl');i.focus();i.select();try{document.execCommand('copy');toast('Link copied')}catch(_){toast('Select the link and copy it')}}};
+$('#subDone').onclick=()=>{try{localStorage.setItem(CSK,'1')}catch(_){}subClose();renderSubLine();toast('Your iPhone Calendar will remind you now.')};
 $('#syncGo').onclick=()=>{const t=$('#syncTok').value.trim();if(!/^(ghp_|github_pat_|gho_)/.test(t)||t.length<20){const e=$('#syncErr');e.hidden=false;e.textContent='Paste the whole key. It starts with ghp_.';return}$('#syncTok').value='';syncConnect(t)};
 $('#syncTok').addEventListener('input',()=>{$('#syncErr').hidden=true});
 $('#syncNowBtn').onclick=()=>{syncStatus('Syncing…');syncNow()};
