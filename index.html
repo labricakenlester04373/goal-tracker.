@@ -120,6 +120,15 @@ h2{font-size:19px;margin:0 0 8px}
 .daysheet{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;margin-top:6px}.strip i{height:14px;border-radius:2px;background:var(--line);opacity:.55}.strip i.d{background:var(--ink);opacity:1}.strip i.p{background:var(--ink2);opacity:.6}.strip i.x{opacity:.18}
 .sess{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.sess:last-child{border:0}.sess span{font-size:12.5px;color:var(--mute);text-align:right}
+
+.btn.sm{padding:5px 12px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px;color:var(--ink2)}.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.chips button:disabled{opacity:.35}
+.evcard{max-height:calc(100vh - 48px);overflow-y:auto;max-width:400px!important}
+.ev{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}.ev:last-child{border:0}
+.ev .when{flex:none;width:52px;text-align:center;line-height:1.1}.ev .when b{display:block;font:400 22px/1 var(--serif,Georgia,serif)}.ev .when span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.ev .what{min-width:0;flex:1}.ev .what div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.ev .what small{display:block;font-size:12.5px;color:var(--mute)}
+.ev .cd{flex:none;font-size:12.5px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}.ev .cd.hot{border-color:var(--seal);color:var(--seal)}
+.cal button .evd{position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--seal);z-index:1}
 .setseg{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:5;background:var(--paper);margin:10px 0 14px;box-shadow:0 6px 14px -8px rgba(0,0,0,.18)}.setseg button{padding:8px 4px;font-size:13.5px;white-space:nowrap}
 .steps{padding-left:20px;margin:8px 0 0;font-size:14px;color:var(--ink2)}.steps li{margin:6px 0}
 .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink2);width:56px}.sw i{width:36px;height:36px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px var(--line)}.sw.on i{border-color:var(--ink)}.sw.lock{opacity:.4}
@@ -191,6 +200,7 @@ h2{font-size:19px;margin:0 0 8px}
   <div class="card now" id="now"><div class="lbl" id="nowLbl">Now</div><div class="nm-big" id="nowName"></div><div class="sub" id="nowSub"></div><div class="cue" id="nowCue"></div><div class="btns" id="nowBtns"></div></div>
   <div class="card" id="qf"><div class="lbl">Focus session</div><div class="seg" id="qfLen"><button data-m="25">25 min</button><button data-m="50">50 min</button><button data-m="90">90 min</button><button data-m="120">2 h</button></div><label class="small muted" style="display:block;margin-top:10px">For<select id="qfFor" style="margin-top:4px"></select></label><div class="btns"><button class="btn solid" id="qfGo">Start focus</button></div></div>
   <div id="nudges"></div>
+  <div class="card" id="upToday" hidden><div class="lbl">Coming up</div><div id="upTodayL"></div></div>
   <div class="card" id="routCard" hidden><div class="lbl">Routines</div><div id="routList"></div></div>
   <div class="card"><div class="lbl">Today</div><p class="small muted" id="restBanner" style="margin:8px 0 0" hidden></p><ul class="list" id="list"></ul><details class="later" id="laterBox" hidden><summary id="laterSum"></summary><ul class="list" id="later"></ul></details></div>
   <div class="card"><div class="lbl">This week</div><div class="week" id="week"></div><p class="wtxt" id="wtxt"></p><div class="btns" id="restBtns" style="justify-content:center"></div></div>
@@ -208,6 +218,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="card"><div class="lbl">Weekly reflection</div><p class="small muted" style="margin:6px 0 8px">What went well this week? What would make next week lighter?</p><textarea id="refl" rows="3" maxlength="1200" placeholder="A few honest lines"></textarea><details class="later" id="pastBox" hidden><summary id="pastSum">Past weeks</summary><div id="pastR"></div></details></div>
   </div>
   <div data-jp="cal">
+    <div class="card"><div class="jhead"><div class="lbl">Activities</div><button class="btn solid sm" id="evAddTop">+ Add</button></div><div id="upCal"></div></div>
     <div class="card"><div class="calh"><button id="calP" aria-label="Previous month">‹</button><h2 id="calT" style="margin:0"></h2><button id="calN" aria-label="Next month">›</button></div><p class="small muted" id="calSum" style="text-align:center;margin:2px 0 0"></p><div class="cal" id="cal"></div><div class="daysheet" id="dayBox"></div></div>
     <div class="card"><div class="lbl">Last 30 days</div><p class="small muted" style="margin:4px 0 0">Each mark is one day, oldest on the left.</p><div id="h30"></div></div>
   </div>
@@ -256,7 +267,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 30 · New journal</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 31 · Activities and reminders</p>
 </section>
 </main>
 
@@ -297,6 +308,22 @@ h2{font-size:19px;margin:0 0 8px}
   <div class="btns" style="justify-content:center;margin-top:20px" id="runBtns"></div>
 </div>
 
+<div class="dlg" id="evEd"><div class="card evcard"><h2 id="evEdT" style="margin:0 0 10px">New activity</h2>
+  <input id="evTitle" maxlength="80" placeholder="Board exam review class">
+  <div class="opts"><label>Date<input id="evDate" type="date"></label><label>Time (optional)<input id="evTime" type="time"></label></div>
+  <div class="opts"><label>Repeat<select id="evRep"><option value="none">Does not repeat</option><option value="week">Every week</option><option value="month">Every month</option><option value="year">Every year</option></select></label><label>Early reminders at<input id="evRT" type="time" value="07:00"></label></div>
+  <div class="small muted" style="margin-top:10px">Remind me</div><div class="chips" id="evRem"></div>
+  <textarea id="evNote" rows="2" maxlength="300" placeholder="Notes, place or what to bring" style="margin-top:10px"></textarea>
+  <p class="small" id="evErr" style="color:var(--seal);margin:6px 0 0" hidden></p>
+  <div class="btns" style="justify-content:space-between"><button class="btn quiet" id="evDel">Delete</button><span style="display:flex;gap:8px;margin-left:auto"><button class="btn quiet" id="evCancel">Cancel</button><button class="btn solid" id="evSave">Save</button></span></div>
+  <button class="btn" id="evIcs" style="width:100%;margin-top:10px">Add to iPhone Calendar</button></div></div>
+<div class="ov" id="evAlarm" role="dialog" aria-modal="true" aria-labelledby="eaName">
+  <button class="x" id="eaX" aria-label="Close">✕</button>
+  <div class="lbl" id="eaWhen">Reminder</div>
+  <div class="atime" id="eaCount"></div>
+  <div class="aname" id="eaName"></div><div class="cue" id="eaInfo"></div>
+  <div class="btns" style="justify-content:center;margin-top:22px"><button class="btn solid" id="eaOk">Got it</button><button class="btn quiet" id="eaSnz">Remind me in 1 hour</button></div>
+</div>
 <div class="dlg" id="dlg"><div class="card"><p id="dlgMsg" style="margin:0 0 4px"></p><div class="btns" style="justify-content:flex-end"><button class="btn quiet" id="dlgNo">Cancel</button><button class="btn solid" id="dlgOk">Yes</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -426,7 +453,7 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!Array.isArray(S.habits)){S={habits:[],log:{},notes:{}};importInto(S,SEED)}
 const DEF=[['wake','04:00',0],['detox','04:15',60],['study','05:30',180],['water','07:00',0],['quizlet','19:30',30],['sleep','22:30',0]];
 if(!S.v2){for(const h of S.habits){const m=DEF.find(([k])=>h.name.toLowerCase().includes(k));if(m&&h.time===undefined){h.time=m[1];h.mins=m[2]}}S.v2=1}
-function fixS(){S.habits=S.habits||[];S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.qf=S.qf||{m:25,id:'free'};S.seenRev=S.seenRev||{};if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto'}fixS();
+function fixS(){S.habits=S.habits||[];S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.events=S.events||[];S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.qf=S.qf||{m:25,id:'free'};S.seenRev=S.seenRev||{};if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto'}fixS();
 if(S.focus&&!S.focus.pe){const o=S.focus;S.focus={id:o.id,mins:Math.max(1,Math.round((o.end-(o.start||o.end-15e5))/6e4)),phase:'work',work:0,round:1,leaves:0,away:0,t0:o.start||Date.now(),ps:o.start||Date.now(),pe:o.end}}if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto';
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
 const saveRaw=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
@@ -470,7 +497,7 @@ function renderNow(){const n=nextTask(),nm=nowMin();
   $('#nowCue').textContent=h.cue||'';
   $('#nowBtns').innerHTML='<button class="btn solid" data-a="done">Done</button>'+(h.mini?'<button class="btn" data-a="mini">Small version</button>':'')+(h.mins&&!S.focus?'<button class="btn" data-a="focus">Focus '+fmtM(h.mins)+'</button>':'');
   $('#nowBtns').dataset.id=h.id}
-function renderToday(pop){const d=new Date(),h=d.getHours();
+function renderToday(pop){try{renderUp()}catch(_){};const d=new Date(),h=d.getHours();
   $('#date').textContent=WD[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate();
   $('#greet').textContent=h<5?'Still night.':h<12?'Good morning.':h<18?'Good afternoon.':'Good evening.';
   const q=QUOTES[Math.floor(parse(TODAY).getTime()/864e5)%QUOTES.length];$('#quote').innerHTML='“'+esc(q[0])+'”<span>'+esc(q[1])+'</span>';
@@ -545,13 +572,13 @@ let calM=parse(TODAY.slice(0,8)+'01'),sel=TODAY;
 function renderJournal(){jPane(jP);const y=calM.getFullYear(),m=calM.getMonth();$('#calT').textContent=MON[m]+' '+y;
   const first=ymd(calM),off=(calM.getDay()+6)%7,days=new Date(y,m+1,0).getDate();let h='MTWTFSS'.split('').map(c=>'<div class="h">'+c+'</div>').join('');let full=0,any=0,past=0;
   for(let i=0;i<off;i++)h+='<div></div>';
-  for(let i=0;i<days;i++){const d=addDays(first,i),fu=d>TODAY,f=fu?0:frac(d),a=(f*.85).toFixed(2);if(!fu){past++;if(showed(d))any++;if(allDone(d))full++}h+='<button data-d="'+d+'"'+(fu?' disabled':'')+' class="'+(f>.55?'dark ':'')+(isRest(d)?'rest ':'')+(d==sel?'sel':'')+'" aria-label="'+d+(isRest(d)?', rest day':'')+'"><i style="opacity:'+a+'"></i><b>'+(i+1)+'</b></button>'}
+  for(let i=0;i<days;i++){const d=addDays(first,i),fu=d>TODAY,f=fu?0:frac(d),a=(f*.85).toFixed(2);if(!fu){past++;if(showed(d))any++;if(allDone(d))full++}h+='<button data-d="'+d+'"'+(fu?' disabled':'')+' class="'+(f>.55?'dark ':'')+(isRest(d)?'rest ':'')+(d==sel?'sel':'')+'" aria-label="'+d+(isRest(d)?', rest day':'')+'"><i style="opacity:'+a+'"></i><b>'+(i+1)+'</b>'+(evOn(d).length?'<span class="evd"></span>':'')+'</button>'}
   $('#cal').innerHTML=h;$('#calN').style.visibility=y*12+m>=new Date().getFullYear()*12+new Date().getMonth()?'hidden':'visible';
   $('#calSum').textContent=past?any+' of '+past+' days lit · '+full+(full==1?' day':' days')+' all done':'';
-  const sd=parse(sel);$('#dayBox').innerHTML='<div class="lbl">'+WD[sd.getDay()]+', '+MON[sd.getMonth()]+' '+sd.getDate()+(S.energy[sel]?' · energy '+S.energy[sel]+' of 5':'')+'</div><ul class="list">'+S.habits.map(x=>{const dn=isDone(sel,x.id);return'<li class="row'+(dn?' done':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span>'+(isPart(sel,x.id)?'<span class="small muted"> · small version</span>':'')+'</div></li>'}).join('')+'</ul>'+(S.notes[sel]?'<div class="past"><b>Note</b>'+esc(S.notes[sel])+'</div>':'')+(S.screen[sel]!=null?'<p class="small muted" style="margin:4px 0 0">Screen time: '+S.screen[sel]+' h</p>':'');
+  const sd=parse(sel);$('#dayBox').innerHTML='<div class="lbl">'+WD[sd.getDay()]+', '+MON[sd.getMonth()]+' '+sd.getDate()+(S.energy[sel]?' · energy '+S.energy[sel]+' of 5':'')+'</div>'+evDay(sel)+'<ul class="list">'+S.habits.map(x=>{const dn=isDone(sel,x.id);return'<li class="row'+(dn?' done':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span>'+(isPart(sel,x.id)?'<span class="small muted"> · small version</span>':'')+'</div></li>'}).join('')+'</ul>'+(S.notes[sel]?'<div class="past"><b>Note</b>'+esc(S.notes[sel])+'</div>':'')+(S.screen[sel]!=null?'<p class="small muted" style="margin:4px 0 0">Screen time: '+S.screen[sel]+' h</p>':'');
   $('#h30').innerHTML=S.habits.length?S.habits.map(x=>{let c=0,dd=0,cells='';for(let i=29;i>=0;i--){const d=addDays(TODAY,-i),due=dueOn(x,d),dn=isDone(d,x.id);if(due||dn)dd++;if(dn)c++;cells+='<i class="'+(dn?(isPart(d,x.id)?'p':'d'):due?'':'x')+'"></i>'}dd=Math.max(dd,c,1);return'<div class="hrow"><div class="top">'+esc(x.name)+'<span>'+c+' of '+dd+'</span></div><div class="strip">'+cells+'</div></div>'}).join(''):'<p class="small muted">No habits yet.</p>';
   const wk=monOf(TODAY);if(document.activeElement!=$('#refl'))$('#refl').value=S.reflect[wk]||'';
-  renderReview();renderFocusStats();
+  renderReview();renderFocusStats();renderUp();
   const pr=Object.keys(S.reflect).filter(k=>k!=wk&&S.reflect[k]).sort().reverse().slice(0,12);$('#pastBox').hidden=!pr.length;$('#pastSum').textContent='Past weeks ('+pr.length+')';
   $('#pastR').innerHTML=pr.map(k=>{const d=parse(k);return'<div class="past"><b>Week of '+MON[d.getMonth()].slice(0,3)+' '+d.getDate()+'</b>'+esc(S.reflect[k])+'</div>'}).join('')}
 let jP='week';try{jP=localStorage.getItem('goalTracker.jPane')||'week'}catch(_){}
@@ -561,7 +588,7 @@ function litStreak(){let n=0,d=TODAY;if(!showed(d)&&!isRest(d))d=addDays(d,-1);w
 $('#cal').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;sel=b.dataset.d;renderJournal()});
 $('#calP').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderJournal()};
 $('#calN').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderJournal()};
-$('#dayBox').addEventListener('click',e=>{const c=e.target.closest('.chk');if(!c)return;toggle(sel,c.closest('.row').dataset.id);renderJournal();renderToday()});
+$('#dayBox').addEventListener('click',e=>{const ev=e.target.closest('[data-ev]');if(ev){evOpen(ev.dataset.ev);return}if(e.target.closest('#evAddDay')){evOpen(null,sel);return}const c=e.target.closest('.chk');if(!c)return;toggle(sel,c.closest('.row').dataset.id);renderJournal();renderToday()});
 $('#refl').addEventListener('input',e=>{const wk=monOf(TODAY);if(e.target.value.trim())S.reflect[wk]=e.target.value;else delete S.reflect[wk];save()});
 
 let revWeek=null;
@@ -658,6 +685,61 @@ $('#icsBtn').onclick=()=>{const hs=S.habits.filter(h=>h.time);if(!hs.length){toa
   const ev=hs.map(h=>['BEGIN:VEVENT','UID:gt-'+h.id+'@goal-tracker','DTSTAMP:'+stamp,'DTSTART:'+t+'T'+h.time.replace(':','')+'00','DURATION:PT'+(h.mins||10)+'M','RRULE:FREQ=DAILY','SUMMARY:'+cl(h.name),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:'+cl(h.name),'END:VALARM','END:VEVENT'].join('\r\n'));
   try{saveFile(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Goal Tracker//EN',...ev,'END:VCALENDAR'].join('\r\n'),'text/calendar','goal-tracker-alarms.ics');toast('Open the file and tap Add All')}catch(_){toast('Could not create the calendar file')}};
 
+
+/* ---------- activities ---------- */
+const REM=[['4d','4 days before'],['3d','3 days before'],['2d','2 days before'],['1d','1 day before'],['morn','Morning of'],['1h','1 hour before'],['0','At the time']];
+const dDiff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+function evOcc(e,d){if(d<e.date)return false;if(d==e.date)return true;const a=parse(e.date),b=parse(d);switch(e.repeat){case'week':return a.getDay()==b.getDay();case'month':return a.getDate()==b.getDate();case'year':return a.getDate()==b.getDate()&&a.getMonth()==b.getMonth();default:return false}}
+function evNext(e,from){if(!e.repeat||e.repeat=='none')return e.date>=from?e.date:null;let d=from<e.date?e.date:from;for(let i=0;i<400;i++){if(evOcc(e,d))return d;d=addDays(d,1)}return null}
+function evOn(d){return(S.events||[]).filter(e=>evOcc(e,d)).sort((a,b)=>(a.time||'').localeCompare(b.time||''))}
+function evRems(e,occ){const out=[],rt=e.rtime||'07:00',at=(d,t)=>{const x=parse(d),[h,m]=t.split(':').map(Number);x.setHours(h,m,0,0);return x};
+  for(const k of e.rem||[]){if(/^\dd$/.test(k))out.push({k,when:at(addDays(occ,-parseInt(k)),rt)});else if(k=='morn')out.push({k,when:at(occ,e.time&&toMin(e.time)<toMin(rt)?e.time:rt)});else if(e.time&&k=='1h'){const w=at(occ,e.time);w.setMinutes(w.getMinutes()-60);out.push({k,when:w})}else if(e.time&&k=='0')out.push({k,when:at(occ,e.time)})}return out}
+function cdTxt(occ){const n=dDiff(occ,TODAY);return n==0?'Today':n==1?'Tomorrow':'In '+n+' days'}
+function occTxt(e,occ){const d=parse(occ);return WD[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate()+(e.time?' · '+fmtT(e.time):'')}
+function evRow(e,occ,showDate){const d=parse(occ),n=dDiff(occ,TODAY);return'<button class="ev" data-ev="'+esc(e.id)+'">'+(showDate?'<div class="when"><b>'+d.getDate()+'</b><span>'+MON[d.getMonth()].slice(0,3)+'</span></div>':'')+'<div class="what"><div>'+esc(e.title)+'</div><small>'+(showDate?WD[d.getDay()].slice(0,3)+(e.time?' · '+fmtT(e.time):' · all day'):(e.time?fmtT(e.time):'All day'))+(e.repeat&&e.repeat!='none'?' · repeats':'')+'</small></div>'+(showDate?'<span class="cd'+(n<=1?' hot':'')+'">'+cdTxt(occ)+'</span>':'')+'</button>'}
+function upList(days){const L=[];for(const e of S.events||[]){const o=evNext(e,TODAY);if(o&&dDiff(o,TODAY)<=days)L.push({e,o})}return L.sort((a,b)=>(a.o+(a.e.time||'')).localeCompare(b.o+(b.e.time||'')))}
+function renderUp(){const t=upList(7);$('#upToday').hidden=!t.length;$('#upTodayL').innerHTML=t.map(x=>evRow(x.e,x.o,true)).join('');
+  const c=upList(60);$('#upCal').innerHTML=c.length?c.slice(0,8).map(x=>evRow(x.e,x.o,true)).join(''):'<p class="small muted" style="margin:8px 0 0">Add exams, appointments or deadlines. You’ll get reminded days before.</p>'}
+function evDay(d){const L=evOn(d);return(L.length?'<div style="margin:6px 0 4px">'+L.map(e=>evRow(e,d,false)).join('')+'</div>':'')+(d>=TODAY?'<button class="btn quiet sm" id="evAddDay" style="margin:8px 0 4px">+ Add activity on this day</button>':'')}
+let evCur=null;
+function evOpen(id,date){const e=id?S.events.find(x=>x.id==id):null;if(id&&!e)return;evCur=id||null;$('#evEdT').textContent=e?'Edit activity':'New activity';$('#evTitle').value=e?e.title:'';$('#evDate').value=e?e.date:(date&&date>=TODAY?date:TODAY);$('#evTime').value=e?e.time||'':'';$('#evRep').value=e?e.repeat||'none':'none';$('#evRT').value=e?e.rtime||'07:00':'07:00';$('#evNote').value=e?e.note||'':'';
+  const on=e?e.rem||[]:['4d','1d','morn','1h','0'];$('#evRem').innerHTML=REM.map(([k,l])=>'<button type="button" data-k="'+k+'" class="'+(on.includes(k)?'on':'')+'">'+l+'</button>').join('');evRemState();$('#evDel').hidden=!e;$('#evErr').hidden=true;$('#evEd').classList.add('on');if(!e)setTimeout(()=>$('#evTitle').focus(),80)}
+function evRemState(){const t=!!$('#evTime').value;document.querySelectorAll('#evRem button').forEach(b=>{if(b.dataset.k=='1h'||b.dataset.k=='0')b.disabled=!t})}
+$('#evTime').addEventListener('input',evRemState);
+$('#evRem').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b&&!b.disabled)b.classList.toggle('on')});
+function evForm(){const title=$('#evTitle').value.trim(),date=$('#evDate').value;if(!title||!date){$('#evErr').textContent=!title?'Give it a name.':'Pick a date.';$('#evErr').hidden=false;return null}
+  const time=$('#evTime').value||'',rem=[...document.querySelectorAll('#evRem button.on')].map(b=>b.dataset.k).filter(k=>time||(k!='1h'&&k!='0'));
+  return{id:evCur||'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title,date,time,repeat:$('#evRep').value,rtime:$('#evRT').value||'07:00',rem,note:$('#evNote').value.trim()}}
+function evPut(e){const i=S.events.findIndex(x=>x.id==e.id);if(i>=0)S.events[i]=e;else S.events.push(e);save();renderUp();if($('#v-journal').classList.contains('on'))renderJournal()}
+$('#evCancel').onclick=()=>$('#evEd').classList.remove('on');
+$('#evSave').onclick=()=>{const e=evForm();if(!e)return;const isNew=!evCur;evPut(e);$('#evEd').classList.remove('on');sel=evNext(e,TODAY)||e.date;
+  if(isNew)choose('Saved. Add it to your iPhone Calendar too, so it rings even when this app is closed?','Add to Calendar','Not now',()=>evIcs(e));else toast('Saved. If it’s in your iPhone Calendar, add it again there too.')};
+$('#evDel').onclick=()=>{const id=evCur;ask('Delete this activity? If you added it to your iPhone Calendar, delete it there too.',()=>{S.events=S.events.filter(x=>x.id!=id);save();$('#evEd').classList.remove('on');renderUp();if($('#v-journal').classList.contains('on'))renderJournal()})};
+$('#evIcs').onclick=()=>{const e=evForm();if(!e)return;evPut(e);$('#evEd').classList.remove('on');evIcs(e)};
+$('#evAddTop').onclick=()=>evOpen(null,sel);
+$('#upCal').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b)evOpen(b.dataset.ev)});
+$('#upTodayL').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b)evOpen(b.dataset.ev)});
+function evIcs(e){const stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,''),cl=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n'),D=d=>d.replace(/-/g,''),T=t=>t.replace(':','')+'00';
+  const rr={week:'RRULE:FREQ=WEEKLY',month:'RRULE:FREQ=MONTHLY',year:'RRULE:FREQ=YEARLY'}[e.repeat]||'',al=(trig,txt)=>['BEGIN:VALARM','ACTION:DISPLAY','TRIGGER'+trig,'DESCRIPTION:'+cl(txt),'END:VALARM'];
+  const V=(uid,start,end,sum,desc,alarms)=>['BEGIN:VEVENT','UID:'+uid+'@goal-tracker','DTSTAMP:'+stamp,...start,...end,...(rr?[rr]:[]),'SUMMARY:'+cl(sum),...(desc?['DESCRIPTION:'+cl(desc)]:[]),...alarms,'END:VEVENT'];
+  const rem=e.rem||[],ev=[];let main=[];
+  if(e.time){if(rem.includes('1h'))main.push(...al(':-PT1H',e.title+' in 1 hour'));if(rem.includes('0'))main.push(...al(':PT0M',e.title));ev.push(V('gt-'+e.id,['DTSTART:'+D(e.date)+'T'+T(e.time)],['DURATION:PT1H'],e.title,e.note,main))}
+  else{if(rem.includes('morn'))main.push(...al(';RELATED=START:PT'+toMin(e.rtime||'07:00')+'M',e.title+' is today'));ev.push(V('gt-'+e.id,['DTSTART;VALUE=DATE:'+D(e.date)],['DTEND;VALUE=DATE:'+D(addDays(e.date,1))],e.title,e.note,main))}
+  const extra=rem.filter(k=>/^\dd$/.test(k)||(k=='morn'&&e.time));
+  for(const k of extra){const n=k=='morn'?0:parseInt(k),d=addDays(e.date,-n),t=k=='morn'&&e.time&&toMin(e.time)<toMin(e.rtime||'07:00')?e.time:(e.rtime||'07:00');
+    ev.push(V('gt-'+e.id+'-'+k,['DTSTART:'+D(d)+'T'+T(t)],['DURATION:PT5M'],(n?'In '+n+(n==1?' day: ':' days: '):'Today: ')+e.title,occTxt(e,e.date)+(e.note?'\n'+e.note:''),al(':PT0M',(n?'In '+n+(n==1?' day: ':' days: '):'Today: ')+e.title)))}
+  try{saveFile(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Goal Tracker//EN','CALSCALE:GREGORIAN',...ev.flat(),'END:VCALENDAR'].join('\r\n'),'text/calendar',(e.title.replace(/[^\w ]+/g,'').trim().slice(0,30)||'activity')+'.ics');toast(ev.length>1?'Open the file and tap Add All':'Open the file and tap Add to Calendar')}catch(_){toast('Could not create the calendar file')}}
+let evFired={},evSnz={},evAlCur=null,evLastChk=0;try{evFired=JSON.parse(localStorage.getItem('goalTracker.evFired'))||{}}catch(_){}
+function evCheck(){const now=Date.now();if(now-evLastChk<15000)return;evLastChk=now;
+  for(const k in evSnz)if(now>=evSnz[k].t){const x=evSnz[k];delete evSnz[k];evAlarm(x.e,x.o,x.k);return}
+  for(const e of S.events||[]){for(const occ of[evNext(e,TODAY),evNext(e,addDays(TODAY,1)),evNext(e,addDays(TODAY,4))].filter((v,i,a)=>v&&a.indexOf(v)==i)){if(dDiff(occ,TODAY)>5)continue;
+    for(const r of evRems(e,occ)){const key=e.id+'|'+occ+'|'+r.k,w=r.when.getTime();if(evFired[key]||now<w)continue;evFired[key]=now;try{localStorage.setItem('goalTracker.evFired',JSON.stringify(evFired))}catch(_){}
+      if(now-w<12*36e5){evAlarm(e,occ,r.k);return}}}}}
+function evAlarm(e,occ,k){evAlCur={e,o:occ,k};const n=dDiff(occ,TODAY);$('#eaWhen').textContent=k=='0'?'It’s time':k=='1h'?'In 1 hour':'Reminder';$('#eaCount').textContent=n==0?(e.time?fmtT(e.time):'Today'):n==1?'Tomorrow':'In '+n+' days';$('#eaName').textContent=e.title;$('#eaInfo').textContent=occTxt(e,occ)+(e.note?' · '+e.note:'');$('#evAlarm').classList.add('on');ring(true)}
+function evAlClose(){$('#evAlarm').classList.remove('on');ring(false)}
+$('#eaX').onclick=$('#eaOk').onclick=()=>{evAlClose();evAlCur=null};
+$('#eaSnz').onclick=()=>{const c=evAlCur;evAlClose();if(c){evSnz[c.e.id+c.k]={...c,t:Date.now()+36e5};toast('I’ll remind you again in 1 hour')}};
+
 /* ---------- alarms and focus ---------- */
 let ac=null;
 function arm(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.0001;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(_){}}
@@ -721,6 +803,7 @@ let lastMin=-1;
 function tick(){const d=new Date();if(ymd(d)!=TODAY){location.reload();return}
   if(S.focus){if(!$('#focus').classList.contains('on'))showFocus();else focusTick()}
   const nm=nowMin();if(nm!=lastMin){lastMin=nm;applyTheme();if($('#v-today').classList.contains('on'))renderNow()}
+  if(!S.focus&&!alarmH&&!$('#evAlarm').classList.contains('on'))evCheck();
   if(S.focus||alarmH)return;for(const h of S.habits){if(!h.time||isDone(TODAY,h.id)||!dueOn(h,TODAY))continue;const t=toMin(h.time),k=TODAY+h.id;if(snooze[h.id]&&nm>=snooze[h.id]){delete snooze[h.id];openAlarm(h);break}if(!fired[k]&&nm>=t&&nm<t+3){fired[k]=1;openAlarm(h);break}}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastMin=-1;tick()}});
 
@@ -809,12 +892,12 @@ function mergeS(L,R,B){L=JSON.parse(J(L));const res=JSON.parse(J(R));const first
     const re=id=>map[id]||id;if(Object.keys(map).length){L.habits=(L.habits||[]).filter(h=>!map[h.id]);for(const k of['log','part'])for(const d in L[k]||{})L[k][d]=[...new Set(L[k][d].map(re))];for(const x of L.sessions||[])x.id=re(x.id);for(const x of L.routines||[])x.ids=x.ids.map(re);for(const g of L.goals||[])if(g.ids)g.ids=g.ids.map(re);if(L.qf)L.qf.id=re(L.qf.id)}}
   for(const k of['log','part']){res[k]=res[k]||{};const l=L[k]||{},b=B[k]||{};for(const d of new Set([...Object.keys(l),...Object.keys(b)])){const ls=new Set(l[d]||[]),bs=new Set(b[d]||[]),rs=new Set(res[k][d]||[]);for(const x of ls)if(!bs.has(x))rs.add(x);for(const x of bs)if(!ls.has(x))rs.delete(x);if(rs.size)res[k][d]=[...rs];else delete res[k][d]}}
   for(const k of['notes','screen','energy','reflect','rest','seenRev']){res[k]=res[k]||{};const l=L[k]||{},b=B[k]||{};for(const key of new Set([...Object.keys(l),...Object.keys(b)]))if(J(l[key])!==J(b[key])){if(l[key]===undefined)delete res[k][key];else res[k][key]=l[key]}}
-  for(const k of['habits','routines','goals']){res[k]=res[k]||[];const l=L[k]||[],b=B[k]||[],bm={},lm={};for(const x of b)bm[x.id]=x;for(const x of l)lm[x.id]=x;
+  for(const k of['habits','routines','goals','events']){res[k]=res[k]||[];const l=L[k]||[],b=B[k]||[],bm={},lm={};for(const x of b)bm[x.id]=x;for(const x of l)lm[x.id]=x;
     for(const x of l)if(J(x)!==J(bm[x.id])){const i=res[k].findIndex(y=>y.id==x.id);if(i>=0)res[k][i]=x;else res[k].push(x)}
     for(const x of b)if(!lm[x.id])res[k]=res[k].filter(y=>y.id!=x.id);
     if(J(l.map(x=>x.id))!==J(b.map(x=>x.id))&&!first){const o=l.map(x=>x.id),ix=id=>{const i=o.indexOf(id);return i<0?1e9:i};res[k].sort((p,q)=>ix(p.id)-ix(q.id))}}
   res.sessions=res.sessions||[];const sk=x=>x.d+'|'+x.id+'|'+x.at+'|'+x.mins,have=new Set(res.sessions.map(sk)),inB=new Set((B.sessions||[]).map(sk));for(const x of L.sessions||[])if(!have.has(sk(x))&&!inB.has(sk(x)))res.sessions.push(x);
-  const SKIP=['log','part','notes','screen','energy','reflect','rest','seenRev','habits','routines','goals','sessions','focus','run'];for(const k of Object.keys(L))if(!SKIP.includes(k)&&J(L[k])!==J(B[k]))res[k]=L[k];
+  const SKIP=['log','part','notes','screen','energy','reflect','rest','seenRev','habits','routines','goals','events','sessions','focus','run'];for(const k of Object.keys(L))if(!SKIP.includes(k)&&J(L[k])!==J(B[k]))res[k]=L[k];
   if((L.backupAt||0)>(res.backupAt||0))res.backupAt=L.backupAt;
   const ids=new Set((res.habits||[]).map(h=>h.id));for(const k of['log','part'])for(const d in res[k]){res[k][d]=res[k][d].filter(x=>ids.has(x));if(!res[k][d].length)delete res[k][d]}
   for(const k of LOCALK)delete res[k];return res}
