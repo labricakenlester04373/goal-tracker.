@@ -27,7 +27,8 @@ input::placeholder,textarea::placeholder{color:var(--mute)}
 .mist{position:absolute;left:-50%;width:200%;height:22vh;bottom:6vh;background:radial-gradient(ellipse 30% 40% at 25% 60%,var(--paper),transparent 70%),radial-gradient(ellipse 25% 35% at 70% 50%,var(--paper),transparent 70%);opacity:.75;animation:drift 90s linear infinite alternate}
 .still .mist{animation:none}
 @keyframes drift{to{transform:translateX(18%)}}
-main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 96px)}
+#drag{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 96px)}
 .view{display:none}.view.on{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
 .date{font-size:13px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
@@ -41,6 +42,7 @@ svg.enso{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .enso .ghost{stroke-width:12;opacity:.07;filter:url(#brush)}
 .enso .ink{stroke-width:12;stroke-dasharray:100 100;stroke-dashoffset:100;filter:url(#brush);transition:stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1),opacity .4s}
 .enso .dry{stroke-width:2.5;opacity:.45;stroke-dasharray:100 100;stroke-dashoffset:100;filter:url(#brush);transition:stroke-dashoffset 1.9s cubic-bezier(.45,0,.2,1)}
+.has-drag .cnt{display:none}.cnt2{display:none;text-align:center;font-size:22px;margin:-4px 0 0}.has-drag .cnt2{display:block}.cnt2 small{font-size:13px;color:var(--mute);font-family:-apple-system,sans-serif}
 .cnt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:40px;line-height:1}
 .cnt small{display:block;font-size:13px;color:var(--mute);margin-top:6px;font-family:-apple-system,sans-serif;letter-spacing:.04em}
 .seal{position:absolute;right:6px;bottom:14px;width:46px;height:46px;border-radius:7px;background:var(--seal);color:var(--sealtx);display:flex;align-items:center;justify-content:center;font-size:24px;font-family:serif;opacity:0;transform:scale(1.8) rotate(-14deg);pointer-events:none}
@@ -109,7 +111,7 @@ h2{font-size:19px;margin:0 0 8px}
 .wmprev img{width:100%;height:100%;object-fit:contain;mix-blend-mode:var(--wmBlend);filter:var(--wmFilter)}
 .file{position:relative;overflow:hidden;display:inline-block}.file input{position:absolute;inset:0;opacity:0}
 #csvOut{display:none;margin-top:10px;font-size:11px}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:var(--paper);border-top:1px solid var(--line);transition:background .8s}
+.tabs{z-index:3;position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:var(--paper);border-top:1px solid var(--line);transition:background .8s}
 .tabs button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mute);padding:4px}
 .tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabs button.on{color:var(--ink)}
@@ -130,6 +132,7 @@ h2{font-size:19px;margin:0 0 8px}
 </style>
 </head>
 <body>
+<canvas id="drag" aria-hidden="true"></canvas>
 <div id="paper"><svg id="hills" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 140V92c30-10 52-38 80-40s40 22 62 20 36-44 66-46 44 34 70 36 40-18 62-16 44 20 60 26v68z" opacity=".55"/><path fill="currentColor" d="M0 140v-24c40-6 70-30 104-28s56 24 92 22 62-30 100-28 74 26 104 30v28z"/></svg><div class="mist"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="brush" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs></svg>
 <main>
@@ -138,11 +141,11 @@ h2{font-size:19px;margin:0 0 8px}
   <div class="greet" id="greet"></div>
   <p class="quote" id="quote"></p>
   <div class="ringw">
-    <img id="wm" alt="" hidden>
     <svg class="enso" viewBox="0 0 200 200" aria-hidden="true"><path class="ghost" d="M139 32.5A78 78 0 1 1 100 22" pathLength="100"/><path class="ink" id="ink" d="M139 32.5A78 78 0 1 1 100 22" pathLength="100"/><path class="dry" id="dry" d="M139 32.5A78 78 0 1 1 100 22" pathLength="100" transform="translate(100 100) scale(.9) translate(-100 -100)"/></svg>
     <div class="cnt" id="cnt"></div>
     <div class="seal" id="seal" aria-hidden="true">完</div>
   </div>
+  <div class="cnt2 serif" id="cnt2"></div>
   <p class="cap" id="cap"></p>
   <div class="card now" id="now"><div class="lbl" id="nowLbl">Now</div><div class="nm-big" id="nowName"></div><div class="sub" id="nowSub"></div><div class="btns" id="nowBtns"></div></div>
   <div class="card"><div class="lbl">Today</div><ul class="list" id="list"></ul></div>
@@ -166,9 +169,9 @@ h2{font-size:19px;margin:0 0 8px}
   <div class="card"><h2>Look</h2>
     <div class="lbl">Paper</div><div class="seg" id="themeSeg"><button data-t="auto">Auto</button><button data-t="paper">Day</button><button data-t="night">Night</button></div>
     <p class="small muted" style="margin:6px 0 0">Auto switches to night ink from 7 PM to 5 AM.</p>
-    <div class="lbl" style="margin-top:14px">Drifting mist</div><div class="seg" id="motionSeg"><button data-m="1">On</button><button data-m="0">Off</button></div>
+    <div class="lbl" style="margin-top:14px">Movement (dragon and mist)</div><div class="seg" id="motionSeg"><button data-m="1">On</button><button data-m="0">Off</button></div>
   </div>
-  <div class="card"><h2>Ink picture</h2><p class="small muted" style="margin:0">A picture that sits faintly inside your circle, like a watermark. Its ink deepens on the days you show up. Plain backgrounds are removed for you.</p>
+  <div class="card"><h2>Your dragon</h2><p class="small muted" style="margin:0">Choose a sketch on plain paper. The background is removed and it comes alive in ink: it rests in your circle, visits each habit you finish, coils around the circle when the day is done, and comes when you tap the paper. Its ink deepens on the days you show up.</p>
     <div class="wmprev"><div class="box" id="wmBox"></div><div style="display:flex;flex-direction:column;gap:8px"><label class="btn file">Choose picture<input type="file" id="wmIn" accept="image/*"></label><button class="btn quiet" id="wmDel">Remove</button></div></div></div>
   <div class="card"><h2>Screen time</h2>
     <label class="small muted">Daily goal in hours<input type="number" id="stGoal" min="0.5" max="16" step="0.5" inputmode="decimal" style="margin-top:6px"></label>
@@ -320,10 +323,10 @@ function renderToday(pop){const d=new Date(),h=d.getHours();
   $('#greet').textContent=h<5?'Still night.':h<12?'Good morning.':h<18?'Good afternoon.':'Good evening.';
   const q=QUOTES[Math.floor(parse(TODAY).getTime()/864e5)%QUOTES.length];$('#quote').innerHTML='“'+esc(q[0])+'”<span>'+esc(q[1])+'</span>';
   const n=doneN(TODAY),t=S.habits.length,f=frac(TODAY);setInk('#ink','#dry',f);
-  $('#cnt').innerHTML=n+'<small>of '+t+' today</small>';$('#seal').classList.toggle('on',allDone(TODAY));
+  $('#cnt').innerHTML=n+'<small>of '+t+' today</small>';$('#cnt2').innerHTML=n+' <small>of '+t+' today</small>';$('#seal').classList.toggle('on',allDone(TODAY));
   let sh=0;for(let i=0;i<7;i++)if(showed(addDays(TODAY,-i)))sh++;
-  const src=wmSrc(),wm=$('#wm');if(src){if(wm.getAttribute('src')!=src)wm.src=src;wm.hidden=false;wm.style.opacity=(.1+.26*sh/7).toFixed(2)}else wm.hidden=true;
-  $('#cap').textContent=allDone(TODAY)?'The circle is closed. Rest well.':n?'One stroke at a time.':src?'Your picture’s ink deepens on the days you show up.':'The circle closes as your day fills.';
+  const src=wmSrc();document.body.classList.toggle('has-drag',!!src);buildSprite();
+  $('#cap').textContent=allDone(TODAY)?'The circle is closed. Rest well.':n?'One stroke at a time.':src?'Tap your dragon, or tap the paper and it will come.':'The circle closes as your day fills.';
   $('#list').innerHTML=S.habits.slice().sort((p,q)=>(p.time?toMin(p.time):1e4)-(q.time?toMin(q.time):1e4)).map(x=>{const dn=isDone(TODAY,x.id),meta=[x.time?fmtT(x.time):'',x.mins?fmtM(x.mins)+' focus':''].filter(Boolean).join(' · ');
     return'<li class="row'+(dn?' done':'')+(pop==x.id?' pop':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span>'+(meta?'<span class="t">'+meta+'</span>':'')+'</div>'+(x.mins&&!dn&&!S.focus?'<button class="fbtn" data-f="1">Focus</button>':'')+'</li>'}).join('');
   const mon=monOf(TODAY);let wk=0;$('#week').innerHTML=[0,1,2,3,4,5,6].map(i=>{const dd=addDays(mon,i),fu=dd>TODAY,fr=fu?0:frac(dd);if(!fu&&showed(dd))wk++;return'<div class="wd'+(dd==TODAY?' today':'')+'"><div class="dot"><i style="opacity:'+(fr*.85).toFixed(2)+'"></i></div>'+'MTWTFSS'[i]+'</div>'}).join('');
@@ -333,7 +336,7 @@ function renderToday(pop){const d=new Date(),h=d.getHours();
   stMsg();renderNow()}
 function stMsg(){const v=S.screen[TODAY];$('#stMsg').textContent=v==null?'Goal: under '+S.screenGoal+' h':v<=S.screenGoal?'Under your '+S.screenGoal+' h goal. Lovely.':'Goal is '+S.screenGoal+' h. Tomorrow is new.'}
 function toggle(d,id){const l=S.log[d]||(S.log[d]=[]),i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);if(!l.length)delete S.log[d];save()}
-function markDone(id,quiet){const was=allDone(TODAY);if(!isDone(TODAY,id))toggle(TODAY,id);renderToday(id);if(!was&&allDone(TODAY))toast('Today is complete. Rest well.');else if(!quiet)toast(KIND[Math.floor(Math.random()*KIND.length)])}
+function markDone(id,quiet){const was=allDone(TODAY);if(!isDone(TODAY,id))toggle(TODAY,id);renderToday(id);if(!was&&allDone(TODAY)){toast('Today is complete. Rest well.');dragonCelebrate()}else if(!quiet){dragonVisit(id);toast(KIND[Math.floor(Math.random()*KIND.length)])}}
 $('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const id=r.dataset.id,h=S.habits.find(x=>x.id==id);
   if(e.target.closest('.fbtn')){if(h)startFocus(h);return}
   if(e.target.closest('.chk')){if(isDone(TODAY,id)){toggle(TODAY,id);renderToday()}else markDone(id)}});
@@ -415,7 +418,7 @@ function startFocus(h){S.focus={id:h.id,start:Date.now(),end:Date.now()+(h.mins|
 function showFocus(){const f=S.focus,h=f&&S.habits.find(x=>x.id==f.id);if(!h){$('#focus').classList.remove('on');return}$('#fcName').textContent=h.name;$('#focus').classList.add('on');focusTick()}
 function focusTick(){const f=S.focus;if(!f)return;const left=f.end-Date.now(),tot=f.end-(f.start||f.end-1500000);if(left<=0){endFocus(true);ring(true);setTimeout(()=>ring(false),8000);return}
   const s=Math.ceil(left/1000);$('#fcLeft').textContent=(s>=3600?Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)):Math.floor(s/60))+':'+pad(s%60);setInk('#fInk','#fDry',Math.min(1,Math.max(.01,1-left/tot)))}
-function endFocus(done){const f=S.focus;delete S.focus;save();$('#focus').classList.remove('on');if(f&&done)markDone(f.id,true),toast('Focus complete. Well done.');else renderToday()}
+function endFocus(done){const f=S.focus;delete S.focus;save();$('#focus').classList.remove('on');setTimeout(wake,50);if(f&&done)markDone(f.id,true),toast('Focus complete. Well done.');else renderToday()}
 $('#fcDone').onclick=()=>endFocus(true);$('#fcStop').onclick=()=>ask('Stop this focus session?',()=>endFocus(false));
 document.addEventListener('pointerdown',()=>{if(!ac||ac.state!='running')arm()},{passive:true});
 let lastMin=-1;
@@ -425,11 +428,68 @@ function tick(){const d=new Date();if(ymd(d)!=TODAY){location.reload();return}
   if(S.focus||alarmH)return;for(const h of S.habits){if(!h.time||isDone(TODAY,h.id))continue;const t=toMin(h.time),k=TODAY+h.id;if(snooze[h.id]&&nm>=snooze[h.id]){delete snooze[h.id];openAlarm(h);break}if(!fired[k]&&nm>=t&&nm<t+3){fired[k]=1;openAlarm(h);break}}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastMin=-1;tick()}});
 
+/* ---------- living ink dragon ---------- */
+const DC=$('#drag'),dx=DC.getContext('2d');let VW=0,VH=0;
+function dSize(){const k=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;DC.width=VW*k;DC.height=VH*k;dx.setTransform(k,0,0,k,0,0)}
+const SP={src:'',day:null,night:null,w:0,h:0};
+function tint(alpha,w,h,col){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),d=x.createImageData(w,h);for(let i=0;i<w*h;i++){d.data[i*4]=col[0];d.data[i*4+1]=col[1];d.data[i*4+2]=col[2];d.data[i*4+3]=alpha[i]}x.putImageData(d,0,0);return c}
+function buildSprite(){const src=wmSrc();if(src==SP.src)return;SP.src=src;SP.day=SP.night=null;if(!src){dragonDraw(performance.now());return}
+  const im=new Image();im.onload=()=>{const k=Math.min(1,440/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const a=x.getImageData(0,0,w,h).data,al=new Uint8ClampedArray(w*h);let x0=w,y0=h,x1=0,y1=0;const cl=[0,(w-1)*4,(h-1)*w*4,(h*w-1)*4].filter(p=>a[p+3]>200).map(p=>a[p]*.3+a[p+1]*.59+a[p+2]*.11),inv=cl.length>1&&cl.reduce((q,v)=>q+v,0)/cl.length<110;
+    for(let i=0;i<w*h;i++){const p=i*4,l0=a[p]*.3+a[p+1]*.59+a[p+2]*.11,l=inv?255-l0:l0,v=Math.max(0,Math.min(1,(212-l)/135))*a[p+3]/255;al[i]=v*255;if(v>.2){const xx=i%w,yy=(i/w)|0;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}}
+    for(let xx=0;xx<w;xx++){let c=0;for(let yy=0;yy<h;yy++)if(al[yy*w+xx]>50)c++;if(c>h*.45)for(let yy=0;yy<h;yy++)al[yy*w+xx]=0}for(let yy=0;yy<h;yy++){let c=0;for(let xx=0;xx<w;xx++)if(al[yy*w+xx]>50)c++;if(c>w*.45)al.fill(0,yy*w,yy*w+w)}
+    x0=w;y0=h;x1=0;y1=0;for(let i=0;i<w*h;i++)if(al[i]>50){const xx=i%w,yy=(i/w)|0;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
+    if(x1<=x0||y1<=y0)return;x0=Math.max(0,x0-3);y0=Math.max(0,y0-3);x1=Math.min(w-1,x1+3);y1=Math.min(h-1,y1+3);const cw=x1-x0+1,ch=y1-y0+1,cr=new Uint8ClampedArray(cw*ch);for(let j=0;j<ch;j++)cr.set(al.subarray((j+y0)*w+x0,(j+y0)*w+x0+cw),j*cw);
+    SP.w=cw;SP.h=ch;SP.day=tint(cr,cw,ch,[43,41,38]);SP.night=tint(cr,cw,ch,[232,226,213]);D.x=D.x||VW/2;D.y=D.y||VH*.3;dragonDraw(performance.now())};im.src=src}
+const D={x:0,y:0,vx:0,vy:0,ang:0,size:0,amp:.6,mode:'home',tgt:null,until:0,th:0,spin:0,next:performance.now()+30000};
+const FX=[];
+const ringEl=$('.ringw');
+function homeOf(){const r=ringEl.getBoundingClientRect(),today=$('#v-today').classList.contains('on');if(today&&r.bottom>VH*.12&&r.top<VH*.7)return{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width*.74,ring:r};return{x:VW-Math.min(70,VW*.16),y:VH*.42,s:120}}
+function dragonGo(mode,tgt,ms){if(!SP.day)return;D.mode=mode;D.tgt=tgt;D.until=performance.now()+(ms||0);D.th=Math.atan2(D.y-(tgt&&tgt.y||0),D.x-(tgt&&tgt.x||0));wake()}
+function ripple(x,y,big){FX.push({x,y,r:big?20:8,life:1,ring:1,big})}
+function rowPt(id){const r=document.querySelector('#list .row[data-id="'+CSS.escape(id)+'"]');if(!r)return null;const b=r.getBoundingClientRect();return{x:b.left+b.width*.78,y:b.top+b.height/2}}
+function dragonVisit(id){const p=rowPt(id);if(p)ripple(p.x-b4(),p.y);dragonGo('visit',{id},9000)}
+const b4=()=>Math.min(VW*.5,170);
+function dragonCelebrate(){dragonGo('coil',null,5200)}
+const LINES=['The dragon stretches. Keep going.','It circles back to you.','A slow breath together.','Still here, still with you.','It curls up, content.'];
+let raf=0,last=0;
+function wake(){if(!raf&&motionOn()&&!document.hidden&&!S.focus){last=0;raf=requestAnimationFrame(dragonLoop)}}
+function dragonLoop(t){raf=0;if(document.hidden||S.focus)return;if(!motionOn()){dragonDraw(t);return}raf=requestAnimationFrame(dragonLoop);if(last&&t-last<30)return;const dt=last?Math.min(3,(t-last)/16.7):1;last=t;dragonStep(t,dt);dragonDraw(t)}
+function dragonStep(t,dt){const H=homeOf();let tx=H.x,ty=H.y,size=H.s,amp=.55,maxV=5;
+  if(D.mode=='home'){ty+=Math.sin(t/1700)*5;tx+=Math.sin(t/2900)*4;if(t>D.next&&$('#v-today').classList.contains('on')&&H.ring){D.mode='wander';D.until=t+16000}}
+  if(D.mode=='wander'){const u=(t%26000)/26000*6.283;tx=VW*(.5+.36*Math.sin(u*1.3+.6));ty=VH*(.5+.32*Math.sin(u*2.1));size=H.s*.82;amp=1.2;maxV=2.6;if(t>D.until){D.mode='home';D.next=t+40000+Math.random()*30000}}
+  if(D.mode=='visit'){const p=D.tgt&&rowPt(D.tgt.id);if(!p||t>D.until)D.mode='home';else{const ox=p.x-b4(),d=Math.hypot(ox-D.x,p.y-D.y);size=Math.min(H.s,150)*.8;amp=1.1;if(d<60||D.tgt.at){D.tgt.at=1;D.th+=.035*dt;tx=ox+Math.cos(D.th)*46;ty=p.y+Math.sin(D.th)*26;if(D.th>9.5+(D.tgt.t0||(D.tgt.t0=D.th)))D.mode='home'}else{tx=ox;ty=p.y}}}
+  if(D.mode=='coil'){if(!H.ring||t>D.until)D.mode='home';else{D.th+=.03*dt;const R=H.ring.width*.42;tx=H.x+Math.cos(D.th)*R;ty=H.y+Math.sin(D.th)*R;size=H.s*.7;amp=1.3}}
+  if(D.mode=='go'){if(t>D.until)D.mode='home';else{tx=D.tgt.x;ty=D.tgt.y;size=Math.min(H.s,170)*.85;amp=1.1}}
+  if(D.mode=='curl'){if(t>D.until)D.mode='home';D.spin+=.11*dt;amp=1.6}else D.spin*=.9;
+  const ax=(tx-D.x)*.05,ay=(ty-D.y)*.05;D.vx+=(ax-D.vx)*.09*dt;D.vy+=(ay-D.vy)*.09*dt;const sp=Math.hypot(D.vx,D.vy);if(sp>maxV){D.vx*=maxV/sp;D.vy*=maxV/sp}
+  D.x+=D.vx*dt;D.y+=D.vy*dt;D.size+=(size-D.size)*.05*dt;D.amp+=(amp-D.amp)*.05*dt;
+  const want=sp>1.1?Math.atan2(D.vy,D.vx)+Math.PI/2:Math.sin(t/2300)*.06;let da=want-D.ang;da=Math.atan2(Math.sin(da),Math.cos(da));D.ang+=da*.06*dt*Math.min(1,sp/1.1+.35);
+  if(sp>1.6&&Math.random()<.25*dt){const tl=D.size*.45;FX.push({x:D.x-Math.sin(D.ang)*-tl+(Math.random()-.5)*8,y:D.y+Math.cos(D.ang)*tl+(Math.random()-.5)*8,r:3+Math.random()*4,life:1})}
+  for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.life-=(f.ring?.012:.018)*dt;f.r+=(f.ring?(f.big?1.6:.9):.25)*dt;if(f.life<=0)FX.splice(i,1)}}
+function dragonDraw(t){dx.clearRect(0,0,VW,VH);const night=document.documentElement.classList.contains('night'),col=night?'232,226,213':'43,41,38';
+  for(const f of FX){dx.globalAlpha=f.life*(f.ring?.35:.05);if(f.ring){dx.strokeStyle='rgb('+col+')';dx.lineWidth=1.5;dx.beginPath();dx.arc(f.x,f.y,f.r,0,6.283);dx.stroke()}else{dx.fillStyle='rgb('+col+')';dx.beginPath();dx.arc(f.x,f.y,f.r,0,6.283);dx.fill()}}
+  const img=night?SP.night:SP.day;if(!img){dx.globalAlpha=1;return}
+  if(!D.size){const H=homeOf();D.x=H.x;D.y=H.y;D.size=H.s}
+  if(!motionOn()){const H=homeOf();D.x=H.x;D.y=H.y;D.size=H.s;D.ang=0}
+  let sh=0;for(let i=0;i<7;i++)if(showed(addDays(TODAY,-i)))sh++;
+  const h=D.size,w=h*SP.w/SP.h,n=Math.ceil(h/2.5),ph=t/520,mv=motionOn()?1:0;dx.globalAlpha=.55+.4*sh/7;
+  dx.save();dx.translate(D.x,D.y);dx.rotate(D.ang+D.spin);const sc=1+Math.sin(D.spin)*.06;dx.scale(sc,sc);
+  for(let i=0;i<n;i++){const f=i/n,off=mv*Math.sin(f*7.5-ph)*D.amp*w*.055*(.2+f*1.1),sw=mv*Math.cos(f*7.5-ph)*.012*D.amp;
+    dx.drawImage(img,0,f*SP.h,SP.w,SP.h/n+1.5,-w/2+off-w*sw,-h/2+f*h,w*(1+sw*2),h/n+1.6)}
+  dx.restore();dx.globalAlpha=1}
+document.addEventListener('pointerdown',e=>{if(!SP.day||S.focus||$('#alarm').classList.contains('on'))return;const el=e.target;if(el.closest('button,input,textarea,select,label,a,.row,.tabs,.dlg,.ov'))return;
+  const d=Math.hypot(e.clientX-D.x,e.clientY-D.y);if(d<D.size*.42){D.mode='curl';D.until=performance.now()+1300;ripple(D.x,D.y,1);toast(LINES[Math.floor(Math.random()*LINES.length)]);wake();return}
+  if(el.closest('.card'))return;ripple(e.clientX,e.clientY);dragonGo('go',{x:e.clientX,y:e.clientY},3200)},{passive:true});
+addEventListener('resize',()=>{dSize();dragonDraw(performance.now())});
+addEventListener('scroll',()=>{if(!motionOn())dragonDraw(performance.now())},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+dSize();
+
 /* ---------- views ---------- */
 const R={today:()=>renderToday(),journal:renderJournal,set:renderSet};
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));R[v]();window.scrollTo(0,0)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
-applyTheme();renderToday();if(S.focus)showFocus();setInterval(tick,1000);tick();
+applyTheme();renderToday();if(S.focus)showFocus();wake();setInterval(tick,1000);tick();
 })();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
