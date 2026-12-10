@@ -107,6 +107,19 @@ h2{font-size:19px;margin:0 0 8px}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:8px}
 .seg button{flex:1;border-radius:999px;padding:7px;font-size:14px;color:var(--ink2)}
 .seg button.on{background:var(--ink);color:var(--paper)}
+
+.jhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.seg.wseg{margin:0;flex:none;width:118px;padding:2px}.seg.wseg button{padding:4px;font-size:12.5px}
+.whero{display:flex;align-items:flex-end;justify-content:space-between;margin:10px 0 4px}.whero .big{font:400 46px/1 var(--serif,Georgia,serif);letter-spacing:-.02em}.whero .big small{font-size:15px;color:var(--mute);margin-left:4px;letter-spacing:0}.whero .side{text-align:right;font-size:13px;color:var(--ink2);line-height:1.5}.whero .side b{font-weight:500;color:var(--ink)}
+.igrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,24px) 30px;align-items:center;row-gap:6px;column-gap:2px;margin-top:14px;font-size:14px}
+.igrid .hd{font-size:11px;color:var(--mute);text-align:center}.igrid .hd.now{color:var(--seal)}
+.igrid .nm{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13.5px;line-height:1.25;padding-right:6px}.igrid .ct{font-size:12px;color:var(--mute);text-align:right}
+.igrid .c{width:16px;height:16px;border-radius:50%;justify-self:center;position:relative}
+.igrid .c.d{background:var(--ink)}.igrid .c.p{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--ink)}.igrid .c.m{box-shadow:inset 0 0 0 1.5px var(--line)}.igrid .c.o{width:5px;height:5px;background:var(--line)}.igrid .c.r{width:12px;height:2px;border-radius:1px;background:var(--line)}.igrid .c.f{width:4px;height:4px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.ikey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin-top:12px}.ikey span{display:inline-flex;align-items:center;gap:5px}.ikey i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.wnotes{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--ink2);line-height:1.55}.wnotes p{margin:0 0 6px}
+.daysheet{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;margin-top:6px}.strip i{height:14px;border-radius:2px;background:var(--line);opacity:.55}.strip i.d{background:var(--ink);opacity:1}.strip i.p{background:var(--ink2);opacity:.6}.strip i.x{opacity:.18}
+.sess{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.sess:last-child{border:0}.sess span{font-size:12.5px;color:var(--mute);text-align:right}
 .setseg{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:5;background:var(--paper);margin:10px 0 14px;box-shadow:0 6px 14px -8px rgba(0,0,0,.18)}.setseg button{padding:8px 4px;font-size:13.5px;white-space:nowrap}
 .steps{padding-left:20px;margin:8px 0 0;font-size:14px;color:var(--ink2)}.steps li{margin:6px 0}
 .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink2);width:56px}.sw i{width:36px;height:36px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px var(--line)}.sw.on i{border-color:var(--ink)}.sw.lock{opacity:.4}
@@ -189,13 +202,19 @@ h2{font-size:19px;margin:0 0 8px}
 
 <section class="view" id="v-journal">
   <h1>Journal</h1>
-  <div class="card" id="revCard"><div class="lbl">Weekly review</div><div class="seg" id="revSeg"><button data-w="this">This week</button><button data-w="last">Last week</button></div><div id="review"></div></div>
-  <div class="card"><div class="lbl">Focus time</div><div id="fstats"></div></div>
-  <p class="muted small" style="margin:14px 0 6px">Tap a day to see it or fix a check-in.</p>
-  <div class="card"><div class="calh"><button id="calP" aria-label="Previous month">‹</button><h2 id="calT" style="margin:0"></h2><button id="calN" aria-label="Next month">›</button></div><div class="cal" id="cal"></div></div>
-  <div class="card" id="dayBox"></div>
-  <div class="card"><div class="lbl">Last 30 days</div><div id="h30"></div></div>
-  <div class="card"><div class="lbl">Weekly reflection</div><p class="small muted" style="margin:6px 0 8px">What went well this week? What would make next week lighter?</p><textarea id="refl" rows="4" maxlength="1200" placeholder="A few honest lines"></textarea><div id="pastR"></div></div>
+  <div class="seg setseg" id="jSeg"><button data-p="week">Week</button><button data-p="cal">Calendar</button><button data-p="focus">Focus</button></div>
+  <div data-jp="week">
+    <div class="card" id="revCard"><div class="jhead"><div class="lbl" id="wkLbl">This week</div><div class="seg wseg" id="revSeg"><button data-w="this">This</button><button data-w="last">Last</button></div></div><div id="review"></div></div>
+    <div class="card"><div class="lbl">Weekly reflection</div><p class="small muted" style="margin:6px 0 8px">What went well this week? What would make next week lighter?</p><textarea id="refl" rows="3" maxlength="1200" placeholder="A few honest lines"></textarea><details class="later" id="pastBox" hidden><summary id="pastSum">Past weeks</summary><div id="pastR"></div></details></div>
+  </div>
+  <div data-jp="cal">
+    <div class="card"><div class="calh"><button id="calP" aria-label="Previous month">‹</button><h2 id="calT" style="margin:0"></h2><button id="calN" aria-label="Next month">›</button></div><p class="small muted" id="calSum" style="text-align:center;margin:2px 0 0"></p><div class="cal" id="cal"></div><div class="daysheet" id="dayBox"></div></div>
+    <div class="card"><div class="lbl">Last 30 days</div><p class="small muted" style="margin:4px 0 0">Each mark is one day, oldest on the left.</p><div id="h30"></div></div>
+  </div>
+  <div data-jp="focus">
+    <div class="card"><div class="lbl">Focus time</div><div id="fstats"></div></div>
+    <div class="card"><div class="lbl">Recent sessions</div><div id="fsess"></div></div>
+  </div>
 </section>
 
 <section class="view" id="v-set">
@@ -237,7 +256,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 29 · Settings in sections</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 30 · New journal</p>
 </section>
 </main>
 
@@ -500,7 +519,7 @@ function renderNudges(){let h='';const rw=reviewDue();if(rw&&S.habits.length)h+=
   const days=S.backupAt?Math.floor((Date.now()-S.backupAt)/864e5):null,snz=S.bkSnooze&&Date.now()-S.bkSnooze<2*864e5;
   if(S.habits.length&&!snz&&(days==null||days>=7))h+='<div class="card nudge"><div class="lbl">Backup</div><p style="margin:6px 0 0">'+(days==null?'You haven’t saved a backup yet.':'Your last backup was '+days+' days ago.')+' Save one to Files so your progress is always safe.</p><div class="btns"><button class="btn solid" data-n="backup">Back up now</button><button class="btn quiet" data-n="later">Later</button></div></div>';
   $('#nudges').innerHTML=h}
-$('#nudges').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const n=b.dataset.n;if(n=='backup')fullBackup();else if(n=='later'){S.bkSnooze=Date.now();save();renderNudges()}else{const wk=reviewDue();if(wk){S.seenRev[wk]=1;save();revWeek=wk}show('journal');setTimeout(()=>$('#revCard').scrollIntoView({behavior:'smooth'}),60)}});
+$('#nudges').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const n=b.dataset.n;if(n=='backup')fullBackup();else if(n=='later'){S.bkSnooze=Date.now();save();renderNudges()}else{const wk=reviewDue();if(wk){S.seenRev[wk]=1;save();revWeek=wk}jP='week';show('journal')}});
 function fullBackup(){const data=JSON.stringify({app:'goal-tracker',version:2,saved:new Date().toISOString(),S});try{saveFile(data,'application/json','goal-tracker-backup-'+TODAY+'.json')}catch(_){}S.backupAt=Date.now();save();toast('Backup saved. Keep it in Files or iCloud Drive.');renderNudges();if($('#bkInfo'))renderBk()}
 function renderBk(){const d=S.backupAt?Math.floor((Date.now()-S.backupAt)/864e5):null;$('#bkInfo').textContent=d==null?'No full backup saved yet.':'Last full backup: '+(d==0?'today':d==1?'yesterday':d+' days ago')+'.'}
 /* routines */
@@ -523,16 +542,22 @@ $('#stIn').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v
 
 /* ---------- journal ---------- */
 let calM=parse(TODAY.slice(0,8)+'01'),sel=TODAY;
-function renderJournal(){const y=calM.getFullYear(),m=calM.getMonth();$('#calT').textContent=MON[m]+' '+y;
-  const first=ymd(calM),off=(calM.getDay()+6)%7,days=new Date(y,m+1,0).getDate();let h='MTWTFSS'.split('').map(c=>'<div class="h">'+c+'</div>').join('');
+function renderJournal(){jPane(jP);const y=calM.getFullYear(),m=calM.getMonth();$('#calT').textContent=MON[m]+' '+y;
+  const first=ymd(calM),off=(calM.getDay()+6)%7,days=new Date(y,m+1,0).getDate();let h='MTWTFSS'.split('').map(c=>'<div class="h">'+c+'</div>').join('');let full=0,any=0,past=0;
   for(let i=0;i<off;i++)h+='<div></div>';
-  for(let i=0;i<days;i++){const d=addDays(first,i),fu=d>TODAY,f=fu?0:frac(d),a=(f*.85).toFixed(2);h+='<button data-d="'+d+'"'+(fu?' disabled':'')+' class="'+(f>.55?'dark ':'')+(isRest(d)?'rest ':'')+(d==sel?'sel':'')+'" aria-label="'+d+(isRest(d)?', rest day':'')+'"><i style="opacity:'+a+'"></i><b>'+(i+1)+'</b></button>'}
+  for(let i=0;i<days;i++){const d=addDays(first,i),fu=d>TODAY,f=fu?0:frac(d),a=(f*.85).toFixed(2);if(!fu){past++;if(showed(d))any++;if(allDone(d))full++}h+='<button data-d="'+d+'"'+(fu?' disabled':'')+' class="'+(f>.55?'dark ':'')+(isRest(d)?'rest ':'')+(d==sel?'sel':'')+'" aria-label="'+d+(isRest(d)?', rest day':'')+'"><i style="opacity:'+a+'"></i><b>'+(i+1)+'</b></button>'}
   $('#cal').innerHTML=h;$('#calN').style.visibility=y*12+m>=new Date().getFullYear()*12+new Date().getMonth()?'hidden':'visible';
-  const sd=parse(sel);$('#dayBox').innerHTML='<div class="lbl">'+WD[sd.getDay()]+', '+MON[sd.getMonth()]+' '+sd.getDate()+'</div><ul class="list">'+S.habits.map(x=>{const dn=isDone(sel,x.id);return'<li class="row'+(dn?' done':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span></div></li>'}).join('')+'</ul>'+(S.notes[sel]?'<div class="past"><b>Note</b>'+esc(S.notes[sel])+'</div>':'')+(S.screen[sel]!=null?'<p class="small muted" style="margin:4px 0 0">Screen time: '+S.screen[sel]+' h</p>':'');
-  $('#h30').innerHTML=S.habits.length?S.habits.map(x=>{let c=0,dd=0;for(let i=0;i<30;i++){const d=addDays(TODAY,-i);if(dueOn(x,d)||isDone(d,x.id))dd++;if(isDone(d,x.id))c++}dd=Math.max(dd,c,1);return'<div class="hrow"><div class="top">'+esc(x.name)+'<span>'+c+' of '+dd+' due days</span></div><div class="bar"><i style="width:'+Math.round(c/dd*100)+'%"></i></div></div>'}).join(''):'<p class="small muted">No habits yet.</p>';
+  $('#calSum').textContent=past?any+' of '+past+' days lit · '+full+(full==1?' day':' days')+' all done':'';
+  const sd=parse(sel);$('#dayBox').innerHTML='<div class="lbl">'+WD[sd.getDay()]+', '+MON[sd.getMonth()]+' '+sd.getDate()+(S.energy[sel]?' · energy '+S.energy[sel]+' of 5':'')+'</div><ul class="list">'+S.habits.map(x=>{const dn=isDone(sel,x.id);return'<li class="row'+(dn?' done':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span>'+(isPart(sel,x.id)?'<span class="small muted"> · small version</span>':'')+'</div></li>'}).join('')+'</ul>'+(S.notes[sel]?'<div class="past"><b>Note</b>'+esc(S.notes[sel])+'</div>':'')+(S.screen[sel]!=null?'<p class="small muted" style="margin:4px 0 0">Screen time: '+S.screen[sel]+' h</p>':'');
+  $('#h30').innerHTML=S.habits.length?S.habits.map(x=>{let c=0,dd=0,cells='';for(let i=29;i>=0;i--){const d=addDays(TODAY,-i),due=dueOn(x,d),dn=isDone(d,x.id);if(due||dn)dd++;if(dn)c++;cells+='<i class="'+(dn?(isPart(d,x.id)?'p':'d'):due?'':'x')+'"></i>'}dd=Math.max(dd,c,1);return'<div class="hrow"><div class="top">'+esc(x.name)+'<span>'+c+' of '+dd+'</span></div><div class="strip">'+cells+'</div></div>'}).join(''):'<p class="small muted">No habits yet.</p>';
   const wk=monOf(TODAY);if(document.activeElement!=$('#refl'))$('#refl').value=S.reflect[wk]||'';
   renderReview();renderFocusStats();
-  $('#pastR').innerHTML=Object.keys(S.reflect).filter(k=>k!=wk&&S.reflect[k]).sort().reverse().slice(0,6).map(k=>{const d=parse(k);return'<div class="past"><b>Week of '+MON[d.getMonth()].slice(0,3)+' '+d.getDate()+'</b>'+esc(S.reflect[k])+'</div>'}).join('')}
+  const pr=Object.keys(S.reflect).filter(k=>k!=wk&&S.reflect[k]).sort().reverse().slice(0,12);$('#pastBox').hidden=!pr.length;$('#pastSum').textContent='Past weeks ('+pr.length+')';
+  $('#pastR').innerHTML=pr.map(k=>{const d=parse(k);return'<div class="past"><b>Week of '+MON[d.getMonth()].slice(0,3)+' '+d.getDate()+'</b>'+esc(S.reflect[k])+'</div>'}).join('')}
+let jP='week';try{jP=localStorage.getItem('goalTracker.jPane')||'week'}catch(_){}
+function jPane(p){jP=p;try{localStorage.setItem('goalTracker.jPane',p)}catch(_){}document.querySelectorAll('#v-journal [data-jp]').forEach(x=>x.hidden=x.dataset.jp!=p);document.querySelectorAll('#jSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p==p))}
+$('#jSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;jPane(b.dataset.p);window.scrollTo(0,0)});
+function litStreak(){let n=0,d=TODAY;if(!showed(d)&&!isRest(d))d=addDays(d,-1);while(showed(d)||isRest(d)){if(showed(d))n++;d=addDays(d,-1);if(n>3650)break}return n}
 $('#cal').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;sel=b.dataset.d;renderJournal()});
 $('#calP').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderJournal()};
 $('#calN').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderJournal()};
@@ -542,28 +567,34 @@ $('#refl').addEventListener('input',e=>{const wk=monOf(TODAY);if(e.target.value.
 let revWeek=null;
 $('#revSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;revWeek=b.dataset.w=='last'?addDays(monOf(TODAY),-7):monOf(TODAY);renderReview()});
 function renderReview(){const cur=monOf(TODAY),wk=revWeek||cur;document.querySelectorAll('#revSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.w=='last')==(wk!=cur)));
-  const days=[0,1,2,3,4,5,6].map(i=>addDays(wk,i)).filter(d=>d<=TODAY);
-  const rows=S.habits.map(h=>{let due=0,dn=0;for(const d of days){if(dueOn(h,d)){due++;if(isDone(d,h.id))dn++}}return{h,due,dn}}).filter(x=>x.due);
+  const wd=parse(wk),we=parse(addDays(wk,6));$('#wkLbl').textContent=(wk==cur?'This week':'Last week')+' · '+MON[wd.getMonth()].slice(0,3)+' '+wd.getDate()+'–'+(we.getMonth()!=wd.getMonth()?MON[we.getMonth()].slice(0,3)+' ':'')+we.getDate();
+  const all7=[0,1,2,3,4,5,6].map(i=>addDays(wk,i)),days=all7.filter(d=>d<=TODAY);
+  const rows=S.habits.map(h=>{let due=0,dn=0;for(const d of days){if(dueOn(h,d)){due++;if(isDone(d,h.id))dn++}}return{h,due,dn}});
   const tDue=rows.reduce((a,x)=>a+x.due,0),tDn=rows.reduce((a,x)=>a+x.dn,0),pct=tDue?Math.round(tDn/tDue*100):0;
   const ses=S.sessions.filter(x=>days.includes(x.d)),fm=ses.reduce((a,x)=>a+x.mins,0),lv=ses.reduce((a,x)=>a+(x.left||0),0);
   const st=days.filter(d=>S.screen[d]!=null).map(d=>S.screen[d]),sAvg=st.length?Math.round(st.reduce((a,b)=>a+b,0)/st.length*10)/10:null;
   const scored=days.filter(d=>dueList(d).length).map(d=>({d,f:frac(d)}));let best=null,worst=null;for(const x of scored){if(!best||x.f>best.f)best=x;if(!worst||x.f<worst.f)worst=x}
-  const dn=d=>WD[parse(d).getDay()];
-  let h='<div class="stat"><div><b>'+pct+'%</b><span>habits done</span></div><div><b>'+(fm>=60?Math.round(fm/6)/10+' h':fm+' m')+'</b><span>focused</span></div><div><b>'+(sAvg==null?'–':sAvg+' h')+'</b><span>screen a day</span></div></div>';
-  h+=rows.map(x=>'<div class="hrow"><div class="top">'+esc(x.h.name)+'<span>'+x.dn+' of '+x.due+'</span></div><div class="bar"><i style="width:'+Math.round(x.dn/x.due*100)+'%"></i></div></div>').join('');
-  const notes=[];if(best&&worst&&best.d!=worst.d)notes.push('Strongest day: '+dn(best.d)+'. Hardest day: '+dn(worst.d)+'.');if(ses.length)notes.push(ses.length+(ses.length==1?' focus session':' focus sessions')+(lv?', and you left the app '+lv+(lv==1?' time':' times')+' during them.':', and you never left the app during them.'));
-  if(sAvg!=null)notes.push(sAvg<=S.screenGoal?'Screen time stayed under your '+S.screenGoal+' h goal on average.':'Screen time averaged '+sAvg+' h, above your '+S.screenGoal+' h goal.');
-  const rests=days.filter(isRest);if(rests.length)notes.push('You took a rest day on '+dn(rests[0])+'.');
-  const ins=energyInsight();h+=(notes.length?'<p class="small" style="margin:12px 0 0;color:var(--ink2)">'+notes.join(' ')+'</p>':'')+(ins?'<div class="insight">'+ins+'</div>':'');
-  const ens=days.filter(d=>S.energy[d]);if(ens.length)h+='<p class="small muted" style="margin:10px 0 0">Average energy: '+(Math.round(ens.reduce((a,d)=>a+S.energy[d],0)/ens.length*10)/10)+' of 5.</p>';
-  $('#review').innerHTML=rows.length||ses.length?h:'<p class="small muted" style="margin:10px 0 0">Nothing to review for this week yet.</p>'}
+  const dn=d=>WD[parse(d).getDay()],sk=litStreak(),fmt=m=>m>=60?Math.round(m/6)/10+' h':m+' min';
+  if(!S.habits.length){$('#review').innerHTML='<p class="small muted" style="margin:10px 0 0">Add habits in Settings to see your week here.</p>';return}
+  let h='<div class="whero"><div class="big">'+pct+'<small>% done</small></div><div class="side">'+(wk==cur?'<b>'+sk+'</b> '+(sk==1?'day':'days')+' in a row<br>':'')+'<b>'+fmt(fm)+'</b> focused'+(sAvg!=null?'<br><b>'+sAvg+' h</b> screen a day':'')+'</div></div>';
+  h+='<div class="igrid"><div></div>'+all7.map(d=>'<div class="hd'+(d==TODAY?' now':'')+'">'+'SMTWTFS'[parse(d).getDay()]+'</div>').join('')+'<div></div>';
+  for(const r of rows){h+='<div class="nm">'+esc(r.h.name)+'</div>';for(const d of all7){let c;if(d>TODAY)c='f';else if(isDone(d,r.h.id))c=isPart(d,r.h.id)?'p':'d';else if(isRest(d))c='r';else if(dueOn(r.h,d))c=d==TODAY?'m':'m';else c='o';h+='<i class="c '+c+'"></i>'}h+='<div class="ct">'+(r.due?r.dn+'/'+r.due:'–')+'</div>'}
+  h+='</div><div class="ikey"><span><i style="background:var(--ink)"></i>done</span><span><i style="background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--ink)"></i>small version</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--line)"></i>missed</span><span><i style="width:5px;height:5px;background:var(--line)"></i>not scheduled</span></div>';
+  const notes=[];if(best&&worst&&best.d!=worst.d)notes.push('Strongest day was '+dn(best.d)+', hardest was '+dn(worst.d)+'.');if(ses.length)notes.push(ses.length+(ses.length==1?' focus session':' focus sessions')+(lv?', leaving the app '+lv+(lv==1?' time.':' times.'):' without leaving the app once.'));
+  if(sAvg!=null)notes.push(sAvg<=S.screenGoal?'Screen time stayed under your '+S.screenGoal+' h goal.':'Screen time was above your '+S.screenGoal+' h goal.');
+  const rests=days.filter(isRest);if(rests.length)notes.push('Rest day on '+dn(rests[0])+'.');
+  const ens=days.filter(d=>S.energy[d]);if(ens.length)notes.push('Average energy '+(Math.round(ens.reduce((a,d)=>a+S.energy[d],0)/ens.length*10)/10)+' of 5.');
+  const ins=energyInsight();if(notes.length||ins)h+='<div class="wnotes">'+(notes.length?'<p>'+notes.join(' ')+'</p>':'')+(ins?'<div class="insight" style="margin-top:8px">'+ins+'</div>':'')+'</div>';
+  $('#review').innerHTML=h}
 function energyInsight(){const ds=Object.keys(S.energy).filter(d=>d>=addDays(TODAY,-41)&&d<=TODAY);if(ds.length<6)return ds.length?'Rate your energy a few more days and I’ll show which habits lift it.':'';let best=null;
   for(const h of S.habits){const a=ds.filter(d=>isDone(d,h.id)).map(d=>S.energy[d]),b=ds.filter(d=>!isDone(d,h.id)&&dueOn(h,d)).map(d=>S.energy[d]);if(a.length<3||b.length<3)continue;const diff=a.reduce((x,y)=>x+y,0)/a.length-b.reduce((x,y)=>x+y,0)/b.length;if(!best||diff>best.diff)best={h,diff}}
-  return best&&best.diff>=.3?'Your energy is higher on days you '+esc(best.h.name.charAt(0).toLowerCase()+best.h.name.slice(1))+' (+'+(Math.round(best.diff*10)/10)+' on average).':''}
+  return best&&best.diff>=.3?'Your energy is higher on days you finish “'+esc(best.h.name)+'” (+'+(Math.round(best.diff*10)/10)+' on average).':''}
 function renderFocusStats(){const tot=d=>S.sessions.filter(x=>x.d==d).reduce((a,x)=>a+x.mins,0),mon=monOf(TODAY);let wk=0;for(let i=0;i<7;i++)wk+=tot(addDays(mon,i));
   const last=[6,5,4,3,2,1,0].map(i=>addDays(TODAY,-i)),vals=last.map(tot),mx=Math.max(30,...vals),f=m=>m>=60?(Math.round(m/6)/10)+' h':m+' m';
-  const by={};for(const x of S.sessions)if(x.d>=mon){by[x.id]=(by[x.id]||0)+x.mins}
-  $('#fstats').innerHTML='<div class="stat"><div><b>'+f(tot(TODAY))+'</b><span>today</span></div><div><b>'+f(wk)+'</b><span>this week</span></div><div><b>'+f(S.sessions.reduce((a,x)=>a+x.mins,0))+'</b><span>all time</span></div></div><div class="fbars">'+last.map((d,i)=>'<div class="'+(d==TODAY?'today':'')+'"><i style="height:'+Math.round(vals[i]/mx*70)+'px"></i>'+'SMTWTFS'[parse(d).getDay()]+'</div>').join('')+'</div>'+Object.keys(by).map(id=>{const h=getH(id);return h?'<div class="hrow"><div class="top">'+esc(h.name)+'<span>'+f(by[id])+' this week</span></div></div>':''}).join('')}
+  const by={};for(const x of S.sessions)if(x.d>=mon){by[x.id]=(by[x.id]||0)+x.mins}const bm=Math.max(1,...Object.values(by));
+  $('#fstats').innerHTML='<div class="stat"><div><b>'+f(tot(TODAY))+'</b><span>today</span></div><div><b>'+f(wk)+'</b><span>this week</span></div><div><b>'+f(S.sessions.reduce((a,x)=>a+x.mins,0))+'</b><span>all time</span></div></div><div class="fbars">'+last.map((d,i)=>'<div class="'+(d==TODAY?'today':'')+'"><i style="height:'+Math.round(vals[i]/mx*70)+'px"></i>'+'SMTWTFS'[parse(d).getDay()]+'</div>').join('')+'</div>'+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(id=>{const h=getH(id);return h?'<div class="hrow"><div class="top">'+esc(h.name)+'<span>'+f(by[id])+' this week</span></div><div class="bar"><i style="width:'+Math.round(by[id]/bm*100)+'%"></i></div></div>':''}).join('');
+  const rs=S.sessions.slice().sort((a,b)=>b.d.localeCompare(a.d)||(b.at||0)-(a.at||0)).slice(0,8);
+  $('#fsess').innerHTML=rs.length?rs.map(x=>{const h=getH(x.id),d=parse(x.d);return'<div class="sess"><div>'+esc(h?h.name:'Focus session')+'</div><span>'+(x.d==TODAY?'Today':x.d==addDays(TODAY,-1)?'Yesterday':WD[d.getDay()].slice(0,3)+' '+MON[d.getMonth()].slice(0,3)+' '+d.getDate())+' · '+f(x.mins)+(x.left?' · left '+x.left+'×':'')+'</span></div>'}).join(''):'<p class="small muted" style="margin:8px 0 0">Start a focus session on the Today screen and it will show up here.</p>'}
 
 /* ---------- settings ---------- */
 let pending=null,pendingNo=null;
