@@ -184,7 +184,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn" id="exportBtn">Export backup</button><label class="btn file">Import CSV<input type="file" id="importIn" accept=".csv,text/csv,text/plain"></label><button class="btn quiet" id="resetBtn">Erase all</button></div>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" style="text-align:center;margin:18px 0 0">Version 17 · Glowing dissolve</p>
+  <p class="small muted" style="text-align:center;margin:18px 0 0">Version 18 · Particle flame</p>
 </section>
 </main>
 
@@ -223,48 +223,28 @@ uniform vec2 R;uniform float T,G,FL,BL;uniform vec3 C0,C1,C2;uniform vec2 LK;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
-float flame(vec2 p,float t,float top,float wd,float sd){
-  float n1=fbm(vec2(p.x*3.+sd,p.y*2.2-t*1.7)),n2=fbm(vec2(p.x*6.+n1*1.5,p.y*4.8-t*2.9+sd)),n3=n(vec2(p.x*12.+n2*2.,p.y*9.-t*3.8));
-  float y=p.y,ax=abs(p.x+(n1-.5)*.32*max(y,0.)+(n3-.5)*.05),hy=y/top;
-  float w=y<0.?wd*sqrt(max(0.,1.-y*y/(wd*wd*.19))):wd*pow(max(0.,1.-hy),.72)*(1.+1.1*hy*(1.-hy));
-  float sh=clamp(1.-ax/max(w,.001),0.,1.)*step(.004,w);
-  float f=sh*(.4+1.2*n1*n2+.45*n3);
-  f=f*1.6-.14-max(hy,0.)*.3-(1.-n2)*.55*smoothstep(.25,.9,hy);
-  float lick=smoothstep(.62,.9,n2*n1*1.9)*smoothstep(.7,1.,hy)*(1.-smoothstep(1.,1.4,hy))*smoothstep(wd*.6,.0,ax);
-  return max(f,lick*.75);}
 void main(){
   vec2 uv=(gl_FragCoord.xy-vec2(.5*R.x,.3*R.y))/R.y;
-  float s=mix(.36,.62,G)*(1.+FL*.12);uv/=s;
-  float t=T*(1.+FL*.5),wind=sin(t*.37)*.6+sin(t*.13+1.)*.4;
-  vec2 p=uv;float hy0=max(p.y,0.);p.x-=wind*.22*pow(hy0,1.5)+sin(t*1.1+p.y*3.)*.025*hy0;
-  float top=.85+.1*G,fire=flame(p,t,top,.27,0.);
-  for(int k=0;k<2;k++){float sd=k==0?-1.:1.;vec2 q=uv-vec2(sd*(.13+.02*G),-.03);q.x-=(sd*.35+wind*.4)*max(q.y,0.);q=q*mat2(1.,0.,0.,1.15);
-    fire=max(fire,flame(q,t*1.15+sd*3.,.38+.18*G,.11+.03*G,sd*7.)*(.55+.45*G));}
-  float core=smoothstep(.24,.0,length((p-vec2(0.,.12))*vec2(1.3,1.)));fire=max(fire,core*.9);
-  for(int i=0;i<16;i++){float fi=float(i);if(fi>4.+12.*G+FL*4.)break;float sp=.35+h(vec2(fi,2.))*.4,ph=fract(t*sp*.42+h(vec2(fi,5.)));
-    float an=(h(vec2(fi,8.))-.5)*2.9+wind*.35;vec2 dir=vec2(sin(an),cos(an));
-    vec2 c=vec2(0.,.2+h(vec2(fi,4.))*.35)+dir*ph*(.42+.3*G)+vec2(wind*.18*ph,.22*ph*ph);
-    vec2 dd=uv-c;vec2 dn=normalize(dir+vec2(wind*.3,.6*ph));dd=vec2(dot(dd,vec2(dn.y,-dn.x)),dot(dd,dn));float sz=(.05-.032*ph)*(.75+.5*G),bl=1.-length(dd/vec2(sz*.55,sz*1.6))+(n(uv*22.+vec2(fi*3.,-t*4.))-.5)*.7;
-    fire=max(fire,clamp(bl*1.6,0.,1.)*(1.-ph)*smoothstep(0.,.12,ph)*1.15);}
-  fire*=smoothstep(-.14,-.02,uv.y+(n(vec2(uv.x*9.,t*2.))-.5)*.05);
-  fire=clamp(fire,0.,1.3);
-  float bed=exp(-pow(length((uv-vec2(0.,-.05))/vec2(.34+.08*G,.06)),2.))*(.7+.3*sin(t*3.+uv.x*10.));
-  vec3 col=mix(C0*.65,C0,smoothstep(.12,.3,fire));col=mix(col,C1,smoothstep(.3,.62,fire));col=mix(col,C2,smoothstep(.7,1.,fire));
-  float a=smoothstep(.06,.24,fire);
-  vec2 gc=uv-vec2(0.,.2);float glow=exp(-length(gc*vec2(1.5,1.1))*3.3)*(.45+.25*G+.4*FL);
+  float s=mix(.5,.64,G)*(1.+FL*.1);uv/=s;
+  float t=T,wind=sin(t*.37)*.6+sin(t*.13+1.)*.4;
+  vec2 q=uv+vec2((fbm(uv*3.+vec2(0.,-t*1.4))-.5)*.05,(fbm(uv*3.+vec2(5.,-t*1.6))-.5)*.04);
+  float D=0.,spread=.035+.09*G,H=.72+.45*G+FL*.18;
+  for(int i=0;i<60;i++){float fi=float(i);if(fi>30.+30.*G)break;
+    float sp=.55+.45*h(vec2(fi,1.)),ph=fract(t*sp*.62+h(vec2(fi,2.)));
+    float x0=(h(vec2(fi,3.))-.5)*2.*spread;
+    vec2 c=vec2(x0*(1.-ph*.85)+sin(ph*6.2+fi*1.7+t*.8)*.035*ph+wind*.16*ph*ph,-.04+ph*H*(.8+.4*h(vec2(fi,4.))));
+    float r=(.05+.03*h(vec2(fi,5.)))*(.55+.45*G)*pow(1.-ph,1.15)+.003;
+    vec2 d=q-c;D+=exp(-dot(d,d)/(r*r))*.62;}
+  vec2 bq=(q-vec2(0.,.06))/vec2(.7+.5*G,1.25);float base=exp(-dot(bq,bq)/(.008+.006*G));D+=base*.8;float by=q.y/(H*.62),bw=(.055+.05*G)*max(0.,1.-by)*(1.+.6*by)+.001;D+=exp(-pow(q.x/bw,2.))*smoothstep(-.07,.0,q.y)*(1.-smoothstep(.55,1.,by))*.85;
+  vec3 col=mix(mix(C0,C1,.35),C0,smoothstep(.22,.5,D));col=mix(col,C1,smoothstep(.45,1.,D));col=mix(col,C2,smoothstep(1.,1.8,D));
+  float a=smoothstep(.12,.55,D);
+  float glow=smoothstep(.01,.3,D)*.5+exp(-length((uv-vec2(0.,.18))*vec2(1.4,1.))*3.2)*(.35+.2*G+.3*FL);
   vec3 outc=col*a;float outa=a;
-  outc+=C1*glow*.5*(1.-a);outa+=glow*.33*(1.-a);
-  outc+=mix(C0,C1,.5)*bed*.7*(1.-a);outa+=bed*.55*(1.-a);
-  for(int i=0;i<36;i++){float fi=float(i);if(fi>10.+26.*G+FL*6.)break;float sp=.3+h(vec2(fi,3.))*.5,ph=fract(t*sp*.45+h(vec2(fi,7.)));
-    float an=(h(vec2(fi,11.))-.5)*3.4+wind*.4;vec2 dir=vec2(sin(an),cos(an)),st=vec2((h(vec2(fi,1.))-.5)*.25,.1+h(vec2(fi,13.))*.4);float L=.5+.5*h(vec2(fi,17.))+.3*G;
-    vec2 a0=st+dir*ph*L+vec2(sin(ph*7.+fi)*.04+wind*.15*ph,.3*ph*ph),a1=st+dir*max(ph-.07,0.)*L+vec2(sin(max(ph-.07,0.)*7.+fi)*.04+wind*.15*max(ph-.07,0.),.3*max(ph-.07,0.)*max(ph-.07,0.));
-    vec2 ba=a0-a1,pa=uv-a1;float hh=clamp(dot(pa,ba)/max(dot(ba,ba),1e-5),0.,1.),d=length(pa-ba*hh);float wdt=.0045+.003*h(vec2(fi,19.));
-    float e=smoothstep(wdt,0.,d)*(1.-ph)*smoothstep(0.,.08,ph)*(.35+.65*hh);outc+=mix(C1,C2,.5+.5*hh)*e*1.2;outa+=e;}
-  for(int i=0;i<14;i++){float fi=float(i);if(fi>4.+10.*G)break;float an=t*(.35+.25*h(vec2(fi,31.)))+fi*2.4,rr=.3+.12*h(vec2(fi,33.))+.1*G;vec2 c=vec2(cos(an)*rr,.22+sin(an)*rr*.28+sin(t*.8+fi)*.05);float dep=.55+.45*sin(an);
-    vec2 tl=c-vec2(-sin(an)*rr,cos(an)*rr*.28)*.06;vec2 ba=c-tl,pa=uv-tl;float hh=clamp(dot(pa,ba)/max(dot(ba,ba),1e-5),0.,1.);float e=smoothstep(.007*dep+.002,0.,length(pa-ba*hh))*(.25+.75*hh)*dep*(.6+.4*sin(t*5.+fi));outc+=mix(C1,C2,.4)*e*1.1;outa+=e*.9;}
-  {vec2 sp=uv-vec2(wind*.25*max(uv.y-.6,0.),0.);float sm=fbm(vec2(sp.x*2.5,sp.y*1.6-t*.6))*smoothstep(.55,.95,uv.y)*(1.-smoothstep(1.05,1.5,uv.y))*smoothstep(.45,.05,abs(sp.x))*(.25+.35*G);outc+=vec3(.42,.4,.38)*sm*.25*(1.-outa);outa+=sm*.25*(1.-outa);}
-  for(int i=0;i<16;i++){float fi=float(i);if(fi>5.+11.*G)break;float ph=fract(t*.07*(1.+h(vec2(fi,21.)))+h(vec2(fi,23.)));vec2 c=vec2((h(vec2(fi,25.))-.5)*1.1+sin(t*.5+fi)*.08,-.15+ph*1.2);
-    float e=smoothstep(.006,0.,length(uv-c))*sin(ph*3.14)*(.5+.5*sin(t*6.+fi));outc+=C1*e;outa+=e*.8;}
+  outc+=mix(C0,C1,.6)*glow*(1.-a)*.9;outa+=glow*.6*(1.-a);
+  for(int i=0;i<40;i++){float fi=float(i);if(fi>12.+28.*G+FL*8.)break;float sp=.25+h(vec2(fi,13.))*.35,ph=fract(t*sp*.5+h(vec2(fi,17.)));
+    vec2 c=vec2((h(vec2(fi,19.))-.5)*spread*2.2+sin(t*1.3+fi)*.05*ph+wind*.25*ph*ph,.15+ph*(1.+.5*G));
+    float e=smoothstep(.007+.004*h(vec2(fi,23.)),0.,length(uv-c))*(1.-ph)*smoothstep(0.,.1,ph)*(.6+.4*sin(t*9.+fi*3.));
+    outc+=mix(C1,C2,.5)*e*1.3;outa+=e;}
   gl_FragColor=vec4(outc,clamp(outa,0.,1.));}`;
 function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
 const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pg);gl.useProgram(pg);
@@ -283,7 +263,6 @@ size();
 return{size,start(){if(!raf){last=0;raf=requestAnimationFrame(loop)}},stop(){cancelAnimationFrame(raf);raf=0},still(){frame(performance.now())},
   grow(v,now){tg=Math.max(0,Math.min(1,v));if(now)g=tg},flare(v){flare=Math.min(1.5,flare+(v||1))},color(name){tcol=PAL[name]||PAL.orange;col=col.map(r=>r.slice())},look(x,y){tlook=[x,y]},names:Object.keys(PAL)}
 }
-
 </script>
 <script>
 (function(){
