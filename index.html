@@ -126,6 +126,7 @@ h2{font-size:19px;margin:0 0 8px}
 .fbars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:12px}.fbars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mute);height:100%;justify-content:flex-end}.fbars i{width:100%;max-width:26px;background:var(--ink2);border-radius:4px 4px 0 0;min-height:2px}.fbars div.today{color:var(--ink)}.fbars div.today i{background:var(--ink)}
 .snd{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}.snd button{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink2)}.snd button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 #ffire{position:absolute;left:50%;top:-70px;width:250px;height:330px;margin-left:-125px;pointer-events:none}
+.lockin{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:50%;transform:translateX(-50%);width:min(520px,92vw);border:1px solid var(--seal);border-radius:16px;padding:12px 14px;text-align:left;font-size:14px;color:var(--ink2);background:var(--paper)}.lockin b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}.lockin button{display:block;margin-top:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink)}
 .ftime2{font:400 46px "Iowan Old Style",Georgia,serif;margin:2px 0 4px;line-height:1.1}
 .rsteps{display:flex;gap:7px;justify-content:center;margin:12px 0}.rsteps i{width:10px;height:10px;border-radius:50%;border:1px solid var(--ink2)}.rsteps i.on{background:var(--ink2)}.rsteps i.cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--line)}
 .cue{font-style:italic;color:var(--ink2);font-size:14px;margin-top:4px;font-family:"Iowan Old Style",Georgia,serif}.cue:empty{display:none}
@@ -208,6 +209,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="lbl">Pomodoro rounds</div><div class="seg" id="pomoSeg"><button data-p="1">On</button><button data-p="0">Off</button></div>
     <div class="opts"><label>Work<select id="pWork"><option>25</option><option>30</option><option>45</option><option>50</option></select></label><label>Break<select id="pBrk"><option>5</option><option>10</option><option>15</option></select></label></div>
     <p class="small muted" style="margin:8px 0 0">Longer sessions are split into rounds (minutes) with a short break between. The screen stays on during focus, and leaving the app is counted.</p>
+    <div class="lbl" style="margin-top:14px">Lock-in reminder</div><div class="seg" id="lockSeg"><button data-l="1">Show</button><button data-l="0">Hide</button></div>
     <div class="lbl" style="margin-top:14px">Focus sound</div><div class="seg" id="sndSeg"><button data-s="none">Quiet</button><button data-s="rain">Rain</button><button data-s="fire">Fire</button><button data-s="noise">Noise</button></div></div>
   <div class="card"><h2>Look</h2>
     <div class="lbl">Paper</div><div class="seg" id="themeSeg"><button data-t="auto">Auto</button><button data-t="paper">Day</button><button data-t="night">Night</button></div>
@@ -225,7 +227,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" style="text-align:center;margin:18px 0 0">Version 25 · Focus sounds</p>
+  <p class="small muted" style="text-align:center;margin:18px 0 0">Version 26 · Lock-in and seamless sounds</p>
 </section>
 </main>
 
@@ -245,6 +247,7 @@ h2{font-size:19px;margin:0 0 8px}
 </div>
 
 <div class="ov" id="focus" role="dialog" aria-modal="true" aria-labelledby="fcName">
+  <div class="lockin" id="lockin" hidden><b>Lock yourself in</b>Triple-click the top button, set the time limit, then tap Start. That stops you leaving the app.<button id="lockX" aria-label="Hide reminder">Got it</button></div>
   <div class="lbl" id="fcPhase">Focus</div>
   <div class="aname" id="fcName"></div><div class="cue" id="fcCue"></div>
   <div class="fring"><canvas id="ffire" aria-hidden="true"></canvas><svg class="enso" viewBox="0 0 200 200" aria-hidden="true"><path class="ghost" d="M139 32.5A78 78 0 1 1 100 22" pathLength="100"/><path class="ink" id="fInk" d="M139 32.5A78 78 0 1 1 100 22" pathLength="100"/><path class="dry" id="fDry" d="M139 32.5A78 78 0 1 1 100 22" pathLength="100" transform="translate(100 100) scale(.9) translate(-100 -100)"/></svg></div>
@@ -565,7 +568,7 @@ function renderSet(){const M=[0,15,25,30,45,60,90,120,180];
   renderFireSet();
   $('#stGoal').value=S.screenGoal;renderRoutSet();renderGoalSet();renderBk();
   document.querySelectorAll('#pomoSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.p=='1')==!!S.pomo.on));$('#pWork').value=S.pomo.work;$('#pBrk').value=S.pomo.brk;
-  document.querySelectorAll('#sndSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s==S.sound))}
+  document.querySelectorAll('#sndSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s==S.sound));document.querySelectorAll('#lockSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.l=='1')==(S.lockTip!==false)))}
 function renderRoutSet(){$('#rList').innerHTML=S.routines.length?S.routines.map(r=>'<div class="mrow" data-r="'+esc(r.id)+'"><div class="mtop"><input type="text" value="'+esc(r.name)+'" data-k="rname" maxlength="40" aria-label="Routine name"><button type="button" data-a="rdel" aria-label="Delete routine">×</button></div>'+rSteps(r).map((h,k)=>'<div class="rstep"><span>'+(k+1)+'. '+esc(h.name)+'</span><button type="button" data-a="sup" data-k2="'+k+'" aria-label="Move up"'+(k?'':' style="visibility:hidden"')+'>↑</button><button type="button" data-a="sdel" data-k2="'+k+'" aria-label="Remove step">×</button></div>').join('')+(S.habits.some(h=>!r.ids.includes(h.id))?'<select data-k="radd" aria-label="Add a step"><option value="">Add a step…</option>'+S.habits.filter(h=>!r.ids.includes(h.id)).map(h=>'<option value="'+esc(h.id)+'">'+esc(h.name)+'</option>').join('')+'</select>':'')+'</div>').join(''):'<p class="small muted">No routines yet.</p>'}
 function renderGoalSet(){$('#gList').innerHTML=S.goals.length?S.goals.map(g=>'<div class="mrow" data-g="'+esc(g.id)+'"><div class="mtop" style="align-items:center"><span style="flex:1;font-size:15px">'+esc(g.name)+'<span class="small muted" style="display:block">'+g.target+(g.type=='hours'?' focus hours':' times done')+(g.due?' · by '+g.due:'')+'</span></span><button type="button" data-a="gdel" aria-label="Delete goal">×</button></div></div>').join(''):'<p class="small muted">No goals yet.</p>';
   $('#gHabits').innerHTML=S.habits.map(h=>'<label class="ck"><input type="checkbox" value="'+esc(h.id)+'"> '+esc(h.name)+'</label>').join('')}
@@ -592,6 +595,7 @@ $('#pomoSeg').addEventListener('click',e=>{const b=e.target.closest('button[data
 $('#pWork').addEventListener('change',e=>{S.pomo.work=+e.target.value;save()});$('#pBrk').addEventListener('change',e=>{S.pomo.brk=+e.target.value;save()});
 $('#sndSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;S.sound=b.dataset.s;save();renderSet()});
 $('#fullBtn').onclick=fullBackup;
+$('#lockSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;S.lockTip=b.dataset.l=='1';save();renderSet()});
 $('#themeSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;S.theme=b.dataset.t;save();applyTheme();renderSet()});
 $('#motionSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;S.motion=b.dataset.m=='1';save();applyTheme();renderSet();fireRun()});
 function clearBg(x,w,h){const d=x.getImageData(0,0,w,h),a=d.data,at=(i,j)=>(j*w+i)*4;
@@ -625,27 +629,31 @@ $('#alSnooze').onclick=()=>{const h=alarmH;closeAlarm();if(h){snooze[h.id]=nowMi
 $('#alFocus').onclick=()=>{const h=alarmH;closeAlarm();if(h)startFocus(h)};
 let wakeL=null;async function wakeLock(on){try{if(on&&'wakeLock' in navigator){if(!wakeL||wakeL.released)wakeL=await navigator.wakeLock.request('screen')}else if(!on&&wakeL){await wakeL.release();wakeL=null}}catch(_){}}
 let FFIRE=(()=>{try{return FlameSpirit($('#ffire'))}catch(_){return null}})();
-const SNDURL={};let SNDEL=null;
-function makeLoop(kind){if(SNDURL[kind])return SNDURL[kind];const sr=22050,n=sr*12,x=new Float32Array(n);let lp=0,lp2=0,hp=0,prev=0,br=0;
-  for(let i=0;i<n;i++){const w=Math.random()*2-1;let v=0;
-    if(kind=='rain'){hp=.97*(hp+w-prev);prev=w;lp=lp+.35*(hp-lp);v=lp*.55}
-    else if(kind=='fire'){br=(br+.02*w)/1.02;lp=lp+.08*(br*3.5-lp);v=lp*(.8+.2*Math.sin(i/sr*1.7))}
-    else{br=(br+.02*w)/1.02;lp=lp+.18*(br*3.5-lp);v=lp*.9+w*.015}
-    x[i]=v}
-  const add=(at,len,f,amp,dec)=>{for(let k=0;k<len&&at+k<n;k++){const t=k/sr;x[at+k]+=Math.sin(2*Math.PI*f*t+Math.random()*.3)*amp*Math.exp(-t*dec)*(Math.random()*.6+.7)}};
-  if(kind=='rain')for(let k=0;k<n/sr*28;k++)add(Math.random()*n|0,sr*.03|0,2200+Math.random()*3500,.05+Math.random()*.06,140);
-  if(kind=='fire'){for(let k=0;k<n/sr*7;k++){const at=Math.random()*n|0,len=sr*(.004+Math.random()*.02)|0,amp=.25+Math.random()*.6;for(let j=0;j<len&&at+j<n;j++)x[at+j]+=(Math.random()*2-1)*amp*Math.exp(-j/len*5)}for(let k=0;k<n/sr*2;k++)add(Math.random()*n|0,sr*.15|0,90+Math.random()*60,.12,18)}
-  const fade=sr*.5|0;for(let k=0;k<fade;k++){const t=k/fade;x[k]=x[k]*t+x[n-fade+k]*(1-t)}const m=n-fade;let pk=0;for(let i=0;i<m;i++)pk=Math.max(pk,Math.abs(x[i]));const g=(kind=='rain'?.5:kind=='fire'?.7:.45)/(pk||1);
-  const buf=new ArrayBuffer(44+m*2),dv=new DataView(buf),ws=(o,t)=>{for(let k=0;k<t.length;k++)dv.setUint8(o+k,t.charCodeAt(k))};ws(0,'RIFF');dv.setUint32(4,36+m*2,true);ws(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,m*2,true);
-  for(let i=0;i<m;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]*g))*32767,true);return SNDURL[kind]=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
-function stopSound(){if(SNDEL){try{SNDEL.pause()}catch(_){}SNDEL.removeAttribute('src');try{SNDEL.load()}catch(_){}}}
-function sound(kind){stopSound();if(!kind||kind=='none')return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
-  if(!SNDEL){SNDEL=document.createElement('audio');SNDEL.loop=true;SNDEL.setAttribute('playsinline','');SNDEL.preload='auto';document.body.appendChild(SNDEL)}
-  SNDEL.src=makeLoop(kind);SNDEL.loop=true;const p=SNDEL.play();if(p&&p.catch)p.catch(()=>toast('Tap a sound button to start the audio'))}
+let SND=null,KEEP=null;const BEDS={};
+function silentUrl(){const sr=8000,n=sr,buf=new ArrayBuffer(44+n*2),dv=new DataView(buf),ws=(o,t)=>{for(let k=0;k<t.length;k++)dv.setUint8(o+k,t.charCodeAt(k))};ws(0,'RIFF');dv.setUint32(4,36+n*2,true);ws(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
+function keepAlive(on){try{if(on){if(!KEEP){KEEP=document.createElement('audio');KEEP.loop=true;KEEP.setAttribute('playsinline','');KEEP.src=silentUrl();document.body.appendChild(KEEP)}const p=KEEP.play();if(p&&p.catch)p.catch(()=>{})}else if(KEEP)KEEP.pause()}catch(_){}}
+function bed(kind){if(BEDS[kind])return BEDS[kind];const sr=ac.sampleRate,L=Math.floor(sr*23),F=Math.floor(sr*2),n=L+F,x=new Float32Array(n);let b=0,lp=0,hp=0,pv=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;if(kind=='rain'){hp=.985*(hp+w-pv);pv=w;lp+=.3*(hp-lp);x[i]=lp*.5}else{b=(b+.02*w)/1.02;lp+=(kind=='fire'?.06:.14)*(b*3.5-lp);x[i]=lp}}
+  const buf=ac.createBuffer(1,L,sr),d=buf.getChannelData(0);for(let i=0;i<L;i++)d[i]=x[i];for(let k=0;k<F;k++){const t=k/F,a=Math.sin(t*Math.PI/2),c=Math.cos(t*Math.PI/2);d[k]=x[L+k]*c+x[k]*a}
+  let pk=0;for(let i=0;i<L;i++)pk=Math.max(pk,Math.abs(d[i]));const g=.9/(pk||1);for(let i=0;i<L;i++)d[i]*=g;return BEDS[kind]=buf}
+let NOISE=null;function noiseBuf(){if(NOISE)return NOISE;const n=ac.sampleRate,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return NOISE=b}
+function burst(out,t,f,q,amp,dur){const s=ac.createBufferSource(),bf=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf();bf.type='bandpass';bf.frequency.value=f;bf.Q.value=q;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(bf).connect(g).connect(out);s.start(t,Math.random()*.8,dur+.05)}
+function stopSound(){if(SND){SND.stop();SND=null}keepAlive(false)}
+function sound(kind){stopSound();if(!kind||kind=='none')return;arm();if(!ac)return;keepAlive(true);try{ac.resume()}catch(_){}
+  try{const out=ac.createGain();out.gain.setValueAtTime(.0001,ac.currentTime);out.gain.linearRampToValueAtTime(1,ac.currentTime+1.2);out.connect(ac.destination);
+    const src=ac.createBufferSource();src.buffer=bed(kind);src.loop=true;const f1=ac.createBiquadFilter(),bg=ac.createGain();
+    if(kind=='rain'){f1.type='lowpass';f1.frequency.value=5200;bg.gain.value=.32}else if(kind=='fire'){f1.type='lowpass';f1.frequency.value=700;bg.gain.value=.55}else{f1.type='lowpass';f1.frequency.value=1100;bg.gain.value=.42}
+    src.connect(f1).connect(bg).connect(out);src.start(0,Math.random()*20);let alive=true,tm=0,sw=0;
+    const swell=()=>{if(!alive)return;const t=ac.currentTime,base=kind=='fire'?.55:kind=='rain'?.32:.42;bg.gain.setTargetAtTime(base*(.75+Math.random()*.5),t,1.2+Math.random()*2);sw=setTimeout(swell,2500+Math.random()*4000)};swell();
+    const next=()=>{if(!alive||kind=='noise')return;const t=ac.currentTime+.05;
+      if(kind=='fire'){const r=Math.random();if(r<.12){const c=2+Math.random()*5|0;for(let k=0;k<c;k++)burst(out,t+k*(.015+Math.random()*.05),1800+Math.random()*3500,1.2+Math.random()*2,.15+Math.random()*.35,.01+Math.random()*.03)}else if(r<.2)burst(out,t,180+Math.random()*250,.8,.25+Math.random()*.2,.12+Math.random()*.15);else burst(out,t,1500+Math.random()*4000,1+Math.random()*2.5,.06+Math.random()*.3,.008+Math.random()*.04);tm=setTimeout(next,40+Math.random()*Math.random()*420)}
+      else{const c=1+(Math.random()*3|0);for(let k=0;k<c;k++)burst(out,t+Math.random()*.08,2400+Math.random()*4500,4+Math.random()*6,.03+Math.random()*.07,.015+Math.random()*.03);if(Math.random()<.06)burst(out,t,900+Math.random()*700,3,.08+Math.random()*.06,.06);tm=setTimeout(next,25+Math.random()*90)}};next();
+    SND={stop(){alive=false;clearTimeout(tm);clearTimeout(sw);const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(.0001,t+.4);setTimeout(()=>{try{src.stop()}catch(_){}try{out.disconnect()}catch(_){}},500)}}}catch(_){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.focus&&SND&&ac){try{ac.resume()}catch(_){}keepAlive(true)}});
 $('#snd').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;S.sound=b.dataset.s;save();sound(S.sound);document.querySelectorAll('#snd button').forEach(x=>x.classList.toggle('on',x==b))});
 const getH=id=>id=='free'?{id:'free',name:'Focus session',mins:S.qf.m}:S.habits.find(x=>x.id==id);
 const roundLen=f=>Math.min(S.pomo.on?S.pomo.work:f.mins,f.mins-f.work/6e4)*6e4;
-function startFocus(h,mins){const now=Date.now(),f={id:h.id,mins:mins||h.mins||25,phase:'work',work:0,round:1,leaves:0,away:0,t0:now,ps:now};f.pe=now+roundLen(f);S.focus=f;save();arm();wakeLock(true);showFocus();renderToday();fireRun();sound(S.sound)}
+function startFocus(h,mins){$('#lockin').hidden=S.lockTip===false;const now=Date.now(),f={id:h.id,mins:mins||h.mins||25,phase:'work',work:0,round:1,leaves:0,away:0,t0:now,ps:now};f.pe=now+roundLen(f);S.focus=f;save();arm();wakeLock(true);showFocus();renderToday();fireRun();sound(S.sound)}
 const workNow=f=>f.work+(f.phase=='work'?Math.max(0,Math.min(Date.now(),f.pe)-f.ps):0);
 function showFocus(){relight();const f=S.focus,h=f&&getH(f.id);if(!h){$('#focus').classList.remove('on');return}$('#fcName').textContent=h.name;$('#fcCue').textContent=h.cue||'';$('#focus').classList.add('on');document.querySelectorAll('#snd button').forEach(b=>b.classList.toggle('on',b.dataset.s==S.sound));if(FFIRE){FFIRE.size();FFIRE.color(S.fireColor||'orange');if(motionOn())FFIRE.start();else FFIRE.still()}focusTick()}
 function focusTick(){const f=S.focus;if(!f)return;const now=Date.now();
@@ -656,6 +664,7 @@ function focusTick(){const f=S.focus;if(!f)return;const now=Date.now();
   $('#fcInfo').textContent=Math.floor(wn/6e4)+' of '+f.mins+' min focused'+(f.leaves?' · left the app '+f.leaves+(f.leaves==1?' time':' times'):'');
   $('#fcTip').textContent=f.phase=='break'?'Stand up, stretch, drink some water. Stay off your feeds.':'Phone down. The screen stays on, and leaving the app is counted.';
   $('#fcSkip').hidden=f.phase!='break';setInk('#fInk','#fDry',Math.max(.01,prog));if(FFIRE)FFIRE.grow(.1+.9*prog)}
+$('#lockX').onclick=()=>{$('#lockin').hidden=true};
 $('#fcSkip').onclick=()=>{if(S.focus&&S.focus.phase=='break'){S.focus.pe=Date.now();focusTick()}};
 function endFocus(done){const f=S.focus;if(!f)return;const wn=workNow(f),mins=Math.round(wn/6e4);delete S.focus;if(mins>=1)S.sessions.push({d:TODAY,id:f.id,mins,left:f.leaves||0,away:f.away||0,full:!!done,at:f.t0});save();
   $('#focus').classList.remove('on');wakeLock(false);stopSound();if(FFIRE)FFIRE.stop();setTimeout(fireRun,50);
@@ -663,7 +672,7 @@ function endFocus(done){const f=S.focus;if(!f)return;const wn=workNow(f),mins=Ma
   if(done){if(f.id!='free')markDone(f.id,true);else renderToday();setTimeout(()=>info('Focus complete: '+(mins>=1?fmtM(mins):'under a minute')+' focused. '+(f.leaves?'You left the app '+f.leaves+(f.leaves==1?' time':' times')+', and stayed '+stayed+'% of the time.':'You never left the app. Excellent.')),S.run?0:400)}else{renderToday();if(mins>=1)toast(fmtM(mins)+' of focus saved.')}
   goalCheck();if(S.run){const r=S.run;setTimeout(()=>runOpen(r.rid,done?r.idx+1:r.idx),done?300:200)}}
 $('#fcDone').onclick=()=>endFocus(true);$('#fcStop').onclick=()=>ask('Stop this focus session? The minutes so far are saved.',()=>endFocus(false));
-document.addEventListener('visibilitychange',()=>{const f=S.focus;if(!f)return;if(document.hidden){if(f.phase=='work'&&!f.hid){f.hid=Date.now();f.leaves=(f.leaves||0)+1;save()}}else if(f.hid){const a=Math.round((Date.now()-f.hid)/1000);f.away=(f.away||0)+a;delete f.hid;save();wakeLock(true);if(a>=2)toast('Welcome back. You were away '+(a>=60?Math.round(a/60)+' min':a+' s')+'.')}});
+document.addEventListener('visibilitychange',()=>{const f=S.focus;if(!f)return;if(document.hidden){if(f.phase=='work'&&!f.hid){f.hid=Date.now();f.leaves=(f.leaves||0)+1;save()}}else if(f.hid){const a=Math.round((Date.now()-f.hid)/1000);f.away=(f.away||0)+a;delete f.hid;save();wakeLock(true);if(a>=2){$('#lockin').hidden=false;info('You left your focus for '+(a>=60?Math.round(a/60)+' min':a+' s')+' ('+f.leaves+(f.leaves==1?' time':' times')+' this session). Back to it. To stop yourself leaving, triple-click the top button and start Guided Access.')}}});
 document.addEventListener('pointerdown',()=>{if(!ac||ac.state!='running')arm()},{passive:true});
 let lastMin=-1;
 function tick(){const d=new Date();if(ymd(d)!=TODAY){location.reload();return}
