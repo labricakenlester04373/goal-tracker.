@@ -280,7 +280,7 @@ body.nfon #burn{z-index:70}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 47 · Gentle start to fire sound</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 48 · Fresh start for Dec 11</p>
 </section>
 </main>
 
@@ -473,7 +473,7 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!Array.isArray(S.habits)){S={habits:[],log:{},notes:{}};importInto(S,SEED)}
 const DEF=[['wake','04:00',0],['detox','04:15',60],['study','05:30',180],['water','07:00',0],['quizlet','19:30',30],['sleep','22:30',0]];
 if(!S.v2){for(const h of S.habits){const m=DEF.find(([k])=>h.name.toLowerCase().includes(k));if(m&&h.time===undefined){h.time=m[1];h.mins=m[2]}}S.v2=1}
-function fixS(){S.habits=S.habits||[];S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.events=S.events||[];if(!S.evMig){for(const e of S.events){const r=e.rem||[];if(r.includes('4d')&&r.includes('1d')&&!r.includes('3d')&&!r.includes('2d'))e.rem=[...r,'3d','2d']}S.evMig=1}S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.qf=S.qf||{m:25,id:'free'};S.seenRev=S.seenRev||{};if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto'}fixS();
+function fixS(){S.habits=S.habits||[];S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.events=S.events||[];if(!S.reset1210){const D0='2026-12-10';for(const k of['log','part','notes','screen','energy','rest'])if(S[k])delete S[k][D0];S.sessions=(S.sessions||[]).filter(x=>x.d!==D0);S.events=[];S.reset1210=1;try{localStorage.removeItem('goalTracker.pushExtra');localStorage.removeItem('goalTracker.evFired')}catch(_){}window.__gtReset=1}if(!S.evMig){for(const e of S.events){const r=e.rem||[];if(r.includes('4d')&&r.includes('1d')&&!r.includes('3d')&&!r.includes('2d'))e.rem=[...r,'3d','2d']}S.evMig=1}S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.qf=S.qf||{m:25,id:'free'};S.seenRev=S.seenRev||{};if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto'}fixS();if(window.__gtReset){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
 if(S.focus&&!S.focus.pe){const o=S.focus;S.focus={id:o.id,mins:Math.max(1,Math.round((o.end-(o.start||o.end-15e5))/6e4)),phase:'work',work:0,round:1,leaves:0,away:0,t0:o.start||Date.now(),ps:o.start||Date.now(),pe:o.end}}if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto';
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
 const saveRaw=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
@@ -972,7 +972,7 @@ function mergeS(L,R,B){L=JSON.parse(J(L));const res=JSON.parse(J(R));const first
     for(const x of l)if(J(x)!==J(bm[x.id])){const i=res[k].findIndex(y=>y.id==x.id);if(i>=0)res[k][i]=x;else res[k].push(x)}
     for(const x of b)if(!lm[x.id])res[k]=res[k].filter(y=>y.id!=x.id);
     if(J(l.map(x=>x.id))!==J(b.map(x=>x.id))&&!first){const o=l.map(x=>x.id),ix=id=>{const i=o.indexOf(id);return i<0?1e9:i};res[k].sort((p,q)=>ix(p.id)-ix(q.id))}}
-  res.sessions=res.sessions||[];const sk=x=>x.d+'|'+x.id+'|'+x.at+'|'+x.mins,have=new Set(res.sessions.map(sk)),inB=new Set((B.sessions||[]).map(sk));for(const x of L.sessions||[])if(!have.has(sk(x))&&!inB.has(sk(x)))res.sessions.push(x);
+  res.sessions=res.sessions||[];const sk=x=>x.d+'|'+x.id+'|'+x.at+'|'+x.mins,have=new Set(res.sessions.map(sk)),inB=new Set((B.sessions||[]).map(sk));for(const x of L.sessions||[])if(!have.has(sk(x))&&!inB.has(sk(x)))res.sessions.push(x);const inL=new Set((L.sessions||[]).map(sk));res.sessions=res.sessions.filter(x=>!(inB.has(sk(x))&&!inL.has(sk(x))));
   const SKIP=['log','part','notes','screen','energy','reflect','rest','seenRev','habits','routines','goals','events','sessions','focus','run'];for(const k of Object.keys(L))if(!SKIP.includes(k)&&J(L[k])!==J(B[k]))res[k]=L[k];
   if((L.backupAt||0)>(res.backupAt||0))res.backupAt=L.backupAt;
   const ids=new Set((res.habits||[]).map(h=>h.id));for(const k of['log','part'])for(const d in res[k]){res[k][d]=res[k][d].filter(x=>ids.has(x));if(!res[k][d].length)delete res[k][d]}
