@@ -280,7 +280,7 @@ body.nfon #burn{z-index:70}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 43 · Paper-burn sound</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 44 · Softer burn sound</p>
 </section>
 </main>
 
@@ -901,26 +901,25 @@ function snap(el){const r=el.getBoundingClientRect(),k=Math.min(2,devicePixelRat
 
 /* paper-burn sound, timed to the 3.8 s burn animation; plays through audio elements so iPhone and iPad both hear it */
 function burnPCM(seed){let s=seed*9301+49297;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};const N=()=>{let u=R()||1e-9,v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};
-  const sr=22050,dur=4.4,n=Math.floor(sr*dur),x=new Float32Array(n),D=3.8;
-  const env=t=>{const p=t/D;if(p<=0||p>=1)return 0;const T=-.06+p*p*p*(p*(p*6-15)+10)*1.2;if(T<-.03||T>1.06)return 0;return 1.2*30*p*p*(1-p)*(1-p)/2.25};
+  const sr=22050,dur=3.0,n=Math.floor(sr*dur),x=new Float32Array(n),D=3.8;
+  const env=t=>{const p=t/D;if(p<=0||p>=1)return 0;const T=-.06+p*p*p*(p*(p*6-15)+10)*1.2;if(T<-.03||T>1.0)return 0;return 1.2*30*p*p*(1-p)*(1-p)/2.25};
   let lo=0,lo2=0,bpl=0,bph=0,hh=0,hp0=0,fl=0,flT=0,ig=0,igl=0;
   // crackle events
-  const ev=[];let t=0;while(t<dur){const e=env(t)+(t>D-.2&&t<D+.5?.12*Math.exp(-(t-D+.2)*4):0);const rate=4+110*e;t+=-Math.log(1-R())/rate;if(t>=dur)break;const e2=env(t)+(t>D-.2&&t<D+.5?.12:0);if(e2<=0&&R()<.85)continue;
-    ev.push({i:Math.floor(t*sr),a:Math.min(.9,(.05+.3*e2)*Math.exp(N()*.75)),tau:sr*(.0004+R()*R()*.003),f:R()})}
+  const ev=[];let t=0;while(t<dur){const e=env(t);const rate=3+80*e;t+=-Math.log(1-R())/rate;if(t>=dur)break;const e2=env(t);if(e2<=0)continue;
+    ev.push({i:Math.floor(t*sr),a:Math.min(.35,(.03+.14*e2)*Math.exp(N()*.5)),tau:sr*(.0012+R()*.003),f:R()})}
   for(let i=0;i<n;i++){const tt=i/sr,w=R()*2-1,e=env(tt);
     if(i%220==0)flT=.5+R()*.9;fl+=(flT-fl)*.004;
     lo+=.03*(w-lo);lo2+=.03*(lo-lo2);
     bpl+=.38*(w-bpl);bph+=.12*(bpl-bph);const rust=bpl-bph;
     const h=w-hp0;hp0+=.55*(w-hp0);
-    let v=lo2*3.2*(.25+e)*.55 + rust*(.08+.3*e)*fl + h*.05*e*fl;
-    if(tt<.35){const a=tt<.025?tt/.025:Math.exp(-(tt-.025)*9);igl+=.12*(w-igl);ig+=.25*(igl-ig);v+=(igl-ig)*2.4*a*.55+(tt<.03?h*.35*(1-tt/.03):0)}
-    if(tt>D)v*=Math.exp(-(tt-D)*3.2);
+    let v=lo2*3.2*(.2+e)*.6 + rust*(.04+.16*e)*fl + h*.015*e*fl;
+    if(tt<.35){const a=tt<.025?tt/.025:Math.exp(-(tt-.025)*9);igl+=.12*(w-igl);ig+=.25*(igl-ig);v+=(igl-ig)*2.4*a*.4}
+    const pe=tt/D;if(pe>.62)v*=Math.max(0,1-(pe-.62)/.14)**1.5;
     x[i]=v}
-  for(const c of ev){const len=Math.min(n-c.i,Math.floor(c.tau*7));let y1=0;for(let k=0;k<len;k++){const env2=Math.exp(-k/c.tau),z=(k?R()*2-1:(R()<.5?-1.6:1.6));y1+=(c.f*.6+.2)*(z-y1);x[c.i+k]+=c.a*env2*(z-y1*.6)}}
-  let lp=0,pk=0;for(let i=0;i<n;i++){lp+=.62*(x[i]-lp);const v=Math.tanh(lp*1.3);x[i]=v;pk=Math.max(pk,Math.abs(v))}
-  const g=.62/(pk||1);const fadeIn=Math.floor(sr*.004);for(let i=0;i<n;i++){x[i]*=g*(i<fadeIn?i/fadeIn:1)*(i>n-2000?(n-i)/2000:1)}
+  for(const c of ev){const len=Math.min(n-c.i,Math.floor(c.tau*7));let y1=0;for(let k=0;k<len;k++){const env2=(k<12?k/12:1)*Math.exp(-k/c.tau),z=R()*2-1;y1+=(c.f*.6+.2)*(z-y1);x[c.i+k]+=c.a*env2*(z-y1*.6)}}
+  let lp=0,pk=0;for(let i=0;i<n;i++){lp+=.4*(x[i]-lp);const v=Math.tanh(lp*1.05);x[i]=v;pk=Math.max(pk,Math.abs(v))}
+  const g=.45/(pk||1);const fadeIn=Math.floor(sr*.004);for(let i=0;i<n;i++){x[i]*=g*(i<fadeIn?i/fadeIn:1)*(1)}
   return{sr,x}}
-
 let BSURLS=null,BSPOOL=[],bsI=0;
 function bsWav({sr,x}){const n=x.length,b=new ArrayBuffer(44+n*2),dv=new DataView(b),ws=(o,t)=>{for(let k=0;k<t.length;k++)dv.setUint8(o+k,t.charCodeAt(k))};ws(0,'RIFF');dv.setUint32(4,36+n*2,true);ws(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*2,true);for(let i=0;i<n;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32000,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
 function bsPrep(){if(BSURLS)return;BSURLS=[1,2,3].map(sd=>bsWav(burnPCM(sd)));for(let k=0;k<3;k++){const a=document.createElement('audio');a.setAttribute('playsinline','');a.preload='auto';a.src=BSURLS[k];document.body.appendChild(a);BSPOOL.push(a)}}
