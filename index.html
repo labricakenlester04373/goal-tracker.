@@ -279,7 +279,7 @@ body.nfon #burn{z-index:70}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 40 · Sturdier focus sound</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 42 · Focus sound on iPhone</p>
 </section>
 </main>
 
@@ -796,12 +796,16 @@ function bed(kind){if(BEDS[kind])return BEDS[kind];const sr=ac.sampleRate,L=Math
   let pk=0;for(let i=0;i<L;i++)pk=Math.max(pk,Math.abs(d[i]));const g=.9/(pk||1);for(let i=0;i<L;i++)d[i]*=g;return BEDS[kind]=buf}
 let NOISE=null;function noiseBuf(){if(NOISE)return NOISE;const n=ac.sampleRate,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return NOISE=b}
 function burst(out,t,f,q,amp,dur){const s=ac.createBufferSource(),bf=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf();bf.type='bandpass';bf.frequency.value=f;bf.Q.value=q;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(bf).connect(g).connect(out);s.start(t,Math.random()*.8,dur+.05)}
+const IPHONE=/iPhone|iPod/.test(navigator.userAgent);let SINK=null,SINKEL=null;
+function sink(){if(SINK&&SINK.context===ac){if(SINKEL&&SINKEL.paused){const p=SINKEL.play();if(p&&p.catch)p.catch(()=>{})}return SINK}SINK=ac.createGain();
+  if(IPHONE&&ac.createMediaStreamDestination){try{const md=ac.createMediaStreamDestination();SINK.connect(md);if(!SINKEL){SINKEL=document.createElement('audio');SINKEL.setAttribute('playsinline','');SINKEL.setAttribute('autoplay','');document.body.appendChild(SINKEL)}SINKEL.srcObject=md.stream;const p=SINKEL.play(),fb=()=>{try{SINK.disconnect();SINK.connect(ac.destination)}catch(_){}};if(p&&p.catch)p.catch(fb);return SINK}catch(_){}}
+  SINK.connect(ac.destination);return SINK}
 function stopSound(){if(SND){SND.stop();SND=null}keepAlive(false)}
 function sound(kind){stopSound();if(!kind||kind=='none')return;arm();if(!ac)return;keepAlive(true);try{ac.resume()}catch(_){}
-  try{const out=ac.createGain();out.gain.setValueAtTime(.0001,ac.currentTime);out.gain.linearRampToValueAtTime(1,ac.currentTime+1.2);out.connect(ac.destination);
+  try{const out=ac.createGain();out.gain.setValueAtTime(.0001,ac.currentTime);out.gain.linearRampToValueAtTime(1,ac.currentTime+1.2);out.connect(sink());
     const src=ac.createBufferSource();src.buffer=bed(kind);src.loop=true;const f1=ac.createBiquadFilter(),bg=ac.createGain();
     if(kind=='rain'){f1.type='lowpass';f1.frequency.value=5200;bg.gain.value=.32}else if(kind=='fire'){f1.type='lowpass';f1.frequency.value=700;bg.gain.value=.15}else{f1.type='lowpass';f1.frequency.value=1100;bg.gain.value=.42}
-    let fx=out;const extra=[];if(kind=='fire'){const lim=ac.createDynamicsCompressor();lim.threshold.value=-4;lim.ratio.value=3;lim.attack.value=.012;lim.release.value=.25;lim.connect(ac.destination);out.disconnect();out.connect(lim);const sub=ac.createBiquadFilter();sub.type='highpass';sub.frequency.value=55;sub.Q.value=.6;f1.connect(sub);extra.sub=sub;fx=ac.createBiquadFilter();fx.type='lowpass';fx.frequency.value=11000;fx.Q.value=.5;const cg=ac.createGain();cg.gain.value=2.3;fx.connect(cg).connect(out);
+    let fx=out;const extra=[];if(kind=='fire'){const lim=ac.createDynamicsCompressor();lim.threshold.value=-4;lim.ratio.value=3;lim.attack.value=.012;lim.release.value=.25;lim.connect(sink());out.disconnect();out.connect(lim);const sub=ac.createBiquadFilter();sub.type='highpass';sub.frequency.value=55;sub.Q.value=.6;f1.connect(sub);extra.sub=sub;fx=ac.createBiquadFilter();fx.type='lowpass';fx.frequency.value=11000;fx.Q.value=.5;const cg=ac.createGain();cg.gain.value=2.3;fx.connect(cg).connect(out);
       const rs=ac.createBufferSource();rs.buffer=bed('roar');rs.loop=true;const rf=ac.createBiquadFilter();rf.type='peaking';rf.frequency.value=95;rf.Q.value=.8;rf.gain.value=6;const rg=ac.createGain();rg.gain.value=.2;const rh=ac.createBiquadFilter();rh.type='highpass';rh.frequency.value=50;rs.connect(rh).connect(rf).connect(rg).connect(out);rs.start(0,Math.random()*20);
       const hs=ac.createBufferSource();hs.buffer=bed('rain');hs.loop=true;const hf=ac.createBiquadFilter();hf.type='bandpass';hf.frequency.value=2200;hf.Q.value=.6;const hg=ac.createGain();hg.gain.value=.03;hs.connect(hf).connect(hg).connect(fx);hs.start(0,Math.random()*20);
       extra.push(rs,hs);const breathe=()=>{if(!alive)return;const t=ac.currentTime;rg.gain.setTargetAtTime(.2*(.85+Math.random()*.3),t,1.5+Math.random()*2);hg.gain.setTargetAtTime(.03*(.5+Math.random()*1.1),t,.4+Math.random()*1.2);extra.bt=setTimeout(breathe,1200+Math.random()*3000)};setTimeout(breathe,0)}
