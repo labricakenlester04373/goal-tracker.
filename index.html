@@ -184,6 +184,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn" id="exportBtn">Export backup</button><label class="btn file">Import CSV<input type="file" id="importIn" accept=".csv,text/csv,text/plain"></label><button class="btn quiet" id="resetBtn">Erase all</button></div>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
+  <p class="small muted" style="text-align:center;margin:18px 0 0">Version 15 · Flame and ash</p>
 </section>
 </main>
 
@@ -517,7 +518,7 @@ const BC=document.createElement('canvas');BC.id='burn';BC.setAttribute('aria-hid
 function bsize(){const k=Math.min(2,devicePixelRatio||1);BW=innerWidth;BH=innerHeight;BC.width=BW*k;BC.height=BH*k;bx.setTransform(k,0,0,k,0,0)}bsize();addEventListener('resize',bsize);
 const BPAL={orange:['#D9300A','#FF8A1E','#FFF1B8'],blue:['#1A3BD8','#3D95FF','#E4F3FF'],purple:['#7A16C9','#C15CFF','#FBE6FF'],green:['#0F8A25','#4CE85A','#ECFFE4'],white:['#7C8FD0','#DCE5FF','#FFFFFF']};
 const BURNS=[],ASH=[];let braf=0,blast=0;
-function burnEl(el,x,y,done){if(!el||!motionOn()){done&&done();return}const r=el.getBoundingClientRect();if(x==null){x=r.left+r.width/2;y=r.top+r.height/2}
+function burnEl(el,x,y,done){if(!el||S.motion===false){done&&done();return}const r=el.getBoundingClientRect();if(x==null){x=r.left+r.width/2;y=r.top+r.height/2}
   const maxR=Math.max(...[[r.left,r.top],[r.right,r.top],[r.left,r.bottom],[r.right,r.bottom]].map(([a,b])=>Math.hypot(a-x,b-y)))+18;
   el.style.pointerEvents='none';BURNS.push({el,x,y,maxR,t0:performance.now(),dur:Math.min(1300,650+maxR*1.4),done});if(!braf){blast=0;braf=requestAnimationFrame(bloop)}}
 function bloop(now){const dt=blast?Math.min(3,(now-blast)/16.7):1;blast=now;bx.clearRect(0,0,BW,BH);const night=document.documentElement.classList.contains('night'),P=BPAL[S.fireColor]||BPAL.orange;
@@ -543,6 +544,6 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 applyTheme();renderToday();if(S.focus)showFocus();fireRun();setInterval(tick,1000);tick();
 })();
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})</script>
 </body>
 </html>
