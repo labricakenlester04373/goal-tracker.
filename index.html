@@ -255,7 +255,7 @@ body.nfon #burn{z-index:70}
     <div class="opts"><label>Work<select id="pWork"><option>25</option><option>30</option><option>45</option><option>50</option></select></label><label>Break<select id="pBrk"><option>5</option><option>10</option><option>15</option></select></label></div>
     <p class="small muted" style="margin:8px 0 0">Longer sessions are split into rounds (minutes) with a short break between. The screen stays on during focus, and leaving the app is counted.</p>
     <div class="lbl" style="margin-top:14px">Lock-in reminder</div><div class="seg" id="lockSeg"><button data-l="1">Show</button><button data-l="0">Hide</button></div>
-    <div class="lbl" style="margin-top:14px">Focus sound</div><div class="seg" id="sndSeg"><button data-s="none">Quiet</button><button data-s="rain">Rain</button><button data-s="fire">Fire</button><button data-s="noise">Noise</button></div></div>
+    <div class="lbl" style="margin-top:14px">Focus sound <button class="linkb" id="sndTest" style="margin-left:6px;letter-spacing:0;text-transform:none">Test sound</button></div><div class="seg" id="sndSeg"><button data-s="none">Quiet</button><button data-s="rain">Rain</button><button data-s="fire">Fire</button><button data-s="noise">Noise</button></div></div>
   <div class="card" data-pane="app"><h2>Look</h2>
     <div class="lbl">Paper</div><div class="seg" id="themeSeg"><button data-t="auto">Auto</button><button data-t="paper">Day</button><button data-t="night">Night</button></div>
     <p class="small muted" style="margin:6px 0 0">Auto switches to night ink from 7 PM to 5 AM.</p>
@@ -279,7 +279,7 @@ body.nfon #burn{z-index:70}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 39 · New blue flame icon</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 40 · Sturdier focus sound</p>
 </section>
 </main>
 
@@ -768,7 +768,9 @@ $('#eaSnz').onclick=()=>{const c=evAlCur;evAlClose();if(c){evSnz[c.e.id+c.k]={..
 
 /* ---------- alarms and focus ---------- */
 let ac=null;
-function arm(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.0001;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(_){}}
+function newAC(){try{if(ac&&ac.close)ac.close()}catch(_){}ac=new(window.AudioContext||window.webkitAudioContext)();BEDS_reset()}
+function BEDS_reset(){try{for(const k in BEDS)delete BEDS[k];NOISE=null}catch(_){}}
+function arm(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}try{if(!ac||ac.state=='closed'||ac.state=='interrupted')newAC();if(ac.state!='running'){const p=ac.resume();const redo=()=>{newAC();try{ac.resume()}catch(_){}if(SND&&S.focus&&S.sound&&S.sound!='none')setTimeout(()=>sound(S.sound),50)};if(p&&p.then)p.then(()=>{if(ac.state!='running')redo()}).catch(redo)}const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.0001;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(_){}}
 function bell(){if(!ac)return;try{[[523.25,0],[783.99,.02],[659.25,.9]].forEach(([fq,t])=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='sine';o.frequency.value=fq;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.28,s+.03);g.gain.exponentialRampToValueAtTime(.0001,s+2.4);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+2.5)})}catch(_){}}
 let ringT=null,ringStop=null;function ring(on){clearInterval(ringT);clearTimeout(ringStop);ringT=null;if(on){bell();if(navigator.vibrate)try{navigator.vibrate([200,300,200])}catch(_){}ringT=setInterval(bell,4000);ringStop=setTimeout(()=>ring(false),60000)}}
 const fired={},snooze={};let alarmH=null;
@@ -809,6 +811,9 @@ function sound(kind){stopSound();if(!kind||kind=='none')return;arm();if(!ac)retu
       const pop=()=>{if(!alive)return;const t=ac.currentTime+.05;burst(fx,t,550+Math.random()*600,5+Math.random()*4,.18+Math.random()*.12,.07+Math.random()*.06);for(let k=1;k<4+Math.random()*4;k++)burst(fx,t+k*(.03+Math.random()*.09),2000+Math.random()*3000,1.5,.04+Math.random()*.06,.006);tp=setTimeout(pop,6000+Math.random()*12000)};tp=setTimeout(pop,3000+Math.random()*5000)}
     SND={stop(){alive=false;clearTimeout(tm);clearTimeout(sw);clearTimeout(tc);clearTimeout(tp);clearTimeout(extra.bt);for(const x of extra)setTimeout(()=>{try{x.stop()}catch(_){}},500);const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(.0001,t+.4);setTimeout(()=>{try{src.stop()}catch(_){}try{out.disconnect()}catch(_){}},500)}}}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.focus&&SND&&ac){try{ac.resume()}catch(_){}keepAlive(true)}});
+
+document.addEventListener('pointerdown',function un(){arm();document.removeEventListener('pointerdown',un,true)},true);
+$('#sndTest').onclick=()=>{arm();keepAlive(true);setTimeout(()=>{bell();const st=ac?ac.state:'none';toast(st=='running'?'Sound is on. You should hear a chime.':'Sound is blocked ('+st+'). Turn off Silent Mode and raise the volume.');setTimeout(()=>{if(!S.focus)keepAlive(false)},3000)},250)};
 $('#snd').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;S.sound=b.dataset.s;save();sound(S.sound);document.querySelectorAll('#snd button').forEach(x=>x.classList.toggle('on',x==b))});
 const getH=id=>id=='free'?{id:'free',name:'Focus session',mins:S.qf.m}:S.habits.find(x=>x.id==id);
 const roundLen=f=>Math.min(S.pomo.on?S.pomo.work:f.mins,f.mins-f.work/6e4)*6e4;
