@@ -280,7 +280,7 @@ body.nfon #burn{z-index:70}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 46 · Clean fire whoosh</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 47 · Gentle start to fire sound</p>
 </section>
 </main>
 
@@ -907,14 +907,14 @@ function burnPCM(seed){let s=seed*9301+49297;const R=()=>{s=(s*16807)%2147483647
   let ef=0,lo=0,bp=0,ign=0;const sw=.85+R()*.3;
   for(let i=0;i<n;i++){const t=i/sr,p=t/D,w=R()*2-1;let e=env(t);if(p>.62)e*=Math.max(0,1-(p-.62)/.14)**1.5;ef+=(e-ef)*.0007;
     /* ignition: a soft upward "fwoosh" in the first ~0.5 s that hands over to the burn */
-    const ig=t<.6?Math.min(1,t/.04)*Math.exp(-t*5.5):0;ign=Math.max(ign*.99995,ig);
-    const lev=Math.max(ef,ig*.9);
-    const fc=(t<.6?260+1100*Math.min(1,t/.18)*Math.exp(-t*2.2):0)+(380+520*ef)*sw;
+    const ig=t<.9?.32*Math.sin(Math.PI*Math.min(1,t/.9))**2*(t<.45?1:1):0;
+    const lev=Math.max(ef,ig);
+    const fc=(560+520*ef)*sw;
     const f=2*Math.sin(Math.PI*Math.min(fc,4000)/sr),q=1.25;lo+=f*bp;const hi=w-lo-q*bp;bp+=f*hi;
     x[i]=(bp*.9+lo*.35)*lev}
   /* gentle smoothing and normalising */
   let p1=0,p2=0,pk=0;for(let i=0;i<n;i++){p1+=.35*(x[i]-p1);p2+=.35*(p1-p2);x[i]=p2;pk=Math.max(pk,Math.abs(p2))}
-  const g=.5/(pk||1),fi=Math.floor(sr*.004);for(let i=0;i<n;i++)x[i]*=g*(i<fi?i/fi:1)*(i>n-800?(n-i)/800:1);
+  const g=.5/(pk||1),fi=Math.floor(sr*.06);for(let i=0;i<n;i++)x[i]*=g*(i<fi?i/fi:1)*(i>n-800?(n-i)/800:1);
   return{sr,x}}
 let BSURLS=null,BSPOOL=[],bsI=0;
 function bsWav({sr,x}){const n=x.length,b=new ArrayBuffer(44+n*2),dv=new DataView(b),ws=(o,t)=>{for(let k=0;k<t.length;k++)dv.setUint8(o+k,t.charCodeAt(k))};ws(0,'RIFF');dv.setUint32(4,36+n*2,true);ws(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*2,true);for(let i=0;i<n;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32000,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
