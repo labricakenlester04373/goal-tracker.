@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Goals">
-<meta name="claude:search" content="A calm ink and rice paper habit tracker. A brush ensō circle closes as the day's habits are done, a faint ink dragon deepens on days you show up, with gentle alarms, a focus timer, a journal calendar, weekly reflection and screen-time help.">
+<meta name="claude:search" content="A calm ink and rice paper habit tracker. A brush ensō circle closes as the day's habits are done, a living fire grows with the days you show up, with gentle alarms, a focus timer, a journal calendar, weekly reflection and screen-time help.">
 <style>
 :root{--paper:#F3EFE7;--paper2:#EAE4D8;--card:rgba(255,253,248,.62);--ink:#2B2926;--ink2:#5C574F;--mute:#958E82;--line:#DDD6C8;--seal:#B23A2E;--sealtx:#FBF3EA;--wmBlend:multiply;--wmFilter:grayscale(1) contrast(1.15)}
 .night{--paper:#1C1B19;--paper2:#262421;--card:rgba(40,38,35,.66);--ink:#E8E2D5;--ink2:#BDB6A8;--mute:#8A8376;--line:#3A3732;--seal:#C2493B;--sealtx:#F6E9E1;--wmBlend:screen;--wmFilter:grayscale(1) invert(1) contrast(1.1)}
@@ -27,7 +27,7 @@ input::placeholder,textarea::placeholder{color:var(--mute)}
 .mist{position:absolute;left:-50%;width:200%;height:22vh;bottom:6vh;background:radial-gradient(ellipse 30% 40% at 25% 60%,var(--paper),transparent 70%),radial-gradient(ellipse 25% 35% at 70% 50%,var(--paper),transparent 70%);opacity:.75;animation:drift 90s linear infinite alternate}
 .still .mist{animation:none}
 @keyframes drift{to{transform:translateX(18%)}}
-#drag{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#fire{position:absolute;left:50%;top:-118px;width:320px;height:400px;margin-left:-160px;pointer-events:none}.ringw{cursor:pointer}
 main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 96px)}
 .view{display:none}.view.on{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
@@ -42,7 +42,7 @@ svg.enso{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .enso .ghost{stroke-width:12;opacity:.07;filter:url(#brush)}
 .enso .ink{stroke-width:12;stroke-dasharray:100 100;stroke-dashoffset:100;filter:url(#brush);transition:stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1),opacity .4s}
 .enso .dry{stroke-width:2.5;opacity:.45;stroke-dasharray:100 100;stroke-dashoffset:100;filter:url(#brush);transition:stroke-dashoffset 1.9s cubic-bezier(.45,0,.2,1)}
-.has-drag .cnt{display:none}.cnt2{display:none;text-align:center;font-size:22px;margin:-4px 0 0}.has-drag .cnt2{display:block}.cnt2 small{font-size:13px;color:var(--mute);font-family:-apple-system,sans-serif}
+.has-fire .cnt{display:none}.cnt2{display:none;text-align:center;font-size:22px;margin:-4px 0 0}.has-fire .cnt2{display:block}.cnt2 small{font-size:13px;color:var(--mute);font-family:-apple-system,sans-serif}
 .cnt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:40px;line-height:1}
 .cnt small{display:block;font-size:13px;color:var(--mute);margin-top:6px;font-family:-apple-system,sans-serif;letter-spacing:.04em}
 .seal{position:absolute;right:6px;bottom:14px;width:46px;height:46px;border-radius:7px;background:var(--seal);color:var(--sealtx);display:flex;align-items:center;justify-content:center;font-size:24px;font-family:serif;opacity:0;transform:scale(1.8) rotate(-14deg);pointer-events:none}
@@ -106,6 +106,7 @@ h2{font-size:19px;margin:0 0 8px}
 .seg button{flex:1;border-radius:999px;padding:7px;font-size:14px;color:var(--ink2)}
 .seg button.on{background:var(--ink);color:var(--paper)}
 .steps{padding-left:20px;margin:8px 0 0;font-size:14px;color:var(--ink2)}.steps li{margin:6px 0}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink2);width:56px}.sw i{width:36px;height:36px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px var(--line)}.sw.on i{border-color:var(--ink)}.sw.lock{opacity:.4}
 .wmprev{display:flex;gap:14px;align-items:center;margin-top:10px}
 .wmprev .box{width:84px;height:84px;border:1px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--mute);overflow:hidden}
 .wmprev img{width:100%;height:100%;object-fit:contain;mix-blend-mode:var(--wmBlend);filter:var(--wmFilter)}
@@ -132,7 +133,6 @@ h2{font-size:19px;margin:0 0 8px}
 </style>
 </head>
 <body>
-<canvas id="drag" aria-hidden="true"></canvas>
 <div id="paper"><svg id="hills" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 140V92c30-10 52-38 80-40s40 22 62 20 36-44 66-46 44 34 70 36 40-18 62-16 44 20 60 26v68z" opacity=".55"/><path fill="currentColor" d="M0 140v-24c40-6 70-30 104-28s56 24 92 22 62-30 100-28 74 26 104 30v28z"/></svg><div class="mist"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="brush" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs></svg>
 <main>
@@ -140,7 +140,8 @@ h2{font-size:19px;margin:0 0 8px}
   <div class="date" id="date"></div>
   <div class="greet" id="greet"></div>
   <p class="quote" id="quote"></p>
-  <div class="ringw">
+  <div class="ringw" id="ringw" role="button" aria-label="Your flame. Tap to switch colour.">
+    <canvas id="fire" aria-hidden="true"></canvas>
     <svg class="enso" viewBox="0 0 200 200" aria-hidden="true"><path class="ghost" d="M139 32.5A78 78 0 1 1 100 22" pathLength="100"/><path class="ink" id="ink" d="M139 32.5A78 78 0 1 1 100 22" pathLength="100"/><path class="dry" id="dry" d="M139 32.5A78 78 0 1 1 100 22" pathLength="100" transform="translate(100 100) scale(.9) translate(-100 -100)"/></svg>
     <div class="cnt" id="cnt"></div>
     <div class="seal" id="seal" aria-hidden="true">完</div>
@@ -169,10 +170,10 @@ h2{font-size:19px;margin:0 0 8px}
   <div class="card"><h2>Look</h2>
     <div class="lbl">Paper</div><div class="seg" id="themeSeg"><button data-t="auto">Auto</button><button data-t="paper">Day</button><button data-t="night">Night</button></div>
     <p class="small muted" style="margin:6px 0 0">Auto switches to night ink from 7 PM to 5 AM.</p>
-    <div class="lbl" style="margin-top:14px">Movement (dragon and mist)</div><div class="seg" id="motionSeg"><button data-m="1">On</button><button data-m="0">Off</button></div>
+    <div class="lbl" style="margin-top:14px">Movement (flame and mist)</div><div class="seg" id="motionSeg"><button data-m="1">On</button><button data-m="0">Off</button></div>
   </div>
-  <div class="card"><h2>Your dragon</h2><p class="small muted" style="margin:0">Choose a sketch on plain paper. The background is removed and it comes alive in ink: it rests in your circle, visits each habit you finish, coils around the circle when the day is done, and comes when you tap the paper. Its ink deepens on the days you show up.</p>
-    <div class="wmprev"><div class="box" id="wmBox"></div><div style="display:flex;flex-direction:column;gap:8px"><label class="btn file">Choose picture<input type="file" id="wmIn" accept="image/*"></label><button class="btn quiet" id="wmDel">Remove</button></div></div></div>
+  <div class="card"><h2>Your flame</h2><p class="small muted" style="margin:0">It grows on every day you finish at least one habit, and unlocks a new colour as it grows. Tap the flame on the Today screen to switch colours.</p>
+    <p id="fireInfo" style="margin:12px 0 4px"></p><div class="swatches" id="swatches"></div></div>
   <div class="card"><h2>Screen time</h2>
     <label class="small muted">Daily goal in hours<input type="number" id="stGoal" min="0.5" max="16" step="0.5" inputmode="decimal" style="margin-top:6px"></label>
     <p class="small" style="margin:12px 0 0">This app can't block other apps, but Apple's Screen Time can:</p>
@@ -211,6 +212,77 @@ h2{font-size:19px;margin:0 0 8px}
 <div class="dlg" id="dlg"><div class="card"><p id="dlgMsg" style="margin:0 0 4px"></p><div class="btns" style="justify-content:flex-end"><button class="btn quiet" id="dlgNo">Cancel</button><button class="btn solid" id="dlgOk">Yes</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script>
+function FlameSpirit(cv){
+const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl)return null;
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;
+uniform vec2 R;uniform float T,G,FL,BL;uniform vec3 C0,C1,C2;uniform vec2 LK;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float flame(vec2 p,float t,float top,float wd,float sd){
+  float n1=fbm(vec2(p.x*3.+sd,p.y*2.2-t*1.7)),n2=fbm(vec2(p.x*6.+n1*1.5,p.y*4.8-t*2.9+sd)),n3=n(vec2(p.x*12.+n2*2.,p.y*9.-t*3.8));
+  float y=p.y,ax=abs(p.x+(n1-.5)*.32*max(y,0.)+(n3-.5)*.05),hy=y/top;
+  float w=y<0.?wd*sqrt(max(0.,1.-y*y/(wd*wd*.19))):wd*pow(max(0.,1.-hy),.72)*(1.+1.1*hy*(1.-hy));
+  float sh=clamp(1.-ax/max(w,.001),0.,1.)*step(.004,w);
+  float f=sh*(.4+1.2*n1*n2+.45*n3);
+  f=f*1.6-.14-max(hy,0.)*.3-(1.-n2)*.55*smoothstep(.25,.9,hy);
+  float lick=smoothstep(.62,.9,n2*n1*1.9)*smoothstep(.7,1.,hy)*(1.-smoothstep(1.,1.4,hy))*smoothstep(wd*.6,.0,ax);
+  return max(f,lick*.75);}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-vec2(.5*R.x,.3*R.y))/R.y;
+  float s=mix(.36,.62,G)*(1.+FL*.12);uv/=s;
+  float t=T*(1.+FL*.5),wind=sin(t*.37)*.6+sin(t*.13+1.)*.4;
+  vec2 p=uv;float hy0=max(p.y,0.);p.x-=wind*.22*pow(hy0,1.5)+sin(t*1.1+p.y*3.)*.025*hy0;
+  float top=.85+.1*G,fire=flame(p,t,top,.27,0.);
+  for(int k=0;k<2;k++){float sd=k==0?-1.:1.;vec2 q=uv-vec2(sd*(.13+.02*G),-.03);q.x-=(sd*.35+wind*.4)*max(q.y,0.);q=q*mat2(1.,0.,0.,1.15);
+    fire=max(fire,flame(q,t*1.15+sd*3.,.38+.18*G,.11+.03*G,sd*7.)*(.55+.45*G));}
+  float core=smoothstep(.24,.0,length((p-vec2(0.,.12))*vec2(1.3,1.)));fire=max(fire,core*.9);
+  for(int i=0;i<16;i++){float fi=float(i);if(fi>4.+12.*G+FL*4.)break;float sp=.35+h(vec2(fi,2.))*.4,ph=fract(t*sp*.42+h(vec2(fi,5.)));
+    float an=(h(vec2(fi,8.))-.5)*2.9+wind*.35;vec2 dir=vec2(sin(an),cos(an));
+    vec2 c=vec2(0.,.2+h(vec2(fi,4.))*.35)+dir*ph*(.42+.3*G)+vec2(wind*.18*ph,.22*ph*ph);
+    vec2 dd=uv-c;vec2 dn=normalize(dir+vec2(wind*.3,.6*ph));dd=vec2(dot(dd,vec2(dn.y,-dn.x)),dot(dd,dn));float sz=(.05-.032*ph)*(.75+.5*G),bl=1.-length(dd/vec2(sz*.55,sz*1.6))+(n(uv*22.+vec2(fi*3.,-t*4.))-.5)*.7;
+    fire=max(fire,clamp(bl*1.6,0.,1.)*(1.-ph)*smoothstep(0.,.12,ph)*1.15);}
+  fire*=smoothstep(-.14,-.02,uv.y+(n(vec2(uv.x*9.,t*2.))-.5)*.05);
+  fire=clamp(fire,0.,1.3);
+  float bed=exp(-pow(length((uv-vec2(0.,-.05))/vec2(.34+.08*G,.06)),2.))*(.7+.3*sin(t*3.+uv.x*10.));
+  vec3 col=mix(C0*.65,C0,smoothstep(.12,.3,fire));col=mix(col,C1,smoothstep(.3,.62,fire));col=mix(col,C2,smoothstep(.7,1.,fire));
+  float a=smoothstep(.06,.24,fire);
+  vec2 gc=uv-vec2(0.,.2);float glow=exp(-length(gc*vec2(1.5,1.1))*3.3)*(.45+.25*G+.4*FL);
+  vec3 outc=col*a;float outa=a;
+  outc+=C1*glow*.5*(1.-a);outa+=glow*.33*(1.-a);
+  outc+=mix(C0,C1,.5)*bed*.7*(1.-a);outa+=bed*.55*(1.-a);
+  for(int i=0;i<36;i++){float fi=float(i);if(fi>10.+26.*G+FL*6.)break;float sp=.3+h(vec2(fi,3.))*.5,ph=fract(t*sp*.45+h(vec2(fi,7.)));
+    float an=(h(vec2(fi,11.))-.5)*3.4+wind*.4;vec2 dir=vec2(sin(an),cos(an)),st=vec2((h(vec2(fi,1.))-.5)*.25,.1+h(vec2(fi,13.))*.4);float L=.5+.5*h(vec2(fi,17.))+.3*G;
+    vec2 a0=st+dir*ph*L+vec2(sin(ph*7.+fi)*.04+wind*.15*ph,.3*ph*ph),a1=st+dir*max(ph-.07,0.)*L+vec2(sin(max(ph-.07,0.)*7.+fi)*.04+wind*.15*max(ph-.07,0.),.3*max(ph-.07,0.)*max(ph-.07,0.));
+    vec2 ba=a0-a1,pa=uv-a1;float hh=clamp(dot(pa,ba)/max(dot(ba,ba),1e-5),0.,1.),d=length(pa-ba*hh);float wdt=.0045+.003*h(vec2(fi,19.));
+    float e=smoothstep(wdt,0.,d)*(1.-ph)*smoothstep(0.,.08,ph)*(.35+.65*hh);outc+=mix(C1,C2,.5+.5*hh)*e*1.2;outa+=e;}
+  for(int i=0;i<14;i++){float fi=float(i);if(fi>4.+10.*G)break;float an=t*(.35+.25*h(vec2(fi,31.)))+fi*2.4,rr=.3+.12*h(vec2(fi,33.))+.1*G;vec2 c=vec2(cos(an)*rr,.22+sin(an)*rr*.28+sin(t*.8+fi)*.05);float dep=.55+.45*sin(an);
+    vec2 tl=c-vec2(-sin(an)*rr,cos(an)*rr*.28)*.06;vec2 ba=c-tl,pa=uv-tl;float hh=clamp(dot(pa,ba)/max(dot(ba,ba),1e-5),0.,1.);float e=smoothstep(.007*dep+.002,0.,length(pa-ba*hh))*(.25+.75*hh)*dep*(.6+.4*sin(t*5.+fi));outc+=mix(C1,C2,.4)*e*1.1;outa+=e*.9;}
+  {vec2 sp=uv-vec2(wind*.25*max(uv.y-.6,0.),0.);float sm=fbm(vec2(sp.x*2.5,sp.y*1.6-t*.6))*smoothstep(.55,.95,uv.y)*(1.-smoothstep(1.05,1.5,uv.y))*smoothstep(.45,.05,abs(sp.x))*(.25+.35*G);outc+=vec3(.42,.4,.38)*sm*.25*(1.-outa);outa+=sm*.25*(1.-outa);}
+  for(int i=0;i<16;i++){float fi=float(i);if(fi>5.+11.*G)break;float ph=fract(t*.07*(1.+h(vec2(fi,21.)))+h(vec2(fi,23.)));vec2 c=vec2((h(vec2(fi,25.))-.5)*1.1+sin(t*.5+fi)*.08,-.15+ph*1.2);
+    float e=smoothstep(.006,0.,length(uv-c))*sin(ph*3.14)*(.5+.5*sin(t*6.+fi));outc+=C1*e;outa+=e*.8;}
+  gl_FragColor=vec4(outc,clamp(outa,0.,1.));}`;
+function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pg);gl.useProgram(pg);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pg,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={};['R','T','G','FL','BL','C0','C1','C2','LK'].forEach(k=>U[k]=gl.getUniformLocation(pg,k));
+const PAL={orange:[[.85,.12,.02],[1,.5,.06],[1,.95,.72]],blue:[[.04,.12,.85],[.2,.58,1],[.86,.96,1]],purple:[[.42,.04,.78],[.82,.32,1],[1,.88,1]],green:[[.02,.5,.12],[.3,.95,.3],[.9,1,.82]],white:[[.45,.55,.85],[.85,.9,1],[1,1,1]]};
+let tg=0,g=0,flare=0,col=PAL.orange.map(r=>r.slice()),tcol=PAL.orange,blinkT=0,look=[0,0],tlook=[0,0],raf=0,t0=performance.now(),last=0;
+function size(){const k=Math.min(1.6,devicePixelRatio||1);cv.width=cv.clientWidth*k;cv.height=cv.clientHeight*k;gl.viewport(0,0,cv.width,cv.height)}
+function frame(now){const dt=last?Math.min(.1,(now-last)/1000):.016;last=now;flare*=Math.pow(.3,dt);g+=(tg-g)*Math.min(1,dt*1.2);for(let i=0;i<3;i++)for(let j=0;j<3;j++)col[i][j]+=(tcol[i][j]-col[i][j])*Math.min(1,dt*2.5);
+  look[0]+=(tlook[0]-look[0])*dt*2;look[1]+=(tlook[1]-look[1])*dt*2;if(Math.random()<dt*.4)tlook=[(Math.random()-.5)*2,(Math.random()-.5)*1];
+  const ph=(now%4200)/4200,bl=ph>.965?Math.sin((ph-.965)/.035*Math.PI):0;
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,(now-t0)/1000);gl.uniform1f(U.G,g);gl.uniform1f(U.FL,flare);gl.uniform1f(U.BL,bl);gl.uniform2f(U.LK,look[0],look[1]);
+  gl.uniform3fv(U.C0,col[0]);gl.uniform3fv(U.C1,col[1]);gl.uniform3fv(U.C2,col[2]);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function loop(now){raf=requestAnimationFrame(loop);frame(now)}
+size();
+return{size,start(){if(!raf){last=0;raf=requestAnimationFrame(loop)}},stop(){cancelAnimationFrame(raf);raf=0},still(){frame(performance.now())},
+  grow(v,now){tg=Math.max(0,Math.min(1,v));if(now)g=tg},flare(v){flare=Math.min(1.5,flare+(v||1))},color(name){tcol=PAL[name]||PAL.orange;col=col.map(r=>r.slice())},look(x,y){tlook=[x,y]},names:Object.keys(PAL)}
+}
+
+</script>
 <script>
 (function(){
 const SEED=`"date","habit","status"
@@ -325,8 +397,8 @@ function renderToday(pop){const d=new Date(),h=d.getHours();
   const n=doneN(TODAY),t=S.habits.length,f=frac(TODAY);setInk('#ink','#dry',f);
   $('#cnt').innerHTML=n+'<small>of '+t+' today</small>';$('#cnt2').innerHTML=n+' <small>of '+t+' today</small>';$('#seal').classList.toggle('on',allDone(TODAY));
   let sh=0;for(let i=0;i<7;i++)if(showed(addDays(TODAY,-i)))sh++;
-  const src=wmSrc();document.body.classList.toggle('has-drag',!!src);buildSprite();
-  $('#cap').textContent=allDone(TODAY)?'The circle is closed. Rest well.':n?'One stroke at a time.':src?'Tap your dragon, or tap the paper and it will come.':'The circle closes as your day fills.';
+  fireUpdate();
+  $('#cap').textContent=FIRE?fireCap():allDone(TODAY)?'The circle is closed. Rest well.':n?'One stroke at a time.':'The circle closes as your day fills.';
   $('#list').innerHTML=S.habits.slice().sort((p,q)=>(p.time?toMin(p.time):1e4)-(q.time?toMin(q.time):1e4)).map(x=>{const dn=isDone(TODAY,x.id),meta=[x.time?fmtT(x.time):'',x.mins?fmtM(x.mins)+' focus':''].filter(Boolean).join(' · ');
     return'<li class="row'+(dn?' done':'')+(pop==x.id?' pop':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span>'+(meta?'<span class="t">'+meta+'</span>':'')+'</div>'+(x.mins&&!dn&&!S.focus?'<button class="fbtn" data-f="1">Focus</button>':'')+'</li>'}).join('');
   const mon=monOf(TODAY);let wk=0;$('#week').innerHTML=[0,1,2,3,4,5,6].map(i=>{const dd=addDays(mon,i),fu=dd>TODAY,fr=fu?0:frac(dd);if(!fu&&showed(dd))wk++;return'<div class="wd'+(dd==TODAY?' today':'')+'"><div class="dot"><i style="opacity:'+(fr*.85).toFixed(2)+'"></i></div>'+'MTWTFSS'[i]+'</div>'}).join('');
@@ -336,7 +408,7 @@ function renderToday(pop){const d=new Date(),h=d.getHours();
   stMsg();renderNow()}
 function stMsg(){const v=S.screen[TODAY];$('#stMsg').textContent=v==null?'Goal: under '+S.screenGoal+' h':v<=S.screenGoal?'Under your '+S.screenGoal+' h goal. Lovely.':'Goal is '+S.screenGoal+' h. Tomorrow is new.'}
 function toggle(d,id){const l=S.log[d]||(S.log[d]=[]),i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);if(!l.length)delete S.log[d];save()}
-function markDone(id,quiet){const was=allDone(TODAY);if(!isDone(TODAY,id))toggle(TODAY,id);renderToday(id);if(!was&&allDone(TODAY)){toast('Today is complete. Rest well.');dragonCelebrate()}else if(!quiet){dragonVisit(id);toast(KIND[Math.floor(Math.random()*KIND.length)])}}
+function markDone(id,quiet){const was=allDone(TODAY);if(!isDone(TODAY,id))toggle(TODAY,id);renderToday(id);if(!was&&allDone(TODAY)){toast('Today is complete. Your flame roars.');if(FIRE)FIRE.flare(1.6)}else if(!quiet){if(FIRE)FIRE.flare(1);toast(KIND[Math.floor(Math.random()*KIND.length)])}else if(FIRE)FIRE.flare(1)}
 $('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const id=r.dataset.id,h=S.habits.find(x=>x.id==id);
   if(e.target.closest('.fbtn')){if(h)startFocus(h);return}
   if(e.target.closest('.chk')){if(isDone(TODAY,id)){toggle(TODAY,id);renderToday()}else markDone(id)}});
@@ -370,7 +442,7 @@ function renderSet(){const M=[0,15,25,30,45,60,90,120,180];
   $('#mList').innerHTML=S.habits.length?S.habits.map((h,i)=>'<div class="mrow" data-id="'+esc(h.id)+'"><div class="mtop"><input type="text" value="'+esc(h.name)+'" aria-label="Habit name" maxlength="60"><button data-a="up" aria-label="Move up"'+(i?'':' style="visibility:hidden"')+'>↑</button><button data-a="del" aria-label="Delete">×</button></div><div class="opts"><label>Alarm<input type="time" data-k="time" value="'+esc(h.time||'')+'"></label><label>Focus<select data-k="mins">'+M.map(m=>'<option value="'+m+'"'+((h.mins||0)==m?' selected':'')+'>'+(m?fmtM(m):'None')+'</option>').join('')+'</select></label></div></div>').join(''):'<p class="small muted">No habits yet.</p>';
   document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t==S.theme));
   document.querySelectorAll('#motionSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.m=='1')==(S.motion!==false)));
-  const src=wmSrc();$('#wmBox').innerHTML=src?'<img src="'+esc(src)+'" alt="Your ink picture">':'None';$('#wmDel').hidden=!src;
+  renderFireSet();
   $('#stGoal').value=S.screenGoal}
 $('#mList').addEventListener('change',e=>{const r=e.target.closest('.mrow'),h=r&&S.habits.find(x=>x.id==r.dataset.id);if(!h)return;const k=e.target.dataset.k;
   if(k=='time'){h.time=e.target.value||'';save();toast(h.time?'Alarm set for '+fmtT(h.time):'Alarm removed');renderToday();return}
@@ -380,11 +452,7 @@ $('#mList').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(b.dataset.a=='del')ask('Delete "'+S.habits[i].name+'" and its history?',()=>{S.habits.splice(i,1);for(const d in S.log){S.log[d]=S.log[d].filter(x=>x!=id);if(!S.log[d].length)delete S.log[d]}save();renderSet();renderToday()})});
 $('#addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#newHabit').value.trim();if(!v)return;S.habits.push({id:uid(),name:v});$('#newHabit').value='';save();renderSet();renderToday();toast('Habit added')});
 $('#themeSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;S.theme=b.dataset.t;save();applyTheme();renderSet()});
-$('#motionSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;S.motion=b.dataset.m=='1';save();applyTheme();renderSet()});
-$('#wmIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{const mx=Math.max(im.width,im.height),k=mx>360?360/mx:1,c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);try{clearBg(x,c.width,c.height)}catch(_){}const old=CR.wm;CR.wm=c.toDataURL('image/png');if(!saveCR())CR.wm=old;e.target.value='';renderSet();renderToday()};
-  im.onerror=()=>toast('Could not open that picture');im.src=u});
-$('#wmDel').onclick=()=>{CR.wm='';saveCR();renderSet();renderToday()};
+$('#motionSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;S.motion=b.dataset.m=='1';save();applyTheme();renderSet();fireRun()});
 function clearBg(x,w,h){const d=x.getImageData(0,0,w,h),a=d.data,at=(i,j)=>(j*w+i)*4;
   const cs=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]].map(([i,j])=>at(i,j)),b=[0,1,2].map(k=>cs.reduce((s,p)=>s+a[p+k],0)/4);
   if(cs.some(p=>a[p+3]<10))return;if(!cs.every(p=>Math.abs(a[p]-b[0])+Math.abs(a[p+1]-b[1])+Math.abs(a[p+2]-b[2])<60))return;
@@ -414,11 +482,11 @@ $('#alX').onclick=closeAlarm;
 $('#alDone').onclick=()=>{const h=alarmH;closeAlarm();if(h)markDone(h.id)};
 $('#alSnooze').onclick=()=>{const h=alarmH;closeAlarm();if(h){snooze[h.id]=nowMin()+10;toast('I’ll remind you in 10 minutes')}};
 $('#alFocus').onclick=()=>{const h=alarmH;closeAlarm();if(h)startFocus(h)};
-function startFocus(h){S.focus={id:h.id,start:Date.now(),end:Date.now()+(h.mins||25)*60000};save();arm();showFocus();renderToday()}
+function startFocus(h){S.focus={id:h.id,start:Date.now(),end:Date.now()+(h.mins||25)*60000};save();arm();showFocus();renderToday();fireRun()}
 function showFocus(){const f=S.focus,h=f&&S.habits.find(x=>x.id==f.id);if(!h){$('#focus').classList.remove('on');return}$('#fcName').textContent=h.name;$('#focus').classList.add('on');focusTick()}
 function focusTick(){const f=S.focus;if(!f)return;const left=f.end-Date.now(),tot=f.end-(f.start||f.end-1500000);if(left<=0){endFocus(true);ring(true);setTimeout(()=>ring(false),8000);return}
   const s=Math.ceil(left/1000);$('#fcLeft').textContent=(s>=3600?Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)):Math.floor(s/60))+':'+pad(s%60);setInk('#fInk','#fDry',Math.min(1,Math.max(.01,1-left/tot)))}
-function endFocus(done){const f=S.focus;delete S.focus;save();$('#focus').classList.remove('on');setTimeout(wake,50);if(f&&done)markDone(f.id,true),toast('Focus complete. Well done.');else renderToday()}
+function endFocus(done){const f=S.focus;delete S.focus;save();$('#focus').classList.remove('on');setTimeout(fireRun,50);if(f&&done)markDone(f.id,true),toast('Focus complete. Well done.');else renderToday()}
 $('#fcDone').onclick=()=>endFocus(true);$('#fcStop').onclick=()=>ask('Stop this focus session?',()=>endFocus(false));
 document.addEventListener('pointerdown',()=>{if(!ac||ac.state!='running')arm()},{passive:true});
 let lastMin=-1;
@@ -428,68 +496,26 @@ function tick(){const d=new Date();if(ymd(d)!=TODAY){location.reload();return}
   if(S.focus||alarmH)return;for(const h of S.habits){if(!h.time||isDone(TODAY,h.id))continue;const t=toMin(h.time),k=TODAY+h.id;if(snooze[h.id]&&nm>=snooze[h.id]){delete snooze[h.id];openAlarm(h);break}if(!fired[k]&&nm>=t&&nm<t+3){fired[k]=1;openAlarm(h);break}}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastMin=-1;tick()}});
 
-/* ---------- living ink dragon ---------- */
-const DC=$('#drag'),dx=DC.getContext('2d');let VW=0,VH=0;
-function dSize(){const k=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;DC.width=VW*k;DC.height=VH*k;dx.setTransform(k,0,0,k,0,0)}
-const SP={src:'',day:null,night:null,w:0,h:0};
-function tint(alpha,w,h,col){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),d=x.createImageData(w,h);for(let i=0;i<w*h;i++){d.data[i*4]=col[0];d.data[i*4+1]=col[1];d.data[i*4+2]=col[2];d.data[i*4+3]=alpha[i]}x.putImageData(d,0,0);return c}
-function buildSprite(){const src=wmSrc();if(src==SP.src)return;SP.src=src;SP.day=SP.night=null;if(!src){dragonDraw(performance.now());return}
-  const im=new Image();im.onload=()=>{const k=Math.min(1,440/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const a=x.getImageData(0,0,w,h).data,al=new Uint8ClampedArray(w*h);let x0=w,y0=h,x1=0,y1=0;const cl=[0,(w-1)*4,(h-1)*w*4,(h*w-1)*4].filter(p=>a[p+3]>200).map(p=>a[p]*.3+a[p+1]*.59+a[p+2]*.11),inv=cl.length>1&&cl.reduce((q,v)=>q+v,0)/cl.length<110;
-    for(let i=0;i<w*h;i++){const p=i*4,l0=a[p]*.3+a[p+1]*.59+a[p+2]*.11,l=inv?255-l0:l0,v=Math.max(0,Math.min(1,(212-l)/135))*a[p+3]/255;al[i]=v*255;if(v>.2){const xx=i%w,yy=(i/w)|0;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}}
-    for(let xx=0;xx<w;xx++){let c=0;for(let yy=0;yy<h;yy++)if(al[yy*w+xx]>50)c++;if(c>h*.45)for(let yy=0;yy<h;yy++)al[yy*w+xx]=0}for(let yy=0;yy<h;yy++){let c=0;for(let xx=0;xx<w;xx++)if(al[yy*w+xx]>50)c++;if(c>w*.45)al.fill(0,yy*w,yy*w+w)}
-    x0=w;y0=h;x1=0;y1=0;for(let i=0;i<w*h;i++)if(al[i]>50){const xx=i%w,yy=(i/w)|0;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
-    if(x1<=x0||y1<=y0)return;x0=Math.max(0,x0-3);y0=Math.max(0,y0-3);x1=Math.min(w-1,x1+3);y1=Math.min(h-1,y1+3);const cw=x1-x0+1,ch=y1-y0+1,cr=new Uint8ClampedArray(cw*ch);for(let j=0;j<ch;j++)cr.set(al.subarray((j+y0)*w+x0,(j+y0)*w+x0+cw),j*cw);
-    SP.w=cw;SP.h=ch;SP.day=tint(cr,cw,ch,[43,41,38]);SP.night=tint(cr,cw,ch,[232,226,213]);D.x=D.x||VW/2;D.y=D.y||VH*.3;dragonDraw(performance.now())};im.src=src}
-const D={x:0,y:0,vx:0,vy:0,ang:0,size:0,amp:.6,mode:'home',tgt:null,until:0,th:0,spin:0,next:performance.now()+30000};
-const FX=[];
-const ringEl=$('.ringw');
-function homeOf(){const r=ringEl.getBoundingClientRect(),today=$('#v-today').classList.contains('on');if(today&&r.bottom>VH*.12&&r.top<VH*.7)return{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width*.74,ring:r};return{x:VW-Math.min(70,VW*.16),y:VH*.42,s:120}}
-function dragonGo(mode,tgt,ms){if(!SP.day)return;D.mode=mode;D.tgt=tgt;D.until=performance.now()+(ms||0);D.th=Math.atan2(D.y-(tgt&&tgt.y||0),D.x-(tgt&&tgt.x||0));wake()}
-function ripple(x,y,big){FX.push({x,y,r:big?20:8,life:1,ring:1,big})}
-function rowPt(id){const r=document.querySelector('#list .row[data-id="'+CSS.escape(id)+'"]');if(!r)return null;const b=r.getBoundingClientRect();return{x:b.left+b.width*.78,y:b.top+b.height/2}}
-function dragonVisit(id){const p=rowPt(id);if(p)ripple(p.x-b4(),p.y);dragonGo('visit',{id},9000)}
-const b4=()=>Math.min(VW*.5,170);
-function dragonCelebrate(){dragonGo('coil',null,5200)}
-const LINES=['The dragon stretches. Keep going.','It circles back to you.','A slow breath together.','Still here, still with you.','It curls up, content.'];
-let raf=0,last=0;
-function wake(){if(!raf&&motionOn()&&!document.hidden&&!S.focus){last=0;raf=requestAnimationFrame(dragonLoop)}}
-function dragonLoop(t){raf=0;if(document.hidden||S.focus)return;if(!motionOn()){dragonDraw(t);return}raf=requestAnimationFrame(dragonLoop);if(last&&t-last<30)return;const dt=last?Math.min(3,(t-last)/16.7):1;last=t;dragonStep(t,dt);dragonDraw(t)}
-function dragonStep(t,dt){const H=homeOf();let tx=H.x,ty=H.y,size=H.s,amp=.55,maxV=5;
-  if(D.mode=='home'){ty+=Math.sin(t/1700)*5;tx+=Math.sin(t/2900)*4;if(t>D.next&&$('#v-today').classList.contains('on')&&H.ring){D.mode='wander';D.until=t+16000}}
-  if(D.mode=='wander'){const u=(t%26000)/26000*6.283;tx=VW*(.5+.36*Math.sin(u*1.3+.6));ty=VH*(.5+.32*Math.sin(u*2.1));size=H.s*.82;amp=1.2;maxV=2.6;if(t>D.until){D.mode='home';D.next=t+40000+Math.random()*30000}}
-  if(D.mode=='visit'){const p=D.tgt&&rowPt(D.tgt.id);if(!p||t>D.until)D.mode='home';else{const ox=p.x-b4(),d=Math.hypot(ox-D.x,p.y-D.y);size=Math.min(H.s,150)*.8;amp=1.1;if(d<60||D.tgt.at){D.tgt.at=1;D.th+=.035*dt;tx=ox+Math.cos(D.th)*46;ty=p.y+Math.sin(D.th)*26;if(D.th>9.5+(D.tgt.t0||(D.tgt.t0=D.th)))D.mode='home'}else{tx=ox;ty=p.y}}}
-  if(D.mode=='coil'){if(!H.ring||t>D.until)D.mode='home';else{D.th+=.03*dt;const R=H.ring.width*.42;tx=H.x+Math.cos(D.th)*R;ty=H.y+Math.sin(D.th)*R;size=H.s*.7;amp=1.3}}
-  if(D.mode=='go'){if(t>D.until)D.mode='home';else{tx=D.tgt.x;ty=D.tgt.y;size=Math.min(H.s,170)*.85;amp=1.1}}
-  if(D.mode=='curl'){if(t>D.until)D.mode='home';D.spin+=.11*dt;amp=1.6}else D.spin*=.9;
-  const ax=(tx-D.x)*.05,ay=(ty-D.y)*.05;D.vx+=(ax-D.vx)*.09*dt;D.vy+=(ay-D.vy)*.09*dt;const sp=Math.hypot(D.vx,D.vy);if(sp>maxV){D.vx*=maxV/sp;D.vy*=maxV/sp}
-  D.x+=D.vx*dt;D.y+=D.vy*dt;D.size+=(size-D.size)*.05*dt;D.amp+=(amp-D.amp)*.05*dt;
-  const want=sp>1.1?Math.atan2(D.vy,D.vx)+Math.PI/2:Math.sin(t/2300)*.06;let da=want-D.ang;da=Math.atan2(Math.sin(da),Math.cos(da));D.ang+=da*.06*dt*Math.min(1,sp/1.1+.35);
-  if(sp>1.6&&Math.random()<.25*dt){const tl=D.size*.45;FX.push({x:D.x-Math.sin(D.ang)*-tl+(Math.random()-.5)*8,y:D.y+Math.cos(D.ang)*tl+(Math.random()-.5)*8,r:3+Math.random()*4,life:1})}
-  for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.life-=(f.ring?.012:.018)*dt;f.r+=(f.ring?(f.big?1.6:.9):.25)*dt;if(f.life<=0)FX.splice(i,1)}}
-function dragonDraw(t){dx.clearRect(0,0,VW,VH);const night=document.documentElement.classList.contains('night'),col=night?'232,226,213':'43,41,38';
-  for(const f of FX){dx.globalAlpha=f.life*(f.ring?.35:.05);if(f.ring){dx.strokeStyle='rgb('+col+')';dx.lineWidth=1.5;dx.beginPath();dx.arc(f.x,f.y,f.r,0,6.283);dx.stroke()}else{dx.fillStyle='rgb('+col+')';dx.beginPath();dx.arc(f.x,f.y,f.r,0,6.283);dx.fill()}}
-  const img=night?SP.night:SP.day;if(!img){dx.globalAlpha=1;return}
-  if(!D.size){const H=homeOf();D.x=H.x;D.y=H.y;D.size=H.s}
-  if(!motionOn()){const H=homeOf();D.x=H.x;D.y=H.y;D.size=H.s;D.ang=0}
-  let sh=0;for(let i=0;i<7;i++)if(showed(addDays(TODAY,-i)))sh++;
-  const h=D.size,w=h*SP.w/SP.h,n=Math.ceil(h/2.5),ph=t/520,mv=motionOn()?1:0;dx.globalAlpha=.55+.4*sh/7;
-  dx.save();dx.translate(D.x,D.y);dx.rotate(D.ang+D.spin);const sc=1+Math.sin(D.spin)*.06;dx.scale(sc,sc);
-  for(let i=0;i<n;i++){const f=i/n,off=mv*Math.sin(f*7.5-ph)*D.amp*w*.055*(.2+f*1.1),sw=mv*Math.cos(f*7.5-ph)*.012*D.amp;
-    dx.drawImage(img,0,f*SP.h,SP.w,SP.h/n+1.5,-w/2+off-w*sw,-h/2+f*h,w*(1+sw*2),h/n+1.6)}
-  dx.restore();dx.globalAlpha=1}
-document.addEventListener('pointerdown',e=>{if(!SP.day||S.focus||$('#alarm').classList.contains('on'))return;const el=e.target;if(el.closest('button,input,textarea,select,label,a,.row,.tabs,.dlg,.ov'))return;
-  const d=Math.hypot(e.clientX-D.x,e.clientY-D.y);if(d<D.size*.42){D.mode='curl';D.until=performance.now()+1300;ripple(D.x,D.y,1);toast(LINES[Math.floor(Math.random()*LINES.length)]);wake();return}
-  if(el.closest('.card'))return;ripple(e.clientX,e.clientY);dragonGo('go',{x:e.clientX,y:e.clientY},3200)},{passive:true});
-addEventListener('resize',()=>{dSize();dragonDraw(performance.now())});
-addEventListener('scroll',()=>{if(!motionOn())dragonDraw(performance.now())},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
-dSize();
-
+/* ---------- living flame ---------- */
+const FIRE=(()=>{try{return FlameSpirit($('#fire'))}catch(_){return null}})();
+const FC=[['orange','Orange',1,'#F07A1E'],['blue','Blue',3,'#2F7BEA'],['purple','Purple',7,'#A54BE8'],['green','Green',14,'#36C24A'],['white','White',21,'#E6ECFA']];
+const daysLit=()=>Object.keys(S.log).filter(d=>d<=TODAY&&showed(d)).length;
+const fireStage=n=>n>=21?'Inferno':n>=14?'Blaze':n>=7?'Flame':n>=3?'Little flame':'Ember';
+const unlocked=()=>{const n=daysLit();return FC.filter(c=>n>=c[2]||c[2]==1)};
+let fireFirst=true;
+function fireUpdate(){document.body.classList.toggle('has-fire',!!FIRE);if(!FIRE)return;const n=daysLit();FIRE.grow(Math.min(1,Math.max(0,(n-1)/20)),fireFirst);if(!unlocked().some(c=>c[0]==S.fireColor))S.fireColor='orange';if(fireFirst||FIRE._c!=S.fireColor){FIRE.color(S.fireColor);FIRE._c=S.fireColor}fireFirst=false;fireRun()}
+function fireCap(){const n=daysLit(),nx=FC.find(c=>c[2]>n);return fireStage(n)+' · '+n+(n==1?' day':' days')+' lit'+(nx?' · '+nx[1].toLowerCase()+' flame at day '+nx[2]:'')}
+function renderFireSet(){const n=daysLit();$('#fireInfo').textContent=fireStage(n)+', '+n+(n==1?' day':' days')+' lit.';$('#swatches').innerHTML=FC.map(c=>{const ok=n>=c[2]||c[2]==1;return'<button class="sw'+(ok?'':' lock')+(S.fireColor==c[0]?' on':'')+'" data-c="'+c[0]+'"'+(ok?'':' disabled')+'><i style="background:'+c[3]+'"></i>'+(ok?c[1]:'Day '+c[2])+'</button>'}).join('')}
+$('#swatches').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b||b.disabled)return;S.fireColor=b.dataset.c;save();fireUpdate();renderFireSet();if(FIRE)FIRE.flare(.8)});
+$('#ringw').addEventListener('click',()=>{if(!FIRE)return;const u=unlocked(),i=u.findIndex(c=>c[0]==S.fireColor);FIRE.flare(1);if(u.length>1){const c=u[(i+1)%u.length];S.fireColor=c[0];save();fireUpdate();toast(c[1]+' flame')}else toast('Keep showing up to unlock new colours')});
+let fireOn=false;
+function fireRun(){if(!FIRE)return;const want=$('#v-today').classList.contains('on')&&!document.hidden&&!S.focus&&motionOn();if(want&&!fireOn){FIRE.start();fireOn=true}else if(!want&&fireOn){FIRE.stop();fireOn=false}if(!want)FIRE.still()}
+document.addEventListener('visibilitychange',fireRun);addEventListener('resize',()=>{if(FIRE){FIRE.size();if(!fireOn)FIRE.still()}});
 /* ---------- views ---------- */
-const R={today:()=>renderToday(),journal:renderJournal,set:renderSet};
+const R={today:()=>renderToday(),journal:()=>{renderJournal();fireRun()},set:()=>{renderSet();fireRun()}};
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));R[v]();window.scrollTo(0,0)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
-applyTheme();renderToday();if(S.focus)showFocus();wake();setInterval(tick,1000);tick();
+applyTheme();renderToday();if(S.focus)showFocus();fireRun();setInterval(tick,1000);tick();
 })();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
