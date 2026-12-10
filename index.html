@@ -219,7 +219,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="card"><div class="lbl">Weekly reflection</div><p class="small muted" style="margin:6px 0 8px">What went well this week? What would make next week lighter?</p><textarea id="refl" rows="3" maxlength="1200" placeholder="A few honest lines"></textarea><details class="later" id="pastBox" hidden><summary id="pastSum">Past weeks</summary><div id="pastR"></div></details></div>
   </div>
   <div data-jp="cal">
-    <div class="card"><div class="jhead"><div class="lbl">Activities</div><button class="btn solid sm" id="evAddTop">+ Add</button></div><div id="upCal"></div><div id="subLine" class="small muted" style="margin-top:10px"></div></div>
+    <div class="card"><div class="jhead"><div class="lbl">Activities</div><button class="btn solid sm" id="evAddTop">+ Add</button></div><div id="upCal"></div><div id="pushLine" class="small muted" style="margin-top:12px"></div><div id="subLine" class="small muted" style="margin-top:10px"></div></div>
     <div class="card"><div class="calh"><button id="calP" aria-label="Previous month">‹</button><h2 id="calT" style="margin:0"></h2><button id="calN" aria-label="Next month">›</button></div><p class="small muted" id="calSum" style="text-align:center;margin:2px 0 0"></p><div class="cal" id="cal"></div><div class="daysheet" id="dayBox"></div></div>
     <div class="card"><div class="lbl">Last 30 days</div><p class="small muted" style="margin:4px 0 0">Each mark is one day, oldest on the left.</p><div id="h30"></div></div>
   </div>
@@ -268,7 +268,7 @@ h2{font-size:19px;margin:0 0 8px}
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 35 · Calendar reminders when closed</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 36 · Notifications and instant sync</p>
 </section>
 </main>
 
@@ -464,7 +464,7 @@ function fixS(){S.habits=S.habits||[];S.notes=S.notes||{};S.log=S.log||{};S.scre
 if(S.focus&&!S.focus.pe){const o=S.focus;S.focus={id:o.id,mins:Math.max(1,Math.round((o.end-(o.start||o.end-15e5))/6e4)),phase:'work',work:0,round:1,leaves:0,away:0,t0:o.start||Date.now(),ps:o.start||Date.now(),pe:o.end}}if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto';
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
 const saveRaw=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
-const save=()=>{saveRaw();if(typeof syncSoon=='function')syncSoon()};
+const save=()=>{saveRaw();if(typeof syncSoon=='function')syncSoon();if(typeof remindSoon=='function')remindSoon()};
 saveRaw();
 let CR={name:'',img:[null,null,null,null]};try{const v=JSON.parse(localStorage.getItem(CKEY));if(v&&Array.isArray(v.img))CR=v}catch(_){}
 const saveCR=()=>{try{localStorage.setItem(CKEY,JSON.stringify(CR));return true}catch(_){toast('Picture too big, try a smaller one');return false}};
@@ -705,7 +705,7 @@ function cdTxt(occ){const n=dDiff(occ,TODAY);return n==0?'Today':n==1?'Tomorrow'
 function occTxt(e,occ){const d=parse(occ);return WD[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate()+(e.time?' · '+fmtT(e.time):'')}
 function evRow(e,occ,showDate){const d=parse(occ),n=dDiff(occ,TODAY);return'<button class="ev" data-ev="'+esc(e.id)+'">'+(showDate?'<div class="when"><b>'+d.getDate()+'</b><span>'+MON[d.getMonth()].slice(0,3)+'</span></div>':'')+'<div class="what"><div>'+esc(e.title)+'</div><small>'+(showDate?WD[d.getDay()].slice(0,3)+(e.time?' · '+fmtT(e.time):' · all day'):(e.time?fmtT(e.time):'All day'))+(e.repeat&&e.repeat!='none'?' · repeats':'')+'</small></div>'+(showDate?'<span class="cd'+(n<=1?' hot':'')+'">'+cdTxt(occ)+'</span>':'')+'</button>'}
 function upList(days){const L=[];for(const e of S.events||[]){const o=evNext(e,TODAY);if(o&&dDiff(o,TODAY)<=days)L.push({e,o})}return L.sort((a,b)=>(a.o+(a.e.time||'')).localeCompare(b.o+(b.e.time||'')))}
-function renderSubLine(){$('#subLine').innerHTML=calSubOn()?'Reminders ring from your iPhone Calendar, even when this app is closed. <button class="linkb" id="subRe">How it works</button>':'<button class="btn sm" id="subGo">Get reminders when the app is closed</button>'}
+function renderSubLine(){renderPushLine();$('#subLine').innerHTML=calSubOn()?'Also in your iPhone Calendar. <button class="linkb" id="subRe">How it works</button>':'<button class="linkb" id="subGo">Also add to iPhone Calendar</button>'}
 function renderUp(){renderSubLine();const t=upList(7);$('#upToday').hidden=!t.length;$('#upTodayL').innerHTML=t.map(x=>evRow(x.e,x.o,true)).join('');
   const c=upList(60);$('#upCal').innerHTML=c.length?c.slice(0,8).map(x=>evRow(x.e,x.o,true)).join(''):'<p class="small muted" style="margin:8px 0 0">Add exams, appointments or deadlines. You’ll get reminded days before.</p>'}
 function evSoon(d){const L=[];for(const e of S.events||[])for(let n=1;n<=4;n++){const o=addDays(d,n);if(evOcc(e,o)&&(e.rem||[]).includes(n+'d')){L.push({e,n});break}}return L}
@@ -722,11 +722,12 @@ function evForm(){const title=$('#evTitle').value.trim(),date=$('#evDate').value
 function evPut(e){const i=S.events.findIndex(x=>x.id==e.id);if(i>=0)S.events[i]=e;else S.events.push(e);save();renderUp();if($('#v-journal').classList.contains('on'))renderJournal()}
 $('#evCancel').onclick=()=>$('#evEd').classList.remove('on');
 $('#evSave').onclick=()=>{const e=evForm();if(!e)return;const isNew=!evCur;evPut(e);$('#evEd').classList.remove('on');sel=evNext(e,TODAY)||e.date;
-  if(calSubOn())toast('Saved. Your iPhone Calendar will ring for it.');else if(isNew)choose('Saved. Want it to remind you even when the app is closed?','Set up','Not now',subOpen);else toast('Saved.')};
+  if(pushOn())toast('Saved. You’ll get notifications for it.');else if(calSubOn())toast('Saved. Your iPhone Calendar will ring for it.');else if(isNew&&'PushManager' in window&&isHome())choose('Saved. Turn on notifications so it reminds you even when the app is closed?','Turn on','Not now',pushEnable);else if(isNew)choose('Saved. Want it to remind you even when the app is closed?','Set up','Not now',subOpen);else toast('Saved.')};
 $('#evDel').onclick=()=>{const id=evCur;ask('Delete this activity? If you added it to your iPhone Calendar, delete it there too.',()=>{S.events=S.events.filter(x=>x.id!=id);save();$('#evEd').classList.remove('on');renderUp();if($('#v-journal').classList.contains('on'))renderJournal()})};
 $('#evIcs').onclick=()=>{const e=evForm();if(!e)return;evPut(e);$('#evEd').classList.remove('on');evIcs(e)};
 $('#evAddTop').onclick=()=>evOpen(null,sel);
 $('#subLine').addEventListener('click',e=>{if(e.target.closest('#subGo,#subRe'))subOpen()});
+$('#pushLine').addEventListener('click',e=>{if(e.target.closest('#pushGo'))pushEnable();else if(e.target.closest('#pushTest'))pushTest();else if(e.target.closest('#pushOff'))pushDisable()});
 $('#upCal').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b)evOpen(b.dataset.ev)});
 $('#upTodayL').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b)evOpen(b.dataset.ev)});
 function icsEvents(e,stamp){const cl=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n'),D=d=>d.replace(/-/g,''),T=t=>t.replace(':','')+'00';
@@ -922,21 +923,21 @@ function mergeS(L,R,B){L=JSON.parse(J(L));const res=JSON.parse(J(R));const first
   if((L.backupAt||0)>(res.backupAt||0))res.backupAt=L.backupAt;
   const ids=new Set((res.habits||[]).map(h=>h.id));for(const k of['log','part'])for(const d in res[k]){res[k][d]=res[k][d].filter(x=>ids.has(x));if(!res[k][d].length)delete res[k][d]}
   for(const k of LOCALK)delete res[k];return res}
-function applyS(n){const before=J(strip(S)),keep={focus:S.focus,run:S.run};S=n;for(const k of LOCALK)if(keep[k])S[k]=keep[k];fixS();saveRaw();if(before!==J(strip(S))){renderToday();if($('#v-journal').classList.contains('on'))renderJournal();if($('#v-set').classList.contains('on')&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#v-set')&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))renderSet()}}
+function applyS(n){const before=J(strip(S)),keep={focus:S.focus,run:S.run},sp0=S.space;S=n;for(const k of LOCALK)if(keep[k])S[k]=keep[k];fixS();saveRaw();if(S.space!==sp0&&typeof pushRefresh=='function'){pushRefresh();remLast='';remindSoon();if(typeof rtStart=='function'){rtStop();rtStart()}}if(before!==J(strip(S))){renderToday();if($('#v-journal').classList.contains('on'))renderJournal();if($('#v-set').classList.contains('on')&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#v-set')&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))renderSet()}}
 let syncing=false,syncAgain=false,syncT=0;
-function syncSoon(){if(!SY.token)return;clearTimeout(syncT);syncT=setTimeout(syncNow,2500)}
+function syncSoon(){if(!SY.token)return;clearTimeout(syncT);syncT=setTimeout(syncNow,1200)}
 const ago=t=>{const s=Math.round((Date.now()-t)/1000);return s<10?'just now':s<60?s+' s ago':s<3600?Math.round(s/60)+' min ago':Math.round(s/3600)+' h ago'};
 function syncStatus(msg){const on=!!SY.token;$('#syncSetup').hidden=on;$('#syncOn').hidden=!on;$('#syncStatus').textContent=msg||(on?(SY.err||('Connected. Your progress syncs automatically'+(SY.last?' · last synced '+ago(SY.last):'')+'.')):'Not connected. Your progress stays on this device only.')}
 async function syncNow(){if(!SY.token||document.hidden)return;if(syncing){syncAgain=true;return}syncing=true;
   try{if(!SY.gist){SY.gist=await findGist();saveSY()}const local=strip(S);let remote=SY.gist?await readGist(SY.gist):null;
     if(!remote){if(SY.gist)await writeGist(SY.gist,local);else{SY.gist=await createGist(local)}setBase(local)}
-    else{const res=mergeS(local,remote,getBase());if(J(res)!==J(remote))await writeGist(SY.gist,res);setBase(res);applyS(res)}
+    else{const res=mergeS(local,remote,getBase());const ch=J(res)!==J(remote);if(ch)await writeGist(SY.gist,res);setBase(res);applyS(res);if(ch)rtPing()}
     try{const ics=calIcs();if(SY.gist&&(ics!==SY.ics||!SY.calOk)){await gh('/gists/'+SY.gist,{method:'PATCH',body:JSON.stringify({files:{'calendar.ics':{content:ics}}})});SY.ics=ics;SY.calOk=true}if(!SY.login){const g=await gh('/gists/'+SY.gist);SY.login=g.owner&&g.owner.login}}catch(_){}
-    SY.last=Date.now();delete SY.err;saveSY();syncStatus()}
+    SY.last=Date.now();delete SY.err;saveSY();syncStatus();if(!S.space)ensureSpace();rtStart();remindSoon()}
   catch(e){SY.err=e.message=='auth'?'GitHub didn’t accept the sync key. Disconnect and connect again with a new key.':'Couldn’t reach GitHub. It will sync when you’re back online.';saveSY();syncStatus()}
   finally{syncing=false;if(syncAgain){syncAgain=false;setTimeout(syncNow,600)}}}
 async function syncConnect(tok){SY={token:tok};const err=$('#syncErr');err.hidden=true;syncStatus('Connecting…');
-  try{const id=await findGist();if(!id){SY.gist=await createGist(strip(S));setBase(strip(S));SY.last=Date.now();saveSY();syncStatus();toast('Sync is on. Now connect your other device.');return}
+  try{const id=await findGist();if(!id){SY.gist=await createGist(strip(S));setBase(strip(S));SY.last=Date.now();saveSY();syncStatus();ensureSpace();syncSoon();toast('Sync is on. Now connect your other device.');return}
     SY.gist=id;const remote=await readGist(id);saveSY();
     if(!remote||!(remote.habits||[]).length){localStorage.removeItem(SBK);await syncNow();return}
     choose('Found progress from your other device. Combine both devices, or replace what’s on this one with the other device’s progress?','Combine both','Use other device',
@@ -952,6 +953,51 @@ const subClose=()=>$('#subDlg').classList.remove('on');$('#subClose1').onclick=$
 $('#subToSync').onclick=()=>{subClose();show('set');setPane('app');setTimeout(()=>$('#syncCard').scrollIntoView({behavior:'smooth'}),80)};
 $('#subCopy').onclick=async()=>{const u=calUrl();if(!u)return;try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(_){const i=$('#subUrl');i.focus();i.select();try{document.execCommand('copy');toast('Link copied')}catch(_){toast('Select the link and copy it')}}};
 $('#subDone').onclick=()=>{try{localStorage.setItem(CSK,'1')}catch(_){}subClose();renderSubLine();toast('Your iPhone Calendar will remind you now.')};
+
+/* ---------- push notifications + instant sync (Supabase, Singapore) ---------- */
+const SB='https://kyaeqelkfuqdhqbvhjxe.supabase.co',SBK_='sb_publishable_OqsV5j_D4Hr6yecb5qpCqQ_8teSFgwn',VAPID='BDTOMXUWzaskFLERArujiHwvYbgp1I5lfjI1i5hYEdscYk5BKkruu-ReJHS1Qf3gFpX7RDkMiB66Jkn5nSH-BWA',PUK='goalTracker.push';
+const DEV=(()=>{try{let d=localStorage.getItem('goalTracker.dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('goalTracker.dev',d)}return d}catch(_){return'x'}})();
+function ensureSpace(){if(!S.space||S.space.length<32){const a=new Uint8Array(32);crypto.getRandomValues(a);S.space=btoa(String.fromCharCode(...a)).replace(/[+/=]/g,c=>c=='+'?'-':c=='/'?'_':'');saveRaw();if(typeof syncSoon=='function')syncSoon()}return S.space}
+async function sbRpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK_,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error('sb '+r.status);const t=await r.text();return t?JSON.parse(t):null}
+const isHome=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const pushOn=()=>{try{return!!localStorage.getItem(PUK)}catch(_){return false}};
+function renderPushLine(){const el=$('#pushLine');if(!el)return;
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)){el.innerHTML=isHome()?'Notifications aren’t supported on this device.':'To get notifications, open Goal Tracker from your Home Screen icon.';return}
+  el.innerHTML=pushOn()&&typeof Notification!='undefined'&&Notification.permission=='granted'?'<b style="color:var(--ink)">Notifications are on</b> for this device. They pop up even when the app is closed. <button class="linkb" id="pushTest">Send a test</button> · <button class="linkb" id="pushOff">Turn off</button>':'<button class="btn solid sm" id="pushGo">Turn on notifications</button> <span>so reminders pop up even when the app is closed.</span>'}
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const ab64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function pushEnable(){if(!isHome()){info('Open Goal Tracker from its Home Screen icon first, then tap Turn on notifications there. Apple only allows notifications for apps opened from the Home Screen.');return}
+  try{const perm=await Notification.requestPermission();if(perm!='granted'){info('Notifications are blocked. Open the Settings app → Notifications → Goal Tracker and turn on Allow Notifications, then try again.');return}
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+    await pushSave(sub);localStorage.setItem(PUK,sub.endpoint);renderPushLine();await remindNow();toast('Notifications are on')}
+  catch(e){info('Couldn’t turn on notifications. Check your internet and try again.')}}
+async function pushSave(sub){const j=sub.toJSON?sub.toJSON():{endpoint:sub.endpoint,keys:{p256dh:ab64(sub.getKey('p256dh')),auth:ab64(sub.getKey('auth'))}};
+  await sbRpc('gt_save_sub',{p_space:ensureSpace(),p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_device:(/iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent)?'iPad':'iPhone')+' '+DEV})}
+async function pushRefresh(){if(!pushOn()||!('serviceWorker' in navigator))return;try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await pushSave(sub);localStorage.setItem(PUK,sub.endpoint)}else{localStorage.removeItem(PUK);renderPushLine()}}catch(_){}}
+async function pushDisable(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){try{await sbRpc('gt_drop_sub',{p_space:S.space||'',p_endpoint:sub.endpoint})}catch(_){}await sub.unsubscribe()}}catch(_){}localStorage.removeItem(PUK);renderPushLine();toast('Notifications are off on this device')}
+async function pushTest(){const at=new Date(Date.now()+40000);try{await remindNow([{key:'test|'+Date.now(),at:at.toISOString(),title:'Goal Tracker',body:'Test notification. Reminders will look like this.'}]);toast('Test arrives in about a minute. You can close the app.')}catch(_){toast('Couldn’t send the test. Check your internet.')}}
+function remindRows(){const out=[],now=Date.now(),H=60;
+  for(const e of S.events||[]){for(let i=0;i<=H;i++){const d=addDays(TODAY,i);if(!evOcc(e,d))continue;const ttl=e.title;
+    for(const r of evRems(e,d)){const t=r.when.getTime();if(t<now-60000)continue;const n=dDiff(d,TODAY),k=r.k;
+      const title=/^\dd$/.test(k)?(k=='1d'?'Tomorrow: ':'In '+parseInt(k)+' days: ')+ttl:k=='1h'?'In 1 hour: '+ttl:k=='0'?'It’s time: '+ttl:'Today: '+ttl;
+      out.push({key:e.id+'|'+d+'|'+k,at:r.when.toISOString(),title,body:occTxt(e,d)+(e.note?' · '+e.note:'')})}}}
+  for(let i=0;i<3;i++){const d=addDays(TODAY,i);for(const h of S.habits){if(!h.time||isDone(d,h.id)||!dueOn(h,d))continue;const w=parse(d),[hh,mm]=h.time.split(':').map(Number);w.setHours(hh,mm,0,0);if(w.getTime()<now-60000)continue;
+    out.push({key:'h|'+h.id+'|'+d,at:w.toISOString(),title:'It’s time: '+h.name,body:(h.cue||'Gently, one thing at a time.')+(h.mins?' · '+fmtM(h.mins):'')})}}
+  return out.sort((a,b)=>a.at.localeCompare(b.at)).slice(0,1500)}
+let remT=0,remLast='';function remindSoon(){clearTimeout(remT);remT=setTimeout(()=>remindNow().catch(()=>{}),3000)}
+async function remindNow(extra){if(!S.space&&!pushOn())return;ensureSpace();const rows=remindRows();let keep=[];try{keep=JSON.parse(localStorage.getItem('goalTracker.pushExtra')||'[]').filter(x=>Date.parse(x.at)>Date.now()-60000)}catch(_){}
+  if(extra){keep=keep.concat(extra);try{localStorage.setItem('goalTracker.pushExtra',JSON.stringify(keep))}catch(_){}}
+  const all=rows.concat(keep),sig=JSON.stringify(all);if(!extra&&sig===remLast)return;await sbRpc('gt_set_reminders',{p_space:S.space,p_rows:all});remLast=sig}
+/* instant sync: tell other devices to pull right after this one uploads */
+let RT=null,rtRef=0,rtHB=0,rtTopic='';
+function rtStart(){if(!S.space||!SY.token||document.hidden||!('WebSocket' in window))return;const topic='realtime:gt-'+S.space.slice(0,40);if(RT&&RT.readyState<2&&rtTopic==topic)return;rtStop();rtTopic=topic;
+  try{RT=new WebSocket(SB.replace('https','wss')+'/realtime/v1/websocket?apikey='+SBK_+'&vsn=1.0.0');
+    RT.onopen=()=>{RT.send(JSON.stringify({topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}},ref:String(++rtRef)}));rtHB=setInterval(()=>{try{RT.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++rtRef)}))}catch(_){}},25000)};
+    RT.onmessage=m=>{try{const d=JSON.parse(m.data);if(d.event=='broadcast'&&d.payload&&d.payload.event=='changed'&&d.payload.payload&&d.payload.payload.dev!=DEV)setTimeout(syncNow,300)}catch(_){}};
+    RT.onclose=()=>{clearInterval(rtHB);RT=null;if(!document.hidden)setTimeout(rtStart,5000)}}catch(_){}}
+function rtStop(){clearInterval(rtHB);if(RT){const r=RT;RT=null;r.onclose=null;try{r.close()}catch(_){}}}
+function rtPing(){try{if(RT&&RT.readyState==1)RT.send(JSON.stringify({topic:rtTopic,event:'broadcast',payload:{type:'broadcast',event:'changed',payload:{dev:DEV,t:Date.now()}},ref:String(++rtRef)}))}catch(_){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rtStop();else{rtStart();pushRefresh();remindSoon()}});
 $('#syncGo').onclick=()=>{const t=$('#syncTok').value.trim();if(!/^(ghp_|github_pat_|gho_)/.test(t)||t.length<20){const e=$('#syncErr');e.hidden=false;e.textContent='Paste the whole key. It starts with ghp_.';return}$('#syncTok').value='';syncConnect(t)};
 $('#syncTok').addEventListener('input',()=>{$('#syncErr').hidden=true});
 $('#syncNowBtn').onclick=()=>{syncStatus('Syncing…');syncNow()};
@@ -966,7 +1012,7 @@ $('#setSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-
 const R={today:()=>renderToday(),journal:()=>{renderJournal();fireRun()},set:()=>{renderSet();setPane(setP);fireRun()}};
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));R[v]();window.scrollTo(0,0)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
-applyTheme();renderToday();if(S.focus)showFocus();fireRun();if(SY.token)setTimeout(syncNow,800);setInterval(tick,1000);tick();
+applyTheme();renderToday();setTimeout(()=>{pushRefresh();remindSoon()},1500);if(S.focus)showFocus();fireRun();if(SY.token)setTimeout(syncNow,800);setInterval(tick,1000);tick();
 })();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})</script>
