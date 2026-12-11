@@ -247,6 +247,30 @@ html.night .page{background:#E6DCC7}html.night .lined{background:repeating-linea
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translate(-50%,12px);background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;white-space:nowrap;font-family:"Iowan Old Style",Georgia,serif}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* antique book: oxblood leather cover, gold tooling, parchment pages */
+.bookin{background:#3a0f10 var(--leather,none) center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 0 0 3px rgba(196,150,80,.35)}
+.bookin::before,.bookin::after{filter:sepia(.6) saturate(.8)}
+.page{background:#e9d6ae var(--parch,none) center/cover;color:#3b2a1a;box-shadow:inset 0 0 26px rgba(120,70,20,.35),inset 0 0 3px rgba(90,50,10,.4);padding:34px 30px 26px!important}
+html.night .page{background:#d6c197 var(--parch,none) center/cover;background-blend-mode:multiply}
+.page>.pghead,.page>.pgbody{position:relative;z-index:1}
+.pgorn{position:absolute;z-index:0;inset:9px;pointer-events:none;border:1px solid rgba(160,112,40,.75);box-shadow:inset 0 0 0 3px rgba(233,214,174,0),inset 0 0 0 4px rgba(160,112,40,.55)}
+.pgorn.r{display:none}.pgorn img{position:absolute;width:54px;height:54px}.pgorn .tl{left:-3px;top:-3px}.pgorn .tr{right:-3px;top:-3px}.pgorn .bl{left:-3px;bottom:-3px}.pgorn .br{right:-3px;bottom:-3px}
+.pgorn .ml,.pgorn .mr{width:22px;height:44px;top:50%;margin-top:-22px}.pgorn .ml{left:-4px}.pgorn .mr{right:-4px}
+@media(min-width:700px){.pgorn.l{right:calc(50% + 6px)}.pgorn.r{display:block;left:calc(50% + 6px)}.pgorn.l .tr,.pgorn.l .br,.pgorn.l .mr,.pgorn.r .tl,.pgorn.r .bl,.pgorn.r .ml{display:none}}
+.pghead{border-bottom-color:rgba(150,105,45,.45)}.pgwk{color:#3b2a1a}.pgno,.rprompt{color:#8a6a40}
+.lined{background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(130,90,40,.28) 31px 32px)!important}
+.rtext,.rtextarea{color:#33220f;background-color:transparent}.rtext.empty{color:#9c7f55}
+.cempty{border-color:rgba(150,105,45,.55);color:#8a6a40}
+@media(min-width:700px){.rtext,.rtextarea{height:352px!important;max-height:352px!important}}
+.spine{background:linear-gradient(90deg,transparent,rgba(90,50,15,.14) 30%,rgba(60,30,8,.42) 50%,rgba(90,50,15,.14) 70%,transparent)!important}
+.bcover{background:#4a1214 var(--leather,none) center/cover!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.55),inset 26px 0 18px -10px rgba(0,0,0,.6)!important}
+.bcover::before{inset:14px 14px 14px 34px!important;border:1.5px solid #b98a45!important;border-radius:2px!important;box-shadow:0 0 0 3px rgba(30,6,6,.55),0 0 0 4.5px rgba(185,138,69,.85),inset 0 0 0 3px rgba(30,6,6,.4),inset 0 0 0 4px rgba(185,138,69,.5)}
+.cvspine{position:absolute;left:0;top:0;bottom:0;width:24px;z-index:1;background:linear-gradient(90deg,#1c0506,#3a0c0e 40%,#24070800 100%),repeating-linear-gradient(180deg,transparent 0 16%,rgba(200,150,80,.0) 16%,rgba(200,150,80,.55) 16.4%,rgba(20,4,4,.8) 17.4%,rgba(200,150,80,.35) 18.2%,transparent 18.6%);pointer-events:none}
+.cvorn{position:absolute;inset:14px 14px 14px 34px;z-index:1;pointer-events:none}.cvorn img{position:absolute;width:86px;height:86px}.cvorn .tl{left:4px;top:4px}.cvorn .tr{right:4px;top:4px}.cvorn .bl{left:4px;bottom:4px}.cvorn .br{right:4px;bottom:4px}
+.cvorn .mt,.cvorn .mb{width:60px;height:30px;left:50%;margin-left:-30px}.cvorn .mt{top:2px}.cvorn .mb{bottom:2px}.cvorn .ml,.cvorn .mr{width:26px;height:52px;top:50%;margin-top:-26px}.cvorn .ml{left:0}.cvorn .mr{right:0}
+.cvtitle{background:linear-gradient(180deg,#f6dc9c,#c89548 55%,#8a5a22);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7)) drop-shadow(0 0 6px rgba(230,170,80,.25))}
+.cvin{top:34px!important}
 </style>
 </head>
 <body>
@@ -291,7 +315,7 @@ html.night .page{background:#E6DCC7}html.night .lined{background:repeating-linea
   <div data-jp="week">
     <div class="card" id="revCard"><div class="jhead"><div class="lbl" id="wkLbl">This week</div><div class="seg wseg" id="revSeg"><button data-w="this">This</button><button data-w="last">Last</button></div></div><div id="review"></div></div>
     <div class="card bookcard"><div class="jhead"><div class="lbl">Your book</div><span class="small muted" id="bkPg"></span><button class="linkb small" id="lkBtn">Lock</button></div>
-      <div class="book" id="book"><div class="bcover" id="bcover" hidden><div class="cvin"><div class="cvtitle">My book</div><svg class="cvemb" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C24 14 34 20 34 32a14 14 0 0 1-28 0c0-7 4-11 7-15 1 5 3 7 5 7-2-8 1-15 2-22z"/></svg></div>
+      <div class="book" id="book"><div class="bcover" id="bcover" hidden><div class="cvspine" aria-hidden="true"></div><div class="cvorn" id="cvorn" aria-hidden="true"></div><div class="cvin"><div class="cvtitle">My book</div><svg class="cvemb" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C24 14 34 20 34 32a14 14 0 0 1-28 0c0-7 4-11 7-15 1 5 3 7 5 7-2-8 1-15 2-22z"/></svg></div>
         <canvas class="chains" id="chains" aria-hidden="true"></canvas>
         <div class="padlock" id="padlock" aria-hidden="true"><svg viewBox="0 0 80 110"><defs>
 <linearGradient id="plSh" x1="0" x2="1"><stop offset="0" stop-color="#0b0a0a"/><stop offset=".3" stop-color="#2c2826"/><stop offset=".46" stop-color="#77706a"/><stop offset=".58" stop-color="#2a2624"/><stop offset="1" stop-color="#080707"/></linearGradient>
@@ -371,7 +395,7 @@ html.night .page{background:#E6DCC7}html.night .lined{background:repeating-linea
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 56 · Lock hooked through the chains, title stays on its page</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 57 · Antique leather book with gold corners and parchment pages</p>
 </section>
 </main>
 
@@ -1020,7 +1044,7 @@ function snap(el){const r=el.getBoundingClientRect(),k=Math.min(2,devicePixelRat
       const tp=e.querySelector('.tape');if(tp){x.rotate(ang*-1.4);x.fillStyle='rgba(236,222,186,.85)';x.fillRect(-23,-h/2-9,46,16)}x.restore()}catch(_){}continue}
     if(e.classList.contains('lined')){const b=e.getBoundingClientRect(),lh=parseFloat(cs.getPropertyValue('--lh'))||32;x.fillStyle=document.documentElement.classList.contains('night')?'#d3c6ac':'#e6dcc8';for(let yy=b.top+lh-1;yy<b.bottom;yy+=lh)x.fillRect(b.left,yy,b.width,1)}
     if(e.tagName=='IMG'&&e.complete&&e.naturalWidth){const b=e.getBoundingClientRect();try{x.drawImage(e,b.left,b.top,b.width,b.height)}catch(_){}}if(cs.visibility=='hidden'||cs.display=='none'||px(cs.opacity)===0&&cs.opacity!=='')continue;const b=e.getBoundingClientRect();if(!b.width||!b.height)continue;const rad=Math.min(px(cs.borderTopLeftRadius),b.height/2,b.width/2);
-    if(!clear(cs.backgroundColor)){x.fillStyle=cs.backgroundColor;rr(b.left,b.top,b.width,b.height,rad);x.fill()}
+    if(!clear(cs.backgroundColor)){x.fillStyle=cs.backgroundColor;rr(b.left,b.top,b.width,b.height,rad);x.fill()}if(e.classList.contains('page')&&TEX){x.save();rr(b.left,b.top,b.width,b.height,rad);x.clip();x.drawImage(TEX.par,b.left,b.top,b.width,b.height);if(document.documentElement.classList.contains('night')){x.globalCompositeOperation='multiply';x.fillStyle='#d6c197';x.fillRect(b.left,b.top,b.width,b.height);x.globalCompositeOperation='source-over'}x.restore()}
     const bt=px(cs.borderTopWidth),bb=px(cs.borderBottomWidth),bl=px(cs.borderLeftWidth),br=px(cs.borderRightWidth);
     if(bt>0&&bt==bb&&bt==bl&&bt==br&&cs.borderTopStyle!='none'){x.strokeStyle=cs.borderTopColor;x.lineWidth=bt;rr(b.left+bt/2,b.top+bt/2,b.width-bt,b.height-bt,Math.max(0,rad-bt/2));x.stroke()}
     else{const side=(w,col,x1,y1,x2,y2)=>{if(w>0){x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke()}};if(cs.borderBottomStyle!='none')side(bb,cs.borderBottomColor,b.left,b.bottom-bb/2,b.right,b.bottom-bb/2);if(cs.borderTopStyle!='none')side(bt,cs.borderTopColor,b.left,b.top+bt/2,b.right,b.top+bt/2)}}
@@ -1191,6 +1215,25 @@ let bkOpen=false;const b64e=u=>btoa(String.fromCharCode(...new Uint8Array(u))),b
 async function lkHash(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64e(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64d(salt),iterations:120000,hash:'SHA-256'},k,256))}
 const bkLocked=()=>!!(S.bookLock&&S.bookLock.hash)&&!bkOpen;
 let CH=null,GRAIN=null;
+
+/* antique book art (drawn here, no outside images) */
+const ORN=(()=>{const G='<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d58e"/><stop offset=".5" stop-color="#b8862f"/><stop offset="1" stop-color="#6e4614"/></linearGradient></defs>';
+  const corner='<g fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round"><path d="M10 72C10 36 36 10 72 10"/><path d="M16 46C14 28 30 18 40 26C47 32 40 42 32 38C27 35 30 29 35 31"/><path d="M46 16C28 14 18 30 26 40C32 47 42 40 38 32C35 27 29 30 31 35"/><path d="M72 10C84 10 90 16 86 22C83 26 78 22 81 19"/><path d="M10 72C10 84 16 90 22 86C26 83 22 78 19 81"/><path d="M58 13C64 20 72 22 78 20M13 58C20 64 22 72 20 78" stroke-width="1.6"/><path d="M4 96V4H96" stroke-width="1.4"/></g><g fill="url(#g)"><path d="M54 12c4-7 13-8 18-4c-7 0-12 2-18 4z"/><path d="M12 54c-7-4-8-13-4-18c0 7 2 12 4 18z"/><path d="M64 15c3 4 3 9 0 12c-1-4-1-8 0-12z"/><path d="M15 64c4 3 9 3 12 0c-4-1-8-1-12 0z"/><path d="M14 14l6 1.5c3 4 3 6 0 9l-6-1.5z" opacity=".0"/><path d="M12 12C18 12 24 16 26 22C20 21 15 18 12 12z"/><circle cx="35" cy="31" r="1.8"/><circle cx="31" cy="35" r="1.8"/><circle cx="81" cy="19" r="1.5"/><circle cx="19" cy="81" r="1.5"/></g>';
+  const fleur='<g fill="url(#g)"><path d="M30 2C24 11 24 20 30 28C36 20 36 11 30 2z"/><path d="M29 24C22 16 11 18 11 26C11 32 19 33 21 27C23 30 26 29 29 26z"/><path d="M31 24C38 16 49 18 49 26C49 32 41 33 39 27C37 30 34 29 31 26z"/><rect x="22" y="27" width="16" height="3" rx="1"/><path d="M28 30h4l-1 8h-2z"/></g><g stroke="url(#g)" stroke-width="1.4" fill="none"><path d="M2 29H20M40 29H58"/></g>';
+  const u=(vb,body,tf)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'">'+G+'<g transform="'+tf+'">'+body+'</g></svg>');
+  return{tl:u('0 0 100 100',corner,''),tr:u('0 0 100 100',corner,'translate(100 0) scale(-1 1)'),bl:u('0 0 100 100',corner,'translate(0 100) scale(1 -1)'),br:u('0 0 100 100',corner,'translate(100 100) scale(-1 -1)'),
+    mt:u('0 0 60 40',fleur,''),mb:u('0 0 60 40',fleur,'translate(0 40) scale(1 -1)'),ml:u('0 0 40 60',fleur,'translate(0 60) rotate(-90)'),mr:u('0 0 40 60',fleur,'translate(40 0) rotate(90)')}})();
+const ornImgs=ks=>ks.map(k=>'<img class="'+k+'" alt="" src="'+ORN[k]+'">').join('');
+let TEX=null;
+function bookTex(){if(TEX)return TEX;const mk=(W,H,f)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H);f(d.data,W,H);x.putImageData(d,0,0);return c};
+  const lea=mk(420,540,(D,W,H)=>{for(let j=0;j<H;j++)for(let i=0;i<W;i++){const o=(j*W+i)*4,big=fbm2(i/90,j/90),peb=vn(i/1.7,j/1.7),cr=fbm2(i/38+7,j/38+3),cr2=fbm2(i/24+1,j/24+9),crease=Math.max(0,1-Math.abs(cr-.5)*80)*.8+Math.max(0,1-Math.abs(cr2-.5)*95)*.5,scuf=Math.max(0,(fbm2(i/30+4,j/30+2)-.6))*2.2,
+      ex=Math.min(i,W-i,j,H-j)/W,edge=Math.max(0,1-ex*9);let r=70+38*big-14*peb,g=14+9*big-4*peb,b=16+8*big-4*peb;r+=crease*26;g+=crease*9;b+=crease*6;r+=scuf*55;g+=scuf*30;b+=scuf*14;r-=edge*25;g-=edge*6;b-=edge*6;
+      D[o]=r;D[o+1]=g;D[o+2]=b;D[o+3]=255}});
+  const par=mk(480,520,(D,W,H)=>{for(let j=0;j<H;j++)for(let i=0;i<W;i++){const o=(j*W+i)*4,big=fbm2(i/110+3,j/110),st=Math.max(0,fbm2(i/42+9,j/42+4)-.58)*3,fib=vn(i/1.2,j/9)*.5+vn(i/9,j/1.2)*.5,sp=vh(i,j)>.9993?1:0,
+      ex=Math.min(i/W,1-i/W,j/H,1-j/H),edge=Math.pow(Math.max(0,1-ex*5),2);let r=236+10*big-8*fib,g=220+8*big-9*fib,b=184+6*big-12*fib;r-=st*30;g-=st*48;b-=st*70;r-=edge*34;g-=edge*52;b-=edge*66;if(sp){r-=70;g-=80;b-=80}
+      D[o]=r;D[o+1]=g;D[o+2]=b;D[o+3]=255}});
+  TEX={lea,par};try{document.documentElement.style.setProperty('--leather','url('+lea.toDataURL('image/jpeg',.86)+')');document.documentElement.style.setProperty('--parch','url('+par.toDataURL('image/jpeg',.88)+')')}catch(_){}
+  const cv=$('#cvorn');if(cv&&!cv.firstChild)cv.innerHTML=ornImgs(['tl','tr','bl','br','mt','mb','ml','mr']);return TEX}
 function rustTex(N,cov,seed,f0){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),d=x.createImageData(N,N);let q=seed*9301+7;const rnd=()=>{q=(q*16807)%2147483647;return q/2147483647};
   const P=8,G=[];for(let i=0;i<P*P*4;i++)G.push(rnd());const pn=(u,v,p)=>{const i=Math.floor(u),j=Math.floor(v);let f=u-i,g=v-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const h=(a,b)=>G[((((a%p)+p)%p)+(((b%p)+p)%p)*p)%G.length];const A=h(i,j),B=h(i+1,j),C=h(i,j+1),D=h(i+1,j+1);return A+(B-A)*f+(C-A)*g+(A-B-C+D)*f*g};
   const fb=(u,v)=>{let s2=0,a=.5,p=f0||4;for(let o=0;o<5;o++){s2+=a*pn(u*p/N*1,v*p/N*1,p);p*=2;a*=.5;u+=17;v+=31}return s2};
@@ -1310,12 +1353,12 @@ const SLOTS=[[3,4,-4],[52,1,3],[6,47,2.5],[51,46,-3],[27,22,1.5],[29,63,-2]];
 function hashN(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
 function pageHTML(wk,i,n){const d=parse(wk),e=parse(addDays(wk,6)),lab=MON[d.getMonth()].slice(0,3)+' '+d.getDate()+' – '+(e.getMonth()!=d.getMonth()?MON[e.getMonth()].slice(0,3)+' ':'')+e.getDate()+', '+e.getFullYear();
   const txt=(S.reflect||{})[wk]||'',ph=(S.book||{})[wk]||[],pend=new Set(bkPend());
-  return'<div class="pghead"><span class="pgwk">Week of '+lab+'</span><span class="pgno">page '+(i+1)+' of '+n+'</span></div><div class="pgbody"><div class="pgl"><div class="rprompt">What went well this week? What would make next week lighter?</div>'+
+  return'<div class="pgorn l" aria-hidden="true">'+ornImgs(['tl','tr','bl','br','ml','mr'])+'</div><div class="pgorn r" aria-hidden="true">'+ornImgs(['tl','tr','bl','br','ml','mr'])+'</div><div class="pghead"><span class="pgwk">Week of '+lab+'</span><span class="pgno">page '+(i+1)+' of '+n+'</span></div><div class="pgbody"><div class="pgl"><div class="rprompt">What went well this week? What would make next week lighter?</div>'+
     '<div class="rtext lined'+(txt.trim()?'':' empty')+'" data-wk="'+wk+'">'+(txt.trim()?esc(txt):'Tap here to write your reflection…')+'</div></div>'+
     '<div class="pgr"><div class="collage">'+(ph.length?ph.slice(0,6).map((p,k)=>{const sl=SLOTS[k],r=sl[2]+((hashN(p.id)%5)-2)*.6;return'<figure class="pol'+(pend.has(p.id)?' up':'')+'" data-ph="'+esc(p.id)+'" style="--r:'+r.toFixed(1)+'deg;left:'+sl[0]+'%;top:'+sl[1]+'%"><img data-id="'+esc(p.id)+'" alt=""><i class="tape"></i></figure>'}).join(''):'<div class="cempty">Tap “Add photos” to stick pictures from this week here.</div>')+'</div></div></div>'}
 async function fillImgs(root){for(const im of root.querySelectorAll('img[data-id]')){const u=await phSrc(im.dataset.id);if(u&&im.isConnected)im.src=u}}
 function imgsReady(root){return Promise.all([...root.querySelectorAll('img[data-id]')].map(im=>im.complete&&im.naturalWidth?0:new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,1500)})))}
-function renderBook(){if(bkBusy||bkEdit)return;renderLock();if(bkLocked())return;const W=bookWeeks();if(bkI<0||bkI>=W.length)bkI=W.length-1;$('#pgA').innerHTML=pageHTML(W[bkI],bkI,W.length);fillImgs($('#pgA'));
+function renderBook(){if(bkBusy||bkEdit)return;bookTex();renderLock();if(bkLocked())return;const W=bookWeeks();if(bkI<0||bkI>=W.length)bkI=W.length-1;$('#pgA').innerHTML=pageHTML(W[bkI],bkI,W.length);fillImgs($('#pgA'));
   $('#bkPrev').disabled=bkI<=0;$('#bkNext').disabled=bkI>=W.length-1;$('#bkPg').textContent=W.length>1?'Flip back to older weeks':'';const full=(((S.book||{})[W[bkI]])||[]).length>=6;$('#bkAdd').textContent=full?'Page is full':'Add photos';$('#bkAdd').disabled=full}
 async function bkTurn(dir){if(bkBusy||bkLocked())return;const W=bookWeeks(),ni=bkI+dir;if(ni<0||ni>=W.length)return;bkBusy=true;const A=$('#pgA'),B=$('#pgB');B.innerHTML=pageHTML(W[ni],ni,W.length);B.hidden=false;await fillImgs(B);await imgsReady(B);
   const r=A.getBoundingClientRect(),fin=()=>{bkI=ni;A.innerHTML=B.innerHTML;fillImgs(A);B.hidden=true;B.classList.remove('over');B.innerHTML='';bkBusy=false;renderBook()};
