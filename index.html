@@ -298,15 +298,17 @@ html.night .page{background:#E6DCC7}html.night .lined{background:repeating-linea
 <linearGradient id="plBd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2725"/><stop offset=".08" stop-color="#1a1817"/><stop offset=".9" stop-color="#121110"/><stop offset="1" stop-color="#0a0909"/></linearGradient>
 <linearGradient id="plSide" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,255,255,.10)"/><stop offset=".15" stop-color="rgba(255,255,255,0)"/><stop offset=".85" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.5)"/></linearGradient>
 <radialGradient id="plKeyGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a"/><stop offset=".35" stop-color="#ff8a1e" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient>
+<pattern id="plRust" patternUnits="userSpaceOnUse" x="6" y="50" width="68" height="56"><image id="plRustImg" width="68" height="56" preserveAspectRatio="none"/></pattern>
+<linearGradient id="plDrip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a4a1c" stop-opacity=".75"/><stop offset="1" stop-color="#6b3014" stop-opacity="0"/></linearGradient>
+<radialGradient id="plEdge" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
 <radialGradient id="plScrew" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#8c847d"/><stop offset=".5" stop-color="#2f2b28"/><stop offset="1" stop-color="#0c0b0a"/></radialGradient></defs>
-<path class="shackle" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plSh)" stroke-width="9"/>
+<path class="shackle" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plSh)" stroke-width="9"/><path class="shackle" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plRust)" stroke-width="8.4" opacity=".55" style="mix-blend-mode:multiply"/><path class="shackle" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plRust)" stroke-width="7" opacity=".35"/>
 <path class="shackle" d="M17.6 56V26a22.4 22.4 0 0 1 2.2-9.6" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
 <rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plBd)" stroke="#000" stroke-width="1.2"/>
-<rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plSide)"/>
+<rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plRust)" opacity=".72"/><path d="M12.5 59v14M67.5 59v20M30 92v12M51 90v9M44 88v16" stroke="url(#plDrip)" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plEdge)"/><rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plSide)"/>
 <path d="M8 52.5h64" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
 <circle cx="12.5" cy="57" r="2.1" fill="url(#plScrew)"/><circle cx="67.5" cy="57" r="2.1" fill="url(#plScrew)"/><circle cx="12.5" cy="99" r="2.1" fill="url(#plScrew)"/><circle cx="67.5" cy="99" r="2.1" fill="url(#plScrew)"/>
-<ellipse class="kglow" cx="40" cy="78" rx="17" ry="13" fill="url(#plKeyGlow)"/>
-<circle cx="40" cy="74" r="5.4" fill="#050404" stroke="#3b3633" stroke-width="1.2"/><path d="M37.6 76.5h4.8l1.8 11.5h-8.4z" fill="#050404"/>
+<circle cx="40" cy="74" r="5.4" fill="#050404" stroke="#5a3a26" stroke-width="1.4"/><path d="M37.6 76.5h4.8l1.8 11.5h-8.4z" fill="#050404"/>
 </svg></div>
         <canvas class="lkfire" id="lkFire" aria-hidden="true"></canvas>
         <div class="lkbot"><form class="lkform" id="lkForm" autocomplete="off"><input type="password" id="lkIn" placeholder="Password" autocomplete="current-password" enterkeyhint="go"><button class="btn solid sm" type="submit">Unlock</button></form>
@@ -366,7 +368,7 @@ html.night .page{background:#E6DCC7}html.night .lined{background:repeating-linea
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 53 · Chains run through the lock, page text stays on its page</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 54 · Rusty iron lock and chains, no fire</p>
 </section>
 </main>
 
@@ -1186,29 +1188,38 @@ let bkOpen=false;const b64e=u=>btoa(String.fromCharCode(...new Uint8Array(u))),b
 async function lkHash(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64e(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64d(salt),iterations:120000,hash:'SHA-256'},k,256))}
 const bkLocked=()=>!!(S.bookLock&&S.bookLock.hash)&&!bkOpen;
 let CH=null,GRAIN=null;
-function grain(){if(GRAIN)return GRAIN;const N=96,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),d=x.createImageData(N,N),sx=Math.random()*40;
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const o=(j*N+i)*4,blot=fbm2(i/14+sx,j/14),fine=Math.random(),r=blot>.52?1:blot>.42?(blot-.42)*10:0;
-    const ir=[34,29,27],ru=[150+40*fine,72+30*fine,30+12*fine],m=Math.min(1,r*(.7+.5*fine));d.data[o]=ir[0]+(ru[0]-ir[0])*m+(fine>.93?60:0);d.data[o+1]=ir[1]+(ru[1]-ir[1])*m+(fine>.93?45:0);d.data[o+2]=ir[2]+(ru[2]-ir[2])*m+(fine>.93?35:0);d.data[o+3]=255}
-  x.putImageData(d,0,0);GRAIN=c;return c}
+function rustTex(N,cov,seed,f0){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),d=x.createImageData(N,N);let q=seed*9301+7;const rnd=()=>{q=(q*16807)%2147483647;return q/2147483647};
+  const P=8,G=[];for(let i=0;i<P*P*4;i++)G.push(rnd());const pn=(u,v,p)=>{const i=Math.floor(u),j=Math.floor(v);let f=u-i,g=v-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const h=(a,b)=>G[((((a%p)+p)%p)+(((b%p)+p)%p)*p)%G.length];const A=h(i,j),B=h(i+1,j),C=h(i,j+1),D=h(i+1,j+1);return A+(B-A)*f+(C-A)*g+(A-B-C+D)*f*g};
+  const fb=(u,v)=>{let s2=0,a=.5,p=f0||4;for(let o=0;o<5;o++){s2+=a*pn(u*p/N*1,v*p/N*1,p);p*=2;a*=.5;u+=17;v+=31}return s2};
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const o=(j*N+i)*4,b1=fb(i,j),b2=fb(i+N*.37,j+N*.61),fine=rnd(),
+      rust=Math.max(0,Math.min(1,(b1-(.62-cov*.3))*5)),deep=Math.max(0,Math.min(1,(b2-.55)*6)),pit=fine>.965?1:0,fleck=fine<.03?1:0;
+    let r=40,g=36,b=34;/* dark iron */r+=fine*10;g+=fine*9;b+=fine*8;
+    const ru=[112+38*b2+20*fine,52+20*b2+10*fine,24+8*fine];r+=(ru[0]-r)*rust;g+=(ru[1]-g)*rust;b+=(ru[2]-b)*rust;
+    r+=(156-r)*deep*rust*.6;g+=(78-g)*deep*rust*.6;b+=(32-b)*deep*rust*.6;
+    if(pit){r*=.45;g*=.42;b*=.4}if(fleck&&rust>.3){r+=50;g+=26;b+=8}
+    d.data[o]=r;d.data[o+1]=g;d.data[o+2]=b;d.data[o+3]=255}
+  x.putImageData(d,0,0);return c}
+function grain(){if(GRAIN)return GRAIN;GRAIN=rustTex(128,.75,11);return GRAIN}
+function lockRust(){const im=document.getElementById('plRustImg');if(!im||im.dataset.ok)return;try{im.setAttribute('href',rustTex(256,.7,23,8).toDataURL());im.dataset.ok=1}catch(_){}}
 function chainStart(){const cv=$('#chains'),bc=$('#bcover');if(!cv||bc.hidden)return;const r=bc.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);for(const c of[cv,$('#lkFire')]){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}
   const W=r.width,H=r.height,cx=W/2,cy=H/2,u=Math.max(12,Math.min(W,H)/26),sy=cy-44;
   const C=[{x1:cx-W,y1:sy-W*.9,x2:cx+W,y2:sy+W*.9,sz:u,dep:0,sp:16,split:1,seed:1.3},{x1:cx+W,y1:sy-W*.9,x2:cx-W,y2:sy+W*.9,sz:u,dep:0,sp:-14,split:1,seed:4.1},
     {x1:-80,y1:H*.6,x2:W*.62,y2:-80,sz:u*1.9,dep:1,sp:9,seed:2.2},{x1:W*.38,y1:H+80,x2:W+80,y2:H*.2,sz:u*2.1,dep:1,sp:-8,seed:5.7},{x1:-80,y1:H*.97,x2:W+80,y2:H*.72,sz:u*1.5,dep:.65,sp:7,seed:3.3},{x1:W*.25,y1:-80,x2:W+80,y2:H*.38,sz:u*1.3,dep:.8,sp:-6,seed:6.6}];
   for(const c of C){c.L=Math.hypot(c.x2-c.x1,c.y2-c.y1);c.a=Math.atan2(c.y2-c.y1,c.x2-c.x1);c.mid=c.split?((cx-c.x1)*Math.cos(c.a)+(sy-c.y1)*Math.sin(c.a)):0}
-  if(CH&&CH.raf)cancelAnimationFrame(CH.raf);const fc=$('#lkFire');CH={cv,x:cv.getContext('2d'),fx:fc.getContext('2d'),dpr,W,H,C,cx,cy,t0:performance.now(),brk:0,rat:0,opn:0,raf:0,sp:[],last:performance.now(),pat:null,nextGrind:performance.now()+900,bk:Array.from({length:34},()=>({x:Math.random()*W,y:Math.random()*H,r:2+Math.random()*6,a:.25+Math.random()*.5,vy:-(.15+Math.random()*.4),vx:(Math.random()-.5)*.15,ph:Math.random()*9,front:Math.random()<.3}))};CH.pat=CH.x.createPattern(grain(),'repeat');CH.raf=requestAnimationFrame(chainLoop)}
+  if(CH&&CH.raf)cancelAnimationFrame(CH.raf);const fc=$('#lkFire');CH={cv,x:cv.getContext('2d'),fx:fc.getContext('2d'),dpr,W,H,C,cx,cy,t0:performance.now(),brk:0,rat:0,opn:0,raf:0,sp:[],last:performance.now(),pat:null,nextGrind:performance.now()+900,bk:Array.from({length:34},()=>({x:Math.random()*W,y:Math.random()*H,r:2+Math.random()*6,a:.25+Math.random()*.5,vy:-(.15+Math.random()*.4),vx:(Math.random()-.5)*.15,ph:Math.random()*9,front:Math.random()<.3}))};CH.pat=CH.x.createPattern(grain(),'repeat');lockRust();CH.raf=requestAnimationFrame(chainLoop)}
 const heatAt=(c,sd,t)=>{const v=.35+.3*Math.sin(sd*.05-t*1.1+c.seed)+.25*Math.sin(sd*.13+t*.6+c.seed*2.3)+.15*Math.sin(t*2.7+sd*.31);return Math.max(0,Math.min(1,v))};
-function chainLink(K,px,py,a,sz,face,al,blur,h){const x=K.x;x.save();x.translate(px,py);x.rotate(a);const lw=sz*.56,rx=sz*1.0,ry=sz*.64,LW=face?lw:lw*1.3;
+function chainLink(K,px,py,a,sz,face,al,blur,h,id){const x=K.x;x.save();x.translate(px,py);x.rotate(a);if(K.pat&&K.pat.setTransform){const hv=Math.sin((id||0)*91.7)*43758.5;const fr=hv-Math.floor(hv);try{K.pat.setTransform(new DOMMatrix([1,0,0,1,fr*128,(fr*7.3%1)*128]))}catch(_){}}const lw=sz*.56,rx=sz*1.0,ry=sz*.64,LW=face?lw:lw*1.3;
   const shape=(dy)=>{x.beginPath();if(face)x.ellipse(0,dy||0,rx,ry,0,0,6.283);else{x.moveTo(-sz*.95,dy||0);x.lineTo(sz*.95,dy||0)}};x.lineCap='round';const up=-Math.cos(a),off=v=>v*up;
   x.globalAlpha=al;x.shadowBlur=blur+4;x.shadowColor='rgba(0,0,0,.7)';x.shadowOffsetY=3;x.lineWidth=LW;x.strokeStyle='#1d1816';shape();x.stroke();x.shadowOffsetY=0;
   x.shadowBlur=0;x.strokeStyle=K.pat;x.lineWidth=LW*.94;shape();x.stroke();
   x.globalAlpha=al*.5;x.strokeStyle='rgba(0,0,0,1)';x.lineWidth=LW*.5;shape(off(-lw*.22));x.stroke();
-  x.globalAlpha=al*.32;x.strokeStyle='rgba(255,214,170,1)';x.lineWidth=LW*.3;shape(off(lw*.24));x.stroke();
-  x.globalAlpha=al*.45;x.strokeStyle='rgba(255,240,220,1)';x.lineWidth=LW*.08;shape(off(lw*.34));x.stroke();
+  x.globalAlpha=al*.16;x.strokeStyle='rgba(230,180,140,1)';x.lineWidth=LW*.32;shape(off(lw*.24));x.stroke();
+  x.globalAlpha=al*.12;x.strokeStyle='rgba(235,215,195,1)';x.lineWidth=LW*.06;shape(off(lw*.34));x.stroke();
   const hh=Math.pow(h,3.2);if(hh>.04){x.globalCompositeOperation='lighter';x.globalAlpha=al*Math.min(1,hh*1.2);x.shadowBlur=blur+6+18*hh;x.shadowColor='rgba(255,'+Math.round(70+80*hh)+',20,.85)';x.lineWidth=LW*(.25+.25*hh);
     x.strokeStyle='rgb(255,'+Math.round(70+130*hh)+','+Math.round(15+70*hh*hh)+')';if(!face){x.globalAlpha*=.5;x.beginPath();x.moveTo(-sz*.5,0);x.lineTo(sz*.5,0)}else shape(off(-lw*.1));x.stroke();x.globalCompositeOperation='source-over'}
   x.restore()}
 function spark(K,px,py,big){const a=-Math.PI/2+(Math.random()-.5)*2.6,v=(big?3:1.2)+Math.random()*(big?6:3);K.sp.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.12,life:1,dec:.018+Math.random()*.03,w:.6+Math.random()*1.1})}
-function lockFire(K,now,t){const fx=K.fx;fx.setTransform(K.dpr,0,0,K.dpr,0,0);fx.clearRect(0,0,K.W,K.H);const pl=$('#padlock');if(!pl||pl.classList.contains('drop'))return;
+function lockFire(K,now,t){const fx=K.fx;fx.setTransform(K.dpr,0,0,K.dpr,0,0);fx.clearRect(0,0,K.W,K.H);return;const pl=$('#padlock');if(!pl||pl.classList.contains('drop'))return;
   const cr=$('#bcover').getBoundingClientRect(),pr=pl.getBoundingClientRect(),sx=pr.width/80,sy=pr.height/110,ox=pr.left-cr.left,oy=pr.top-cr.top,P=(X,Y)=>[ox+X*sx,oy+Y*sy];
   const op=K.opn?Math.max(0,1-(now-K.opn)/650):1,fl=K.opn?Math.max(.3,1-(now-K.opn)/650):1;if(op<=0)return;
   const pts=[];for(let i=0;i<=16;i++)pts.push([6+68*i/16,50,0]);for(let i=1;i<=12;i++){pts.push([74,50+56*i/12,1]);pts.push([6,50+56*i/12,-1])}for(let i=1;i<16;i++)pts.push([6+68*i/16,106,2]);
@@ -1222,17 +1233,17 @@ function lockFire(K,now,t){const fx=K.fx;fx.setTransform(K.dpr,0,0,K.dpr,0,0);fx
   fx.globalCompositeOperation='source-over'}
 function chainLoop(now){const K=CH;if(!K)return;const bc=$('#bcover');if(bc.hidden){K.raf=0;return}const x=K.x,t=(now-K.t0)/1000,dt=Math.min(3,(now-K.last)/16.7);K.last=now;x.setTransform(K.dpr,0,0,K.dpr,0,0);x.clearRect(0,0,K.W,K.H);
   const zm=1+.03*Math.sin(t*.32),pxn=Math.sin(t*.21)*6,pyn=Math.cos(t*.17)*4;x.translate(K.cx+pxn,K.cy+pyn);x.scale(zm,zm);x.translate(-K.cx,-K.cy);{const pl=$('#padlock');if(pl){pl.style.translate=pxn.toFixed(2)+'px '+(pyn-(zm-1)*10).toFixed(2)+'px';pl.style.scale=zm.toFixed(4)}}
-  const bokeh=front=>{x.globalCompositeOperation='lighter';for(const b of K.bk){if(b.front!==front)continue;b.y+=b.vy*dt;b.x+=b.vx*dt+Math.sin(t+b.ph)*.1;if(b.y<-20){b.y=K.H+20;b.x=Math.random()*K.W}const tw=.7+.3*Math.sin(t*2+b.ph),R=front?b.r*2.2:b.r;const g=x.createRadialGradient(b.x,b.y,0,b.x,b.y,R);g.addColorStop(0,'rgba(255,170,80,'+(b.a*tw*(front?.5:1))+')');g.addColorStop(.6,'rgba(255,110,30,'+(b.a*tw*.35)+')');g.addColorStop(1,'rgba(255,90,20,0)');x.fillStyle=g;x.fillRect(b.x-R,b.y-R,R*2,R*2)}x.globalCompositeOperation='source-over'};
+  const bokeh=front=>{x.globalCompositeOperation='lighter';for(const b of K.bk){if(b.front!==front)continue;b.y+=b.vy*dt;b.x+=b.vx*dt+Math.sin(t+b.ph)*.1;if(b.y<-20){b.y=K.H+20;b.x=Math.random()*K.W}const tw=.7+.3*Math.sin(t*2+b.ph),R=front?b.r*2.2:b.r;const g=x.createRadialGradient(b.x,b.y,0,b.x,b.y,R);g.addColorStop(0,'rgba(225,195,160,'+(b.a*tw*(front?.25:.45))+')');g.addColorStop(.6,'rgba(200,160,120,'+(b.a*tw*.12)+')');g.addColorStop(1,'rgba(200,160,120,0)');x.fillStyle=g;x.fillRect(b.x-R,b.y-R,R*2,R*2)}x.globalCompositeOperation='source-over'};
   bokeh(false);
   const rt=K.rat?Math.max(0,1-(now-K.rat)/380):0,jit=rt?Math.sin(now/18)*3.5*rt:0,be=K.brk?Math.min(1.8,(now-K.brk)/1000):0;
   for(const c of K.C.slice().sort((p,q)=>q.dep-p.dep)){const pitch=c.sz*1.48,ca=Math.cos(c.a),sa=Math.sin(c.a),slide=be>0&&c.split?0:t*c.sp+(be>0&&!c.split?Math.sign(c.sp)*be*be*420:0),off=((slide%(2*pitch))+2*pitch)%(2*pitch),n=Math.ceil(c.L/pitch)+4,al=c.dep?(.6-.18*c.dep)*(1-Math.min(1,be*1.1)):1,blur=c.dep?9+9*c.dep:2;
     const sway=Math.sin(t*.9+c.seed)*(c.dep?6:3),drift=c.dep?Math.sin(t*.35+c.seed)*10:0;
     for(let k=-3;k<n;k++){const sd=k*pitch+off-pitch*2,wob=sway*Math.sin(sd/c.L*Math.PI);let px=c.x1+ca*sd-sa*(wob+drift),py=c.y1+sa*sd+ca*(wob+drift),a=c.a,face=((k%2)+2)%2==0,la=al;
       if(c.split){const gap=c.sz*1.7;if(be>0&&Math.abs(sd-c.mid)<gap)continue;const side=sd<c.mid?-1:1;if(be>0){const e=be,rc=1-Math.pow(1-Math.min(1,e/.9),3),out=rc*K.W*.38+Math.max(0,e-.7)*K.W*.2,gy=Math.max(0,e-.3);px+=side*ca*out;py+=side*sa*out+gy*gy*360;a+=side*rc*.3;la=Math.max(0,1-Math.max(0,e-.95)*1.6)}else{px+=jit;py+=jit*.4*side}}
-      if(px<-80||py<-80||px>K.W+80||py>K.H+80||la<=0)continue;let h=heatAt(c,sd-slide,t)*(c.dep?.75:1)*(be>0?Math.max(.4,1-be*.4):1);if(c.split&&be>0&&be<.6&&Math.abs(Math.abs(sd-c.mid)-c.sz*1.7)<pitch*1.1)h=Math.max(h,1-be/.6);chainLink(K,px,py,a,c.sz,face,la,blur,h);
+      if(px<-80||py<-80||px>K.W+80||py>K.H+80||la<=0)continue;chainLink(K,px,py,a,c.sz,face,la,blur,0,c.seed*1000+Math.round((sd-slide)/pitch));const h=0;
       if(!c.dep&&be==0&&h>.7&&Math.random()<.006*dt*h)spark(K,px,py,false);if(!c.dep&&be==0&&K.grindAt&&!K.ground&&Math.abs(px-K.grindAt[0])+Math.abs(py-K.grindAt[1])<c.sz*2){K.ground=1;for(let q=0;q<28;q++)spark(K,px+(Math.random()-.5)*c.sz,py+(Math.random()-.5)*c.sz,false)}}}
   if(be==0&&now>K.nextGrind){const fc=K.C.filter(c=>c.split),c=fc[Math.random()*fc.length|0],side=Math.random()<.5?-1:1,d=c.mid+side*(c.sz*4+Math.random()*c.L*.25);K.grindAt=[c.x1+Math.cos(c.a)*d,c.y1+Math.sin(c.a)*d];K.ground=1;for(let q=0;q<30;q++)spark(K,K.grindAt[0]+(Math.random()-.5)*c.sz,K.grindAt[1]+(Math.random()-.5)*c.sz*.6,false);K.nextGrind=now+1400+Math.random()*1800}
-  if(K.flash&&be>0&&be<.4){x.globalCompositeOperation='lighter';const fa=1-be/.4;for(const[fx2,fy2]of K.flash){const R=K.C[0].sz*3,g=x.createRadialGradient(fx2,fy2,0,fx2,fy2,R);g.addColorStop(0,'rgba(255,250,230,'+fa+')');g.addColorStop(.35,'rgba(255,170,60,'+fa*.6+')');g.addColorStop(1,'rgba(255,90,20,0)');x.fillStyle=g;x.fillRect(fx2-R,fy2-R,R*2,R*2)}x.globalCompositeOperation='source-over'}
+  if(K.flash&&be>0&&be<.4){x.globalCompositeOperation='lighter';const fa=1-be/.4;for(const[fx2,fy2]of K.flash){const R=K.C[0].sz*1.6,g=x.createRadialGradient(fx2,fy2,0,fx2,fy2,R);g.addColorStop(0,'rgba(255,245,225,'+fa*.55+')');g.addColorStop(.3,'rgba(255,200,140,'+fa*.2+')');g.addColorStop(1,'rgba(255,160,90,0)');x.fillStyle=g;x.fillRect(fx2-R,fy2-R,R*2,R*2)}x.globalCompositeOperation='source-over'}
   bokeh(true);x.setTransform(K.dpr,0,0,K.dpr,0,0);
   lockFire(K,now,t);
   /* streaking sparks */
