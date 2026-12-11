@@ -271,31 +271,12 @@ html.night .page{background:#d6c197 var(--parch,none) center/cover;background-bl
 .cvorn .mt,.cvorn .mb{width:60px;height:30px;left:50%;margin-left:-30px}.cvorn .mt{top:2px}.cvorn .mb{bottom:2px}.cvorn .ml,.cvorn .mr{width:26px;height:52px;top:50%;margin-top:-26px}.cvorn .ml{left:0}.cvorn .mr{right:0}
 .cvtitle{background:linear-gradient(180deg,#f6dc9c,#c89548 55%,#8a5a22);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7)) drop-shadow(0 0 6px rgba(230,170,80,.25))}
 .cvin{top:34px!important}
-
-/* old, dusty journal (Journal tab only) */
-body.jold{background:#d9c49b var(--parch,none) center/cover fixed;background-blend-mode:multiply}
-html.night body.jold{background:#2a1f15 var(--parch,none) center/cover fixed;background-blend-mode:multiply}
-body.jold::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(70,40,15,.35) 100%)}
-body.jold::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:var(--dust,none) center/600px repeat;opacity:.38;mix-blend-mode:multiply}
-html.night body.jold::after{mix-blend-mode:screen;opacity:.25;filter:invert(1)}
-body.jold #fireGlow{opacity:.35}
-#v-journal{--card:transparent;--ink:#3a2814;--ink2:#5e4426;--mute:#8a6a42;--line:rgba(125,85,35,.35);--seal:#8e2a1c;position:relative;z-index:1}
-html.night #v-journal{--ink:#e6d3ad;--ink2:#c9b088;--mute:#a68a5e;--line:rgba(200,160,100,.25);--seal:#c45a3a}
-#v-journal h1{font:italic 400 34px Georgia,"Times New Roman",serif;color:var(--ink);letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,240,210,.35)}
-#v-journal .card{position:relative;background:#e8d5ad var(--parch,none) center/cover;border:1px solid rgba(120,80,30,.45);border-radius:5px;box-shadow:inset 0 0 22px rgba(110,65,20,.38),inset 0 0 0 4px rgba(233,214,174,.0),inset 0 0 0 5px rgba(140,95,40,.28),0 6px 14px rgba(60,35,10,.22);-webkit-backdrop-filter:none;backdrop-filter:none}
-html.night #v-journal .card{background:#3a2a1a var(--parch,none) center/cover;background-blend-mode:multiply;border-color:rgba(200,150,80,.3);box-shadow:inset 0 0 26px rgba(0,0,0,.55),inset 0 0 0 5px rgba(200,150,80,.16),0 6px 14px rgba(0,0,0,.4)}
-#v-journal .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:var(--dust,none) center/420px repeat;opacity:.45;mix-blend-mode:multiply}
-html.night #v-journal .card::after{opacity:0}
-#v-journal .lbl{font-family:Georgia,serif;letter-spacing:.14em;color:var(--mute)}
-#v-journal h2,#v-journal .hero,#v-journal .big{font-family:Georgia,"Times New Roman",serif}
-#v-journal .seg{border-color:rgba(120,80,30,.45);background:rgba(120,80,30,.06)}
-#v-journal .seg button.on,#v-journal .seg button[aria-pressed=true]{background:#5a3a1c;color:#f3e2bd}
-#v-journal .btn{border-color:rgba(110,70,25,.55);color:var(--ink);background:rgba(255,240,210,.25)}
-#v-journal .btn.solid{background:#5a3a1c;border-color:#5a3a1c;color:#f3e2bd}
-html.night #v-journal .btn.solid,html.night #v-journal .seg button.on{background:#c9a467;border-color:#c9a467;color:#2a1c0e}
-#v-journal .bookcard{background:#e3cea2 var(--parch,none) center/cover}
-body.jold .tabs{background:#e0c99b var(--parch,none) center/cover;border-top:1px solid rgba(120,80,30,.45);box-shadow:inset 0 10px 18px -12px rgba(90,55,20,.45);-webkit-backdrop-filter:none;backdrop-filter:none}html.night body.jold .tabs{background:#2a1f15 var(--parch,none) center/cover;background-blend-mode:multiply}body.jold .tabs button{color:#7a5a32}body.jold .tabs button.on{color:#3a2814}html.night body.jold .tabs button{color:#a68a5e}html.night body.jold .tabs button.on{color:#e6d3ad}
-#dustMotes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:59;display:none}body.jold #dustMotes{display:block}
+/* the journal itself: old and dusty */
+#dustMotes{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);pointer-events:none;z-index:40}
+.page::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:var(--dust,none) center/360px repeat,linear-gradient(180deg,rgba(120,85,45,.22),transparent 14%,transparent 86%,rgba(110,75,40,.18));mix-blend-mode:multiply;opacity:.75}
+.bcover::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--dust,none) center/320px repeat,radial-gradient(ellipse at 30% 20%,rgba(190,160,120,.16),transparent 60%),linear-gradient(180deg,rgba(200,175,140,.18),transparent 22%);mix-blend-mode:screen;opacity:.55;filter:invert(1) grayscale(.3)}
+.bookin{box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 0 0 3px rgba(196,150,80,.25),0 0 0 1px rgba(150,120,80,.2)!important}
+.book{filter:drop-shadow(0 14px 18px rgba(40,25,10,.25)) drop-shadow(0 2px 3px rgba(40,25,10,.2)) sepia(.08)}
 </style>
 </head>
 <body>
@@ -334,14 +315,13 @@ body.jold .tabs{background:#e0c99b var(--parch,none) center/cover;border-top:1px
   <div class="card"><label class="lbl" for="stIn">Screen time today</label><div class="strow"><input type="number" id="stIn" step="0.5" min="0" max="24" inputmode="decimal" placeholder="Hours"><span id="stMsg"></span></div></div>
 </section>
 
-<canvas id="dustMotes" aria-hidden="true"></canvas>
 <section class="view" id="v-journal">
   <h1>Journal</h1>
   <div class="seg setseg" id="jSeg"><button data-p="week">Week</button><button data-p="cal">Calendar</button><button data-p="focus">Focus</button></div>
   <div data-jp="week">
     <div class="card" id="revCard"><div class="jhead"><div class="lbl" id="wkLbl">This week</div><div class="seg wseg" id="revSeg"><button data-w="this">This</button><button data-w="last">Last</button></div></div><div id="review"></div></div>
-    <div class="card bookcard"><div class="jhead"><div class="lbl">Your book</div><span class="small muted" id="bkPg"></span><button class="linkb small" id="lkBtn">Lock</button></div>
-      <div class="book" id="book"><div class="bcover" id="bcover" hidden><div class="cvspine" aria-hidden="true"></div><div class="cvorn" id="cvorn" aria-hidden="true"></div><div class="cvin"><div class="cvtitle">My book</div><svg class="cvemb" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C24 14 34 20 34 32a14 14 0 0 1-28 0c0-7 4-11 7-15 1 5 3 7 5 7-2-8 1-15 2-22z"/></svg></div>
+    <div class="card bookcard"><div class="jhead"><div class="lbl">Your journal</div><span class="small muted" id="bkPg"></span><button class="linkb small" id="lkBtn">Lock</button></div>
+      <div class="book" id="book"><canvas id="dustMotes" aria-hidden="true"></canvas><div class="bcover" id="bcover" hidden><div class="cvspine" aria-hidden="true"></div><div class="cvorn" id="cvorn" aria-hidden="true"></div><div class="cvin"><div class="cvtitle">My journal</div><svg class="cvemb" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C24 14 34 20 34 32a14 14 0 0 1-28 0c0-7 4-11 7-15 1 5 3 7 5 7-2-8 1-15 2-22z"/></svg></div>
         <canvas class="chains" id="chains" aria-hidden="true"></canvas>
         <div class="padlock" id="padlock" aria-hidden="true"><svg viewBox="0 0 80 110"><defs>
 <linearGradient id="plSh" x1="0" x2="1"><stop offset="0" stop-color="#0b0a0a"/><stop offset=".3" stop-color="#2c2826"/><stop offset=".46" stop-color="#77706a"/><stop offset=".58" stop-color="#2a2624"/><stop offset="1" stop-color="#080707"/></linearGradient>
@@ -421,7 +401,7 @@ body.jold .tabs{background:#e0c99b var(--parch,none) center/cover;border-top:1px
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 58 · Old, dusty Journal</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 59 · Old, dusty journal</p>
 </section>
 </main>
 
@@ -477,13 +457,13 @@ body.jold .tabs{background:#e0c99b var(--parch,none) center/cover;border-top:1px
   <ol class="steps"><li>Tap <b>Copy link</b>.</li><li>Open the <b>Settings</b> app → <b>Calendar</b> → <b>Accounts</b> → <b>Add Account</b> → <b>Other</b> → <b>Add Subscribed Calendar</b>.</li><li>Paste the link in <b>Server</b> and tap <b>Next</b>.</li><li>Turn <b>off</b> “Remove Alerts” (or “Remove Alarms”), then tap <b>Save</b>.</li><li>Back in <b>Calendar</b> → <b>Accounts</b> → <b>Fetch New Data</b>, set the new account to <b>Fetch</b> → <b>Every 15 Minutes</b>.</li></ol>
   <input id="subUrl" readonly style="font-size:12px;margin-top:4px"><div class="btns"><button class="btn solid" id="subCopy">Copy link</button><button class="btn" id="subDone">I’ve subscribed</button><button class="btn quiet" id="subClose2">Close</button></div>
   <p class="small muted" style="margin:8px 0 0">New activities show up in Calendar within about 15 minutes. The link is private, but anyone who has it can see your activities, so don’t share it.</p></div></div></div>
-<div class="dlg" id="lkSet"><div class="card evcard"><h2 id="lkSetT" style="margin:0 0 10px">Lock your book</h2>
-  <div id="lkNew"><p class="small muted" style="margin:0 0 8px">Choose a password. You’ll type it to open your book on both devices.</p><input type="password" id="lkP1" placeholder="New password" autocomplete="new-password"><input type="password" id="lkP2" placeholder="Type it again" autocomplete="new-password" style="margin-top:8px"></div>
+<div class="dlg" id="lkSet"><div class="card evcard"><h2 id="lkSetT" style="margin:0 0 10px">Lock your journal</h2>
+  <div id="lkNew"><p class="small muted" style="margin:0 0 8px">Choose a password. You’ll type it to open your journal on both devices.</p><input type="password" id="lkP1" placeholder="New password" autocomplete="new-password"><input type="password" id="lkP2" placeholder="Type it again" autocomplete="new-password" style="margin-top:8px"></div>
   <div id="lkFg" hidden><p class="small muted" style="margin:0 0 8px">To remove the lock, paste a GitHub sync key from your account (it starts with ghp_). You can make a new one at github.com → Settings → Developer settings → Tokens, with only “gist” ticked. Your writing and photos stay.</p><input type="password" id="lkKey" placeholder="ghp_…" autocomplete="off"></div>
-  <div id="lkHave"><p class="small muted" style="margin:0">Your book is locked with a password. It locks again when you leave the Journal or the app.</p></div>
+  <div id="lkHave"><p class="small muted" style="margin:0">Your journal is locked with a password. It locks again when you leave the Journal or the app.</p></div>
   <p class="small" id="lkSetErr" style="color:var(--seal);margin:8px 0 0" hidden></p>
   <div class="btns" id="lkSetBtns"></div></div></div>
-<div class="ov" id="phv" role="dialog" aria-modal="true" aria-label="Photo"><img id="phvImg" alt=""><div class="btns" style="justify-content:center;margin-top:16px"><button class="btn" id="phvDel">Remove from book</button><button class="btn solid" id="phvX">Close</button></div></div>
+<div class="ov" id="phv" role="dialog" aria-modal="true" aria-label="Photo"><img id="phvImg" alt=""><div class="btns" style="justify-content:center;margin-top:16px"><button class="btn" id="phvDel">Remove from journal</button><button class="btn solid" id="phvX">Close</button></div></div>
 <div class="ov" id="nf" role="dialog" aria-modal="true" aria-labelledby="nfTitle"><div class="nfwrap"><div class="nfglow"></div><canvas id="nfFire"></canvas><div class="nfcard" id="nfCard"><div class="lbl" id="nfLbl">Reminder</div><div class="aname" id="nfTitle"></div><div class="cue" id="nfBody"></div><div class="btns" style="justify-content:center;margin-top:18px"><button class="btn solid" id="nfOk">Got it</button></div></div></div></div>
 <div class="ov" id="evAlarm" role="dialog" aria-modal="true" aria-labelledby="eaName">
   <button class="x" id="eaX" aria-label="Close">✕</button>
@@ -1251,12 +1231,12 @@ const ORN=(()=>{const G='<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1
     mt:u('0 0 60 40',fleur,''),mb:u('0 0 60 40',fleur,'translate(0 40) scale(1 -1)'),ml:u('0 0 40 60',fleur,'translate(0 60) rotate(-90)'),mr:u('0 0 40 60',fleur,'translate(40 0) rotate(90)')}})();
 const ornImgs=ks=>ks.map(k=>'<img class="'+k+'" alt="" src="'+ORN[k]+'">').join('');
 let TEX=null,DM=null;
-function dustStart(){const cv=$('#dustMotes');if(!cv)return;const fit=()=>{const k=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*k;cv.height=innerHeight*k;if(DM)DM.k=k};if(!DM){DM={x:cv.getContext('2d'),p:Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,vx:(Math.random()-.5)*.00012,vy:-(.00004+Math.random()*.00012),ph:Math.random()*9})),raf:0,k:1};addEventListener('resize',fit)}fit();
-  if(DM.raf)return;let last=performance.now();const loop=now=>{if(!document.body.classList.contains('jold')||document.hidden){DM.raf=0;DM.x.clearRect(0,0,cv.width,cv.height);return}const dt=Math.min(50,now-last);last=now;const x=DM.x,W=cv.width,H=cv.height,nt=document.documentElement.classList.contains('night');x.clearRect(0,0,W,H);
-    for(const p of DM.p){p.x+=p.vx*dt+Math.sin(now/2600+p.ph)*.00003*dt;p.y+=p.vy*dt;if(p.y<-.02){p.y=1.02;p.x=Math.random()}if(p.x<-.02)p.x=1.02;if(p.x>1.02)p.x=-.02;const tw=.5+.5*Math.sin(now/900+p.ph),R=p.r*DM.k*2.2;
+function dustStart(){const cv=$('#dustMotes');if(!cv)return;const fit=()=>{const k=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect();cv.width=Math.max(1,r.width*k);cv.height=Math.max(1,r.height*k);if(DM)DM.k=k};if(!DM){DM={x:cv.getContext('2d'),p:Array.from({length:22},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,vx:(Math.random()-.5)*.00012,vy:-(.00004+Math.random()*.00012),ph:Math.random()*9})),raf:0,k:1};addEventListener('resize',fit)}fit();
+  if(DM.raf)return;let last=performance.now();const loop=now=>{if(!$('#v-journal').classList.contains('on')||!cv.offsetParent||document.hidden){DM.raf=0;DM.x.clearRect(0,0,cv.width,cv.height);return}const dt=Math.min(50,now-last);last=now;const x=DM.x,W=cv.width,H=cv.height,nt=document.documentElement.classList.contains('night');x.clearRect(0,0,W,H);
+    for(const p of DM.p){p.x+=p.vx*dt+Math.sin(now/2600+p.ph)*.00003*dt;p.y+=p.vy*dt;if(p.y<-.02){p.y=1.02;p.x=Math.random()}if(cv.width<4)fit();if(p.x<-.02)p.x=1.02;if(p.x>1.02)p.x=-.02;const tw=.5+.5*Math.sin(now/900+p.ph),R=p.r*DM.k*2.2;
       const g=x.createRadialGradient(p.x*W,p.y*H,0,p.x*W,p.y*H,R);g.addColorStop(0,nt?'rgba(255,225,170,'+(.35*tw+.1)+')':'rgba(255,248,225,'+(.55*tw+.15)+')');g.addColorStop(1,'rgba(255,240,210,0)');x.fillStyle=g;x.fillRect(p.x*W-R,p.y*H-R,R*2,R*2)}
     DM.raf=requestAnimationFrame(loop)};DM.raf=requestAnimationFrame(loop)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.classList.contains('jold'))dustStart()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#v-journal').classList.contains('on'))dustStart()});
 function bookTex(){if(TEX)return TEX;const mk=(W,H,f)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H);f(d.data,W,H);x.putImageData(d,0,0);return c};
   const lea=mk(420,540,(D,W,H)=>{for(let j=0;j<H;j++)for(let i=0;i<W;i++){const o=(j*W+i)*4,big=fbm2(i/90,j/90),peb=vn(i/1.7,j/1.7),cr=fbm2(i/38+7,j/38+3),cr2=fbm2(i/24+1,j/24+9),crease=Math.max(0,1-Math.abs(cr-.5)*80)*.8+Math.max(0,1-Math.abs(cr2-.5)*95)*.5,scuf=Math.max(0,(fbm2(i/30+4,j/30+2)-.6))*2.2,
       ex=Math.min(i,W-i,j,H-j)/W,edge=Math.max(0,1-ex*9);let r=70+38*big-14*peb,g=14+9*big-4*peb,b=16+8*big-4*peb;r+=crease*26;g+=crease*9;b+=crease*6;r+=scuf*55;g+=scuf*30;b+=scuf*14;r-=edge*25;g-=edge*6;b-=edge*6;
@@ -1356,7 +1336,7 @@ $('#lkForm').addEventListener('submit',async e=>{e.preventDefault();sPrime();con
   bkOpen=true;$('#lkIn').blur();const cv=$('#bcover');cv.classList.add('opening');$('#lkErr').textContent='';$('#padlock').classList.add('open');lockFlare();sPlay(MET.open);
   setTimeout(()=>{chainBreak();sPlay(MET.brk)},260);setTimeout(()=>$('#padlock').classList.add('drop'),760);
   setTimeout(()=>{renderBook();cv.classList.add('open')},1500);setTimeout(()=>{cv.hidden=true;cv.classList.remove('opening','open');renderLock()},2950)});
-$('#lkForgot').onclick=()=>{if(!SY.gist){info('Forgot your password? Connect sync in Settings → App first; your GitHub sync key is how you prove the book is yours.');return}$('#lkNew').hidden=true;$('#lkHave').hidden=true;$('#lkFg').hidden=false;$('#lkKey').value='';$('#lkSetErr').hidden=true;$('#lkSetT').textContent='Forgot password';$('#lkSetBtns').innerHTML='<button class="btn quiet" data-a="x">Cancel</button><button class="btn solid" data-a="fg">Remove lock</button>';$('#lkSet').classList.add('on');setTimeout(()=>$('#lkKey').focus(),80)};
+$('#lkForgot').onclick=()=>{if(!SY.gist){info('Forgot your password? Connect sync in Settings → App first; your GitHub sync key is how you prove the journal is yours.');return}$('#lkNew').hidden=true;$('#lkHave').hidden=true;$('#lkFg').hidden=false;$('#lkKey').value='';$('#lkSetErr').hidden=true;$('#lkSetT').textContent='Forgot password';$('#lkSetBtns').innerHTML='<button class="btn quiet" data-a="x">Cancel</button><button class="btn solid" data-a="fg">Remove lock</button>';$('#lkSet').classList.add('on');setTimeout(()=>$('#lkKey').focus(),80)};
 function lkRelock(){if(S.bookLock&&S.bookLock.hash&&bkOpen){bkOpen=false;renderLock()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lkRelock()});
 function lkSetOpen(){const L=!!(S.bookLock&&S.bookLock.hash);$('#lkSetErr').hidden=true;$('#lkFg').hidden=true;$('#lkP1').value=$('#lkP2').value='';
@@ -1368,10 +1348,10 @@ $('#lkSetBtns').addEventListener('click',async e=>{const a=e.target.closest('but
   if(act=='x'){$('#lkSet').classList.remove('on');return}
   if(act=='fg'){const k=$('#lkKey').value.trim();if(!k)return err('Paste your key first.');a.disabled=true;try{const r=await fetch('https://api.github.com/gists/'+SY.gist,{headers:{Authorization:'token '+k,Accept:'application/vnd.github+json'}});if(!r.ok)throw 0;const g=await r.json();if(!g.files||!g.files['goal-tracker.json'])throw 0;delete S.bookLock;bkOpen=false;save();$('#lkSet').classList.remove('on');renderLock();renderBook();toast('Lock removed. You can set a new password.')}catch(_){err('That key can’t open your sync file. Check it and try again.')}a.disabled=false;return}
   if(act=='now'){$('#lkSet').classList.remove('on');lkRelock();return}
-  if(act=='rm'){$('#lkSet').classList.remove('on');ask('Remove the lock from your book?',()=>{delete S.bookLock;save();bkOpen=false;renderLock();renderBook();toast('Lock removed')});return}
+  if(act=='rm'){$('#lkSet').classList.remove('on');ask('Remove the lock from your journal?',()=>{delete S.bookLock;save();bkOpen=false;renderLock();renderBook();toast('Lock removed')});return}
   if(act=='chg'){$('#lkNew').hidden=false;$('#lkHave').hidden=true;$('#lkSetT').textContent='New password';$('#lkSetBtns').innerHTML='<button class="btn quiet" data-a="x">Cancel</button><button class="btn solid" data-a="set">Save password</button>';setTimeout(()=>$('#lkP1').focus(),50);return}
   if(act=='set'){const p1=$('#lkP1').value,p2=$('#lkP2').value;if(p1.length<4)return err('Use at least 4 characters.');if(p1!==p2)return err('The two passwords don’t match.');
-    const salt=b64e(crypto.getRandomValues(new Uint8Array(16)));S.bookLock={salt,hash:await lkHash(p1,salt),at:Date.now()};bkOpen=true;save();$('#lkSet').classList.remove('on');renderLock();toast('Book locked. It locks again when you leave.')}});
+    const salt=b64e(crypto.getRandomValues(new Uint8Array(16)));S.bookLock={salt,hash:await lkHash(p1,salt),at:Date.now()};bkOpen=true;save();$('#lkSet').classList.remove('on');renderLock();toast('Journal locked. It locks again when you leave.')}});
 
 /* ---------- the book: one page per week, reflection + scrapbook photos ---------- */
 const PHF_=()=>SB+'/functions/v1/gt-photo';let bkI=-1,bkBusy=false,bkEdit=false;const PHURL={};
@@ -1405,7 +1385,7 @@ $('#book').addEventListener('click',e=>{if(bkBusy)return;const t=e.target.closes
     ta.addEventListener('input',()=>{ta.rows=Math.max(5,ta.value.split('\n').length+1);if(ta.value.trim())S.reflect[wk]=ta.value;else delete S.reflect[wk];saveRaw()});ta.addEventListener('blur',()=>{bkEdit=false;save();renderBook()});return}
   const f=e.target.closest('.pol');if(f){const id=f.dataset.ph;phSrc(id).then(u=>{if(u){$('#phvImg').src=u;$('#phv').dataset.id=id;$('#phv').classList.add('on')}})}});
 $('#phvX').onclick=()=>$('#phv').classList.remove('on');
-$('#phvDel').onclick=()=>{const id=$('#phv').dataset.id;ask('Remove this photo from your book?',()=>{for(const k in S.book)S.book[k]=S.book[k].filter(p=>p.id!=id);for(const k in S.book)if(!S.book[k].length)delete S.book[k];save();$('#phv').classList.remove('on');idbDel(id);bkPendSet(bkPend().filter(x=>x!=id));if(S.space)fetch(PHF_(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({space:S.space,id,op:'del'})}).catch(()=>{});renderBook()})};
+$('#phvDel').onclick=()=>{const id=$('#phv').dataset.id;ask('Remove this photo from your journal?',()=>{for(const k in S.book)S.book[k]=S.book[k].filter(p=>p.id!=id);for(const k in S.book)if(!S.book[k].length)delete S.book[k];save();$('#phv').classList.remove('on');idbDel(id);bkPendSet(bkPend().filter(x=>x!=id));if(S.space)fetch(PHF_(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({space:S.space,id,op:'del'})}).catch(()=>{});renderBook()})};
 $('#bkAdd').onclick=()=>$('#bkFile').click();
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});const M=1400,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.8))}finally{URL.revokeObjectURL(url)}}
@@ -1471,7 +1451,7 @@ let setP='habits';try{setP=localStorage.getItem('goalTracker.setPane')||'habits'
 function setPane(p){setP=p;try{localStorage.setItem('goalTracker.setPane',p)}catch(_){}document.querySelectorAll('#v-set [data-pane]').forEach(x=>x.hidden=x.dataset.pane!=p);document.querySelectorAll('#setSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p==p))}
 $('#setSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;setPane(b.dataset.p);window.scrollTo(0,0)});
 const R={today:()=>renderToday(),journal:()=>{renderJournal();fireRun()},set:()=>{renderSet();setPane(setP);fireRun()}};
-function show(v){if(v!='journal'&&typeof lkRelock=='function')lkRelock();if(v=='journal')bookTex();document.body.classList.toggle('jold',v=='journal');if(v=='journal')dustStart();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));R[v]();window.scrollTo(0,0)}
+function show(v){if(v!='journal'&&typeof lkRelock=='function')lkRelock();if(v=='journal'){bookTex();dustStart()}document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));R[v]();window.scrollTo(0,0)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 applyTheme();renderToday();setTimeout(()=>{pushRefresh();remindSoon()},1500);if(S.focus)showFocus();fireRun();if(SY.token)setTimeout(syncNow,800);setInterval(tick,1000);tick();
 })();
