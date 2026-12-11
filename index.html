@@ -187,7 +187,7 @@ html.night .page{background:#E6DCC7}html.night .lined{background:repeating-linea
 .cvemb{width:34px;height:44px;margin-top:10px}.cvemb path{fill:none;stroke:#d9b779;stroke-width:2}
 .chains{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .padlock{position:absolute;z-index:3;width:116px;height:160px;left:50%;top:50%;margin:-90px 0 0 -58px}.lkfire{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}.padlock svg{width:100%;height:100%;overflow:visible}
-.padlock .shackle{transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-origin:60px 56px}.padlock .kglow{animation:plHot 1.8s ease-in-out infinite;mix-blend-mode:screen}@keyframes plHot{0%,100%{opacity:.7}50%{opacity:1}}.padlock svg{filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+.padlock .shackle{transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-origin:60px 56px}.padlock .kglow{mix-blend-mode:screen}.padlock .lheat{animation:plCoal 3.2s ease-in-out infinite;transition:opacity .7s}@keyframes plCoal{0%,100%{opacity:.55}35%{opacity:.95}60%{opacity:.7}80%{opacity:.88}}.padlock.open .lheat,.padlock.drop .lheat{animation:none;opacity:.15}@keyframes plHot{0%,100%{opacity:.7}50%{opacity:1}}.padlock svg{filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
 
 .padlock.open .shackle{transform:translateY(-16px) rotate(32deg)}
 .padlock.drop{transition:transform .75s cubic-bezier(.55,0,1,.45),opacity .35s .45s;transform:translateY(320px) rotate(14deg);opacity:0}
@@ -301,14 +301,17 @@ html.night .page{background:#E6DCC7}html.night .lined{background:repeating-linea
 <pattern id="plRust" patternUnits="userSpaceOnUse" x="6" y="50" width="68" height="56"><image id="plRustImg" width="68" height="56" preserveAspectRatio="none"/></pattern>
 <linearGradient id="plDrip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a4a1c" stop-opacity=".75"/><stop offset="1" stop-color="#6b3014" stop-opacity="0"/></linearGradient>
 <radialGradient id="plEdge" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<pattern id="plHeat" patternUnits="userSpaceOnUse" x="6" y="50" width="68" height="56"><image id="plHeatImg" width="68" height="56" preserveAspectRatio="none"/></pattern>
+<filter id="plGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="plCore" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#e2380a" stop-opacity=".32"/><stop offset=".6" stop-color="#a51e04" stop-opacity=".14"/><stop offset="1" stop-color="#7a1200" stop-opacity="0"/></radialGradient>
 <radialGradient id="plScrew" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#8c847d"/><stop offset=".5" stop-color="#2f2b28"/><stop offset="1" stop-color="#0c0b0a"/></radialGradient></defs>
-<path class="shackle" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plSh)" stroke-width="9"/><path class="shackle" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plRust)" stroke-width="8.4" opacity=".55" style="mix-blend-mode:multiply"/><path class="shackle" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plRust)" stroke-width="7" opacity=".35"/>
+<path class="shackle" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plSh)" stroke-width="9"/><path class="shackle" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plRust)" stroke-width="8.4" opacity=".55" style="mix-blend-mode:multiply"/><path class="shackle" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plRust)" stroke-width="7" opacity=".35"/><path class="shackle lheat" d="M20 56V26a20 20 0 0 1 40 0v30" fill="none" stroke="url(#plHeat)" stroke-width="6" filter="url(#plGlow)" style="mix-blend-mode:screen"/>
 <path class="shackle" d="M17.6 56V26a22.4 22.4 0 0 1 2.2-9.6" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
 <rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plBd)" stroke="#000" stroke-width="1.2"/>
-<rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plRust)" opacity=".72"/><path d="M12.5 59v14M67.5 59v20M30 92v12M51 90v9M44 88v16" stroke="url(#plDrip)" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plEdge)"/><rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plSide)"/>
+<rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plRust)" opacity=".72"/><path d="M12.5 59v14M67.5 59v20M30 92v12M51 90v9M44 88v16" stroke="url(#plDrip)" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plEdge)"/><g class="lheat" style="mix-blend-mode:screen"><rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plCore)"/><rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plHeat)" filter="url(#plGlow)"/></g><rect x="6" y="50" width="68" height="56" rx="4" fill="url(#plSide)"/>
 <path d="M8 52.5h64" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
 <circle cx="12.5" cy="57" r="2.1" fill="url(#plScrew)"/><circle cx="67.5" cy="57" r="2.1" fill="url(#plScrew)"/><circle cx="12.5" cy="99" r="2.1" fill="url(#plScrew)"/><circle cx="67.5" cy="99" r="2.1" fill="url(#plScrew)"/>
-<circle cx="40" cy="74" r="5.4" fill="#050404" stroke="#5a3a26" stroke-width="1.4"/><path d="M37.6 76.5h4.8l1.8 11.5h-8.4z" fill="#050404"/>
+<ellipse class="kglow lheat" cx="40" cy="79" rx="12" ry="11" fill="url(#plKeyGlow)" opacity=".6"/><circle cx="40" cy="74" r="5.4" fill="#050404" stroke="#7a3a16" stroke-width="1.4"/><path d="M37.6 76.5h4.8l1.8 11.5h-8.4z" fill="#050404"/>
 </svg></div>
         <canvas class="lkfire" id="lkFire" aria-hidden="true"></canvas>
         <div class="lkbot"><form class="lkform" id="lkForm" autocomplete="off"><input type="password" id="lkIn" placeholder="Password" autocomplete="current-password" enterkeyhint="go"><button class="btn solid sm" type="submit">Unlock</button></form>
@@ -368,7 +371,7 @@ html.night .page{background:#E6DCC7}html.night .lined{background:repeating-linea
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 54 · Rusty iron lock and chains, no fire</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 55 · Coal-red glow on rusty chains and lock</p>
 </section>
 </main>
 
@@ -1200,7 +1203,11 @@ function rustTex(N,cov,seed,f0){const c=document.createElement('canvas');c.width
     d.data[o]=r;d.data[o+1]=g;d.data[o+2]=b;d.data[o+3]=255}
   x.putImageData(d,0,0);return c}
 function grain(){if(GRAIN)return GRAIN;GRAIN=rustTex(128,.75,11);return GRAIN}
-function lockRust(){const im=document.getElementById('plRustImg');if(!im||im.dataset.ok)return;try{im.setAttribute('href',rustTex(256,.7,23,8).toDataURL());im.dataset.ok=1}catch(_){}}
+function heatTex(N,seed){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),d=x.createImageData(N,N);let q=seed*9301+7;const rnd=()=>{q=(q*16807)%2147483647;return q/2147483647};
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const o=(j*N+i)*4,v=fbm2(i/22+seed,j/22),w=fbm2(i/7+seed*3,j/7+5),crack=Math.pow(Math.max(0,1-Math.abs(v-.5)*16),1.2),patch=Math.max(0,(w-.66)*3.5),hv=Math.min(1,crack+patch*.5)*(.85+.15*rnd());
+    d.data[o]=255;d.data[o+1]=60+150*hv*hv*hv;d.data[o+2]=10+70*hv*hv*hv*hv;d.data[o+3]=Math.min(255,hv*300)}
+  x.putImageData(d,0,0);return c}
+function lockRust(){const im=document.getElementById('plRustImg');if(!im||im.dataset.ok)return;try{im.setAttribute('href',rustTex(256,.7,23,8).toDataURL());const hm=document.getElementById('plHeatImg');if(hm)hm.setAttribute('href',heatTex(200,4.7).toDataURL());im.dataset.ok=1}catch(_){}}
 function chainStart(){const cv=$('#chains'),bc=$('#bcover');if(!cv||bc.hidden)return;const r=bc.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);for(const c of[cv,$('#lkFire')]){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}
   const W=r.width,H=r.height,cx=W/2,cy=H/2,u=Math.max(12,Math.min(W,H)/26),sy=cy-44;
   const C=[{x1:cx-W,y1:sy-W*.9,x2:cx+W,y2:sy+W*.9,sz:u,dep:0,sp:16,split:1,seed:1.3},{x1:cx+W,y1:sy-W*.9,x2:cx-W,y2:sy+W*.9,sz:u,dep:0,sp:-14,split:1,seed:4.1},
@@ -1240,7 +1247,7 @@ function chainLoop(now){const K=CH;if(!K)return;const bc=$('#bcover');if(bc.hidd
     const sway=Math.sin(t*.9+c.seed)*(c.dep?6:3),drift=c.dep?Math.sin(t*.35+c.seed)*10:0;
     for(let k=-3;k<n;k++){const sd=k*pitch+off-pitch*2,wob=sway*Math.sin(sd/c.L*Math.PI);let px=c.x1+ca*sd-sa*(wob+drift),py=c.y1+sa*sd+ca*(wob+drift),a=c.a,face=((k%2)+2)%2==0,la=al;
       if(c.split){const gap=c.sz*1.7;if(be>0&&Math.abs(sd-c.mid)<gap)continue;const side=sd<c.mid?-1:1;if(be>0){const e=be,rc=1-Math.pow(1-Math.min(1,e/.9),3),out=rc*K.W*.38+Math.max(0,e-.7)*K.W*.2,gy=Math.max(0,e-.3);px+=side*ca*out;py+=side*sa*out+gy*gy*360;a+=side*rc*.3;la=Math.max(0,1-Math.max(0,e-.95)*1.6)}else{px+=jit;py+=jit*.4*side}}
-      if(px<-80||py<-80||px>K.W+80||py>K.H+80||la<=0)continue;chainLink(K,px,py,a,c.sz,face,la,blur,0,c.seed*1000+Math.round((sd-slide)/pitch));const h=0;
+      if(px<-80||py<-80||px>K.W+80||py>K.H+80||la<=0)continue;let h=heatAt(c,sd-slide,t)*(c.dep?.75:1)*(be>0?Math.max(.4,1-be*.4):1);if(c.split&&be>0&&be<.6&&Math.abs(Math.abs(sd-c.mid)-c.sz*1.7)<pitch*1.1)h=Math.max(h,1-be/.6);chainLink(K,px,py,a,c.sz,face,la,blur,h,c.seed*1000+Math.round((sd-slide)/pitch));
       if(!c.dep&&be==0&&h>.7&&Math.random()<.006*dt*h)spark(K,px,py,false);if(!c.dep&&be==0&&K.grindAt&&!K.ground&&Math.abs(px-K.grindAt[0])+Math.abs(py-K.grindAt[1])<c.sz*2){K.ground=1;for(let q=0;q<28;q++)spark(K,px+(Math.random()-.5)*c.sz,py+(Math.random()-.5)*c.sz,false)}}}
   if(be==0&&now>K.nextGrind){const fc=K.C.filter(c=>c.split),c=fc[Math.random()*fc.length|0],side=Math.random()<.5?-1:1,d=c.mid+side*(c.sz*4+Math.random()*c.L*.25);K.grindAt=[c.x1+Math.cos(c.a)*d,c.y1+Math.sin(c.a)*d];K.ground=1;for(let q=0;q<30;q++)spark(K,K.grindAt[0]+(Math.random()-.5)*c.sz,K.grindAt[1]+(Math.random()-.5)*c.sz*.6,false);K.nextGrind=now+1400+Math.random()*1800}
   if(K.flash&&be>0&&be<.4){x.globalCompositeOperation='lighter';const fa=1-be/.4;for(const[fx2,fy2]of K.flash){const R=K.C[0].sz*1.6,g=x.createRadialGradient(fx2,fy2,0,fx2,fy2,R);g.addColorStop(0,'rgba(255,245,225,'+fa*.55+')');g.addColorStop(.3,'rgba(255,200,140,'+fa*.2+')');g.addColorStop(1,'rgba(255,160,90,0)');x.fillStyle=g;x.fillRect(fx2-R,fy2-R,R*2,R*2)}x.globalCompositeOperation='source-over'}
