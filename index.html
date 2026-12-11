@@ -271,6 +271,31 @@ html.night .page{background:#d6c197 var(--parch,none) center/cover;background-bl
 .cvorn .mt,.cvorn .mb{width:60px;height:30px;left:50%;margin-left:-30px}.cvorn .mt{top:2px}.cvorn .mb{bottom:2px}.cvorn .ml,.cvorn .mr{width:26px;height:52px;top:50%;margin-top:-26px}.cvorn .ml{left:0}.cvorn .mr{right:0}
 .cvtitle{background:linear-gradient(180deg,#f6dc9c,#c89548 55%,#8a5a22);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7)) drop-shadow(0 0 6px rgba(230,170,80,.25))}
 .cvin{top:34px!important}
+
+/* old, dusty journal (Journal tab only) */
+body.jold{background:#d9c49b var(--parch,none) center/cover fixed;background-blend-mode:multiply}
+html.night body.jold{background:#2a1f15 var(--parch,none) center/cover fixed;background-blend-mode:multiply}
+body.jold::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(70,40,15,.35) 100%)}
+body.jold::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:var(--dust,none) center/600px repeat;opacity:.38;mix-blend-mode:multiply}
+html.night body.jold::after{mix-blend-mode:screen;opacity:.25;filter:invert(1)}
+body.jold #fireGlow{opacity:.35}
+#v-journal{--card:transparent;--ink:#3a2814;--ink2:#5e4426;--mute:#8a6a42;--line:rgba(125,85,35,.35);--seal:#8e2a1c;position:relative;z-index:1}
+html.night #v-journal{--ink:#e6d3ad;--ink2:#c9b088;--mute:#a68a5e;--line:rgba(200,160,100,.25);--seal:#c45a3a}
+#v-journal h1{font:italic 400 34px Georgia,"Times New Roman",serif;color:var(--ink);letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,240,210,.35)}
+#v-journal .card{position:relative;background:#e8d5ad var(--parch,none) center/cover;border:1px solid rgba(120,80,30,.45);border-radius:5px;box-shadow:inset 0 0 22px rgba(110,65,20,.38),inset 0 0 0 4px rgba(233,214,174,.0),inset 0 0 0 5px rgba(140,95,40,.28),0 6px 14px rgba(60,35,10,.22);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.night #v-journal .card{background:#3a2a1a var(--parch,none) center/cover;background-blend-mode:multiply;border-color:rgba(200,150,80,.3);box-shadow:inset 0 0 26px rgba(0,0,0,.55),inset 0 0 0 5px rgba(200,150,80,.16),0 6px 14px rgba(0,0,0,.4)}
+#v-journal .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:var(--dust,none) center/420px repeat;opacity:.45;mix-blend-mode:multiply}
+html.night #v-journal .card::after{opacity:0}
+#v-journal .lbl{font-family:Georgia,serif;letter-spacing:.14em;color:var(--mute)}
+#v-journal h2,#v-journal .hero,#v-journal .big{font-family:Georgia,"Times New Roman",serif}
+#v-journal .seg{border-color:rgba(120,80,30,.45);background:rgba(120,80,30,.06)}
+#v-journal .seg button.on,#v-journal .seg button[aria-pressed=true]{background:#5a3a1c;color:#f3e2bd}
+#v-journal .btn{border-color:rgba(110,70,25,.55);color:var(--ink);background:rgba(255,240,210,.25)}
+#v-journal .btn.solid{background:#5a3a1c;border-color:#5a3a1c;color:#f3e2bd}
+html.night #v-journal .btn.solid,html.night #v-journal .seg button.on{background:#c9a467;border-color:#c9a467;color:#2a1c0e}
+#v-journal .bookcard{background:#e3cea2 var(--parch,none) center/cover}
+body.jold .tabs{background:#e0c99b var(--parch,none) center/cover;border-top:1px solid rgba(120,80,30,.45);box-shadow:inset 0 10px 18px -12px rgba(90,55,20,.45);-webkit-backdrop-filter:none;backdrop-filter:none}html.night body.jold .tabs{background:#2a1f15 var(--parch,none) center/cover;background-blend-mode:multiply}body.jold .tabs button{color:#7a5a32}body.jold .tabs button.on{color:#3a2814}html.night body.jold .tabs button{color:#a68a5e}html.night body.jold .tabs button.on{color:#e6d3ad}
+#dustMotes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:59;display:none}body.jold #dustMotes{display:block}
 </style>
 </head>
 <body>
@@ -309,6 +334,7 @@ html.night .page{background:#d6c197 var(--parch,none) center/cover;background-bl
   <div class="card"><label class="lbl" for="stIn">Screen time today</label><div class="strow"><input type="number" id="stIn" step="0.5" min="0" max="24" inputmode="decimal" placeholder="Hours"><span id="stMsg"></span></div></div>
 </section>
 
+<canvas id="dustMotes" aria-hidden="true"></canvas>
 <section class="view" id="v-journal">
   <h1>Journal</h1>
   <div class="seg setseg" id="jSeg"><button data-p="week">Week</button><button data-p="cal">Calendar</button><button data-p="focus">Focus</button></div>
@@ -395,7 +421,7 @@ html.night .page{background:#d6c197 var(--parch,none) center/cover;background-bl
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 57 · Antique leather book with gold corners and parchment pages</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 58 · Old, dusty Journal</p>
 </section>
 </main>
 
@@ -1224,7 +1250,13 @@ const ORN=(()=>{const G='<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1
   return{tl:u('0 0 100 100',corner,''),tr:u('0 0 100 100',corner,'translate(100 0) scale(-1 1)'),bl:u('0 0 100 100',corner,'translate(0 100) scale(1 -1)'),br:u('0 0 100 100',corner,'translate(100 100) scale(-1 -1)'),
     mt:u('0 0 60 40',fleur,''),mb:u('0 0 60 40',fleur,'translate(0 40) scale(1 -1)'),ml:u('0 0 40 60',fleur,'translate(0 60) rotate(-90)'),mr:u('0 0 40 60',fleur,'translate(40 0) rotate(90)')}})();
 const ornImgs=ks=>ks.map(k=>'<img class="'+k+'" alt="" src="'+ORN[k]+'">').join('');
-let TEX=null;
+let TEX=null,DM=null;
+function dustStart(){const cv=$('#dustMotes');if(!cv)return;const fit=()=>{const k=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*k;cv.height=innerHeight*k;if(DM)DM.k=k};if(!DM){DM={x:cv.getContext('2d'),p:Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,vx:(Math.random()-.5)*.00012,vy:-(.00004+Math.random()*.00012),ph:Math.random()*9})),raf:0,k:1};addEventListener('resize',fit)}fit();
+  if(DM.raf)return;let last=performance.now();const loop=now=>{if(!document.body.classList.contains('jold')||document.hidden){DM.raf=0;DM.x.clearRect(0,0,cv.width,cv.height);return}const dt=Math.min(50,now-last);last=now;const x=DM.x,W=cv.width,H=cv.height,nt=document.documentElement.classList.contains('night');x.clearRect(0,0,W,H);
+    for(const p of DM.p){p.x+=p.vx*dt+Math.sin(now/2600+p.ph)*.00003*dt;p.y+=p.vy*dt;if(p.y<-.02){p.y=1.02;p.x=Math.random()}if(p.x<-.02)p.x=1.02;if(p.x>1.02)p.x=-.02;const tw=.5+.5*Math.sin(now/900+p.ph),R=p.r*DM.k*2.2;
+      const g=x.createRadialGradient(p.x*W,p.y*H,0,p.x*W,p.y*H,R);g.addColorStop(0,nt?'rgba(255,225,170,'+(.35*tw+.1)+')':'rgba(255,248,225,'+(.55*tw+.15)+')');g.addColorStop(1,'rgba(255,240,210,0)');x.fillStyle=g;x.fillRect(p.x*W-R,p.y*H-R,R*2,R*2)}
+    DM.raf=requestAnimationFrame(loop)};DM.raf=requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.classList.contains('jold'))dustStart()});
 function bookTex(){if(TEX)return TEX;const mk=(W,H,f)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H);f(d.data,W,H);x.putImageData(d,0,0);return c};
   const lea=mk(420,540,(D,W,H)=>{for(let j=0;j<H;j++)for(let i=0;i<W;i++){const o=(j*W+i)*4,big=fbm2(i/90,j/90),peb=vn(i/1.7,j/1.7),cr=fbm2(i/38+7,j/38+3),cr2=fbm2(i/24+1,j/24+9),crease=Math.max(0,1-Math.abs(cr-.5)*80)*.8+Math.max(0,1-Math.abs(cr2-.5)*95)*.5,scuf=Math.max(0,(fbm2(i/30+4,j/30+2)-.6))*2.2,
       ex=Math.min(i,W-i,j,H-j)/W,edge=Math.max(0,1-ex*9);let r=70+38*big-14*peb,g=14+9*big-4*peb,b=16+8*big-4*peb;r+=crease*26;g+=crease*9;b+=crease*6;r+=scuf*55;g+=scuf*30;b+=scuf*14;r-=edge*25;g-=edge*6;b-=edge*6;
@@ -1232,7 +1264,11 @@ function bookTex(){if(TEX)return TEX;const mk=(W,H,f)=>{const c=document.createE
   const par=mk(480,520,(D,W,H)=>{for(let j=0;j<H;j++)for(let i=0;i<W;i++){const o=(j*W+i)*4,big=fbm2(i/110+3,j/110),st=Math.max(0,fbm2(i/42+9,j/42+4)-.58)*3,fib=vn(i/1.2,j/9)*.5+vn(i/9,j/1.2)*.5,sp=vh(i,j)>.9993?1:0,
       ex=Math.min(i/W,1-i/W,j/H,1-j/H),edge=Math.pow(Math.max(0,1-ex*5),2);let r=236+10*big-8*fib,g=220+8*big-9*fib,b=184+6*big-12*fib;r-=st*30;g-=st*48;b-=st*70;r-=edge*34;g-=edge*52;b-=edge*66;if(sp){r-=70;g-=80;b-=80}
       D[o]=r;D[o+1]=g;D[o+2]=b;D[o+3]=255}});
-  TEX={lea,par};try{document.documentElement.style.setProperty('--leather','url('+lea.toDataURL('image/jpeg',.86)+')');document.documentElement.style.setProperty('--parch','url('+par.toDataURL('image/jpeg',.88)+')')}catch(_){}
+  const dust=(()=>{const c=document.createElement('canvas');c.width=c.height=300;const x=c.getContext('2d');let q=77;const rnd=()=>{q=(q*16807)%2147483647;return q/2147483647};
+    for(let i=0;i<900;i++){x.fillStyle='rgba('+(70+rnd()*40|0)+','+(50+rnd()*30|0)+',30,'+(.12+rnd()*.35)+')';const r=rnd()<.9?.4+rnd()*.8:1+rnd()*1.6;x.beginPath();x.arc(rnd()*300,rnd()*300,r,0,6.283);x.fill()}
+    x.lineCap='round';for(let i=0;i<26;i++){x.strokeStyle='rgba(80,55,30,'+(.12+rnd()*.25)+')';x.lineWidth=.4+rnd()*.5;const a=rnd()*300,b=rnd()*300;x.beginPath();x.moveTo(a,b);x.bezierCurveTo(a+rnd()*30-15,b+rnd()*30-15,a+rnd()*40-20,b+rnd()*40-20,a+rnd()*50-25,b+rnd()*50-25);x.stroke()}
+    for(let i=0;i<10;i++){x.strokeStyle='rgba(255,250,235,'+(.25+rnd()*.3)+')';x.lineWidth=.5;const a=rnd()*300,b=rnd()*300,l=20+rnd()*60,an=rnd()*6.28;x.beginPath();x.moveTo(a,b);x.lineTo(a+Math.cos(an)*l,b+Math.sin(an)*l);x.stroke()}return c})();
+  TEX={lea,par,dust};try{document.documentElement.style.setProperty('--dust','url('+dust.toDataURL()+')')}catch(_){}try{document.documentElement.style.setProperty('--leather','url('+lea.toDataURL('image/jpeg',.86)+')');document.documentElement.style.setProperty('--parch','url('+par.toDataURL('image/jpeg',.88)+')')}catch(_){}
   const cv=$('#cvorn');if(cv&&!cv.firstChild)cv.innerHTML=ornImgs(['tl','tr','bl','br','mt','mb','ml','mr']);return TEX}
 function rustTex(N,cov,seed,f0){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),d=x.createImageData(N,N);let q=seed*9301+7;const rnd=()=>{q=(q*16807)%2147483647;return q/2147483647};
   const P=8,G=[];for(let i=0;i<P*P*4;i++)G.push(rnd());const pn=(u,v,p)=>{const i=Math.floor(u),j=Math.floor(v);let f=u-i,g=v-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const h=(a,b)=>G[((((a%p)+p)%p)+(((b%p)+p)%p)*p)%G.length];const A=h(i,j),B=h(i+1,j),C=h(i,j+1),D=h(i+1,j+1);return A+(B-A)*f+(C-A)*g+(A-B-C+D)*f*g};
@@ -1435,7 +1471,7 @@ let setP='habits';try{setP=localStorage.getItem('goalTracker.setPane')||'habits'
 function setPane(p){setP=p;try{localStorage.setItem('goalTracker.setPane',p)}catch(_){}document.querySelectorAll('#v-set [data-pane]').forEach(x=>x.hidden=x.dataset.pane!=p);document.querySelectorAll('#setSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p==p))}
 $('#setSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;setPane(b.dataset.p);window.scrollTo(0,0)});
 const R={today:()=>renderToday(),journal:()=>{renderJournal();fireRun()},set:()=>{renderSet();setPane(setP);fireRun()}};
-function show(v){if(v!='journal'&&typeof lkRelock=='function')lkRelock();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));R[v]();window.scrollTo(0,0)}
+function show(v){if(v!='journal'&&typeof lkRelock=='function')lkRelock();if(v=='journal')bookTex();document.body.classList.toggle('jold',v=='journal');if(v=='journal')dustStart();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));R[v]();window.scrollTo(0,0)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 applyTheme();renderToday();setTimeout(()=>{pushRefresh();remindSoon()},1500);if(S.focus)showFocus();fireRun();if(SY.token)setTimeout(syncNow,800);setInterval(tick,1000);tick();
 })();
