@@ -295,6 +295,8 @@ html.night .page{background:#d6c197 var(--parch,none) center/cover;background-bl
 .bookin::before{left:12px!important;right:6px!important;bottom:3px!important;height:7px!important;border-radius:0 0 5px 3px!important;opacity:1!important;filter:none!important;background:linear-gradient(180deg,rgba(60,30,8,.35),transparent 40%,rgba(40,20,5,.4)),repeating-linear-gradient(90deg,#d9c193 0 1px,#b89a68 1px 2px,#e2cda2 2px 4px,#a8875a 4px 5px)!important}
 .bookin::after{top:10px!important;bottom:9px!important;right:2px!important;width:6px!important;border-radius:0 4px 4px 0!important;filter:none!important;background:linear-gradient(90deg,rgba(60,30,8,.35),transparent 40%,rgba(40,20,5,.45)),repeating-linear-gradient(0deg,#d9c193 0 1px,#b89a68 1px 2px,#e2cda2 2px 4px,#a8875a 4px 5px)!important}
 html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;background-blend-mode:multiply!important}
+.pgdate{position:relative;display:inline-flex;align-items:baseline;gap:6px;cursor:pointer}.pgpen{width:14px;height:14px;flex:none;fill:none;stroke:#8a6a40;stroke-width:1.8;stroke-linejoin:round;opacity:.75;transform:translateY(1px)}
+.pgdin{position:absolute;inset:0;width:100%;height:100%;opacity:0;-webkit-appearance:none;appearance:none;border:0;padding:0;margin:0;font-size:16px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -417,7 +419,7 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 66 · Journal opens to one page</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 67 · Pick the date on a journal page</p>
 </section>
 </main>
 
@@ -1144,7 +1146,7 @@ function mergeS(L,R,B){L=JSON.parse(J(L));const res=JSON.parse(J(R));const first
   if(first){const map={};for(const h of L.habits||[]){const m=(R.habits||[]).find(x=>x.name.trim().toLowerCase()==h.name.trim().toLowerCase());if(m&&m.id!=h.id)map[h.id]=m.id}
     const re=id=>map[id]||id;if(Object.keys(map).length){L.habits=(L.habits||[]).filter(h=>!map[h.id]);for(const k of['log','part'])for(const d in L[k]||{})L[k][d]=[...new Set(L[k][d].map(re))];for(const x of L.sessions||[])x.id=re(x.id);for(const x of L.routines||[])x.ids=x.ids.map(re);for(const g of L.goals||[])if(g.ids)g.ids=g.ids.map(re);if(L.qf)L.qf.id=re(L.qf.id)}}
   for(const k of['log','part']){res[k]=res[k]||{};const l=L[k]||{},b=B[k]||{};for(const d of new Set([...Object.keys(l),...Object.keys(b)])){const ls=new Set(l[d]||[]),bs=new Set(b[d]||[]),rs=new Set(res[k][d]||[]);for(const x of ls)if(!bs.has(x))rs.add(x);for(const x of bs)if(!ls.has(x))rs.delete(x);if(rs.size)res[k][d]=[...rs];else delete res[k][d]}}
-  for(const k of['notes','screen','energy','reflect','rest','seenRev','book']){res[k]=res[k]||{};const l=L[k]||{},b=B[k]||{};for(const key of new Set([...Object.keys(l),...Object.keys(b)]))if(J(l[key])!==J(b[key])){if(l[key]===undefined)delete res[k][key];else res[k][key]=l[key]}}
+  for(const k of['notes','screen','energy','reflect','rest','seenRev','book','bookDate']){res[k]=res[k]||{};const l=L[k]||{},b=B[k]||{};for(const key of new Set([...Object.keys(l),...Object.keys(b)]))if(J(l[key])!==J(b[key])){if(l[key]===undefined)delete res[k][key];else res[k][key]=l[key]}}
   for(const k of['habits','routines','goals','events','todos']){res[k]=res[k]||[];const l=L[k]||[],b=B[k]||[],bm={},lm={};for(const x of b)bm[x.id]=x;for(const x of l)lm[x.id]=x;
     for(const x of l)if(J(x)!==J(bm[x.id])){const i=res[k].findIndex(y=>y.id==x.id);if(i>=0)res[k][i]=x;else res[k].push(x)}
     for(const x of b)if(!lm[x.id])res[k]=res[k].filter(y=>y.id!=x.id);
@@ -1397,9 +1399,10 @@ async function phFlush(){const p=bkPend();if(!p.length)return;const left=[];for(
 function bookWeeks(){const cur=monOf(TODAY),set=new Set([cur]);for(const k in S.reflect||{})if((S.reflect[k]||'').trim()&&k<=cur)set.add(k);for(const k in S.book||{})if((S.book[k]||[]).length&&k<=cur)set.add(k);return[...set].sort()}
 const SLOTS=[[3,4,-4],[52,1,3],[6,47,2.5],[51,46,-3],[27,22,1.5],[29,63,-2]];
 function hashN(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+function pgDateLabel(wk,lab){const v=(S.bookDate||{})[wk];if(!v)return'Week of '+lab;const d=parse(v);return WD[d.getDay()]+', '+MON[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.getFullYear()}
 function pageHTML(wk,i,n){const d=parse(wk),e=parse(addDays(wk,6)),lab=MON[d.getMonth()].slice(0,3)+' '+d.getDate()+' – '+(e.getMonth()!=d.getMonth()?MON[e.getMonth()].slice(0,3)+' ':'')+e.getDate()+', '+e.getFullYear();
   const txt=(S.reflect||{})[wk]||'',ph=(S.book||{})[wk]||[],pend=new Set(bkPend());
-  return'<div class="pgorn l" aria-hidden="true">'+ornImgs(['tl','tr','bl','br','ml','mr'])+'</div><div class="pgorn r" aria-hidden="true">'+ornImgs(['tl','tr','bl','br','ml','mr'])+'</div><div class="pghead"><span class="pgwk">Week of '+lab+'</span><span class="pgno">page '+(i+1)+' of '+n+'</span></div><div class="pgbody"><div class="pgl"><div class="rprompt">What went well this week? What would make next week lighter?</div>'+
+  return'<div class="pgorn l" aria-hidden="true">'+ornImgs(['tl','tr','bl','br','ml','mr'])+'</div><div class="pgorn r" aria-hidden="true">'+ornImgs(['tl','tr','bl','br','ml','mr'])+'</div><div class="pghead"><label class="pgwk pgdate" title="Change the date">'+pgDateLabel(wk,lab)+'<svg class="pgpen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><input type="date" class="pgdin" data-wk="'+wk+'" value="'+((S.bookDate||{})[wk]||wk)+'" aria-label="Date for this page"></label><span class="pgno">page '+(i+1)+' of '+n+'</span></div><div class="pgbody"><div class="pgl"><div class="rprompt">What went well this week? What would make next week lighter?</div>'+
     '<div class="rtext lined'+(txt.trim()?'':' empty')+'" data-wk="'+wk+'">'+(txt.trim()?esc(txt):'Tap here to write your reflection…')+'</div></div>'+
     '<div class="pgr"><div class="collage">'+(ph.length?ph.slice(0,6).map((p,k)=>{const sl=SLOTS[k],r=sl[2]+((hashN(p.id)%5)-2)*.6;return'<figure class="pol'+(pend.has(p.id)?' up':'')+'" data-ph="'+esc(p.id)+'" style="--r:'+r.toFixed(1)+'deg;left:'+sl[0]+'%;top:'+sl[1]+'%"><img data-id="'+esc(p.id)+'" alt=""><i class="tape"></i></figure>'}).join(''):'<div class="cempty">Tap “Add photos” to stick pictures from this week here.</div>')+'</div></div></div>'}
 async function fillImgs(root){for(const im of root.querySelectorAll('img[data-id]')){const u=await phSrc(im.dataset.id);if(u&&im.isConnected)im.src=u}}
@@ -1411,7 +1414,8 @@ async function bkTurn(dir){if(bkBusy||bkLocked())return;const W=bookWeeks(),ni=b
   if(dir>0){B.classList.remove('over');burnEl(A,r.left+10,r.top+r.height/2,fin)}else{B.classList.add('over');A.classList.add('blank');burnEl(B,r.right-10,r.top+r.height/2,()=>{A.classList.remove('blank');fin()},{rev:true})}}
 $('#bkNext').onclick=()=>bkTurn(1);$('#bkPrev').onclick=()=>bkTurn(-1);
 (()=>{let sx=0,sy=0;$('#book').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});$('#book').addEventListener('touchend',e=>{if(bkEdit)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)bkTurn(dx<0?1:-1)},{passive:true})})();
-$('#book').addEventListener('click',e=>{if(bkBusy)return;const t=e.target.closest('.rtext');if(t){const wk=t.dataset.wk;bkEdit=true;const ta=document.createElement('textarea');ta.className='rtextarea lined';ta.maxLength=2000;ta.value=(S.reflect||{})[wk]||'';ta.placeholder='A few honest lines';ta.rows=Math.max(5,ta.value.split('\n').length+1);t.replaceWith(ta);ta.focus();
+$('#book').addEventListener('change',e=>{const t=e.target.closest('.pgdin');if(!t)return;S.bookDate=S.bookDate||{};if(t.value)S.bookDate[t.dataset.wk]=t.value;else delete S.bookDate[t.dataset.wk];save();renderBook()});
+$('#book').addEventListener('click',e=>{if(bkBusy)return;if(e.target.closest('.pgdate'))return;const t=e.target.closest('.rtext');if(t){const wk=t.dataset.wk;bkEdit=true;const ta=document.createElement('textarea');ta.className='rtextarea lined';ta.maxLength=2000;ta.value=(S.reflect||{})[wk]||'';ta.placeholder='A few honest lines';ta.rows=Math.max(5,ta.value.split('\n').length+1);t.replaceWith(ta);ta.focus();
     ta.addEventListener('input',()=>{ta.rows=Math.max(5,ta.value.split('\n').length+1);if(ta.value.trim())S.reflect[wk]=ta.value;else delete S.reflect[wk];saveRaw()});ta.addEventListener('blur',()=>{bkEdit=false;save();renderBook()});return}
   const f=e.target.closest('.pol');if(f){const id=f.dataset.ph;phSrc(id).then(u=>{if(u){$('#phvImg').src=u;$('#phv').dataset.id=id;$('#phv').classList.add('on')}})}});
 $('#phvX').onclick=()=>$('#phv').classList.remove('on');
