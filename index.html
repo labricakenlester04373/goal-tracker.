@@ -307,12 +307,10 @@ html.night .page{background:#d6c197 var(--parch,none) center/cover;background-bl
   <div class="card" id="upToday" hidden><div class="lbl">Coming up</div><div id="upTodayL"></div></div>
   <div class="card" id="routCard" hidden><div class="lbl">Routines</div><div id="routList"></div></div>
   <div class="card"><div class="lbl">Today</div><p class="small muted" id="restBanner" style="margin:8px 0 0" hidden></p><ul class="list" id="list"></ul><details class="later" id="laterBox" hidden><summary id="laterSum"></summary><ul class="list" id="later"></ul></details></div>
-  <div class="card" id="todoCard"><div class="jhead"><div class="lbl">To do</div><div class="seg wseg" id="tdSeg" style="width:150px"><button data-w="today">Today</button><button data-w="tom">Tomorrow</button></div></div>
+  <div class="card" id="todoCard"><div class="lbl">To do</div>
     <ul class="list" id="tdList"></ul><p class="small muted" id="tdEmpty" style="margin:10px 0 0" hidden></p>
     <form class="tdadd" id="tdForm" autocomplete="off"><input id="tdIn" maxlength="140" placeholder="Add a to-do" enterkeyhint="done"><button class="btn solid sm" type="submit">Add</button></form>
-    <div class="tdopt" id="tdOpt" hidden><label>Day<input type="date" id="tdDate"></label><label>Time (optional)<input type="time" id="tdTime"></label></div>
-    <div class="small muted tdfoot"><button type="button" class="linkb" id="tdMore">Pick a day or time</button><span id="tdNext"></span></div>
-    <details class="later" id="tdDoneBox" hidden><summary id="tdDoneSum"></summary><ul class="list" id="tdDone"></ul></details></div>
+            <details class="later" id="tdDoneBox" hidden><summary id="tdDoneSum"></summary><ul class="list" id="tdDone"></ul></details></div>
   <div class="card"><div class="lbl">This week</div><div class="week" id="week"></div><p class="wtxt" id="wtxt"></p><div class="btns" id="restBtns" style="justify-content:center"></div></div>
   <div class="card" id="goalCard" hidden><div class="lbl">Big goals</div><div id="goalList"></div></div>
   <div class="card"><div class="lbl">Energy today</div><div class="energy" id="energy"></div></div>
@@ -406,7 +404,7 @@ html.night .page{background:#d6c197 var(--parch,none) center/cover;background-bl
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 64 · Chain ends hook round and tuck under the journal</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 65 · To-do is a simple list</p>
 </section>
 </main>
 
@@ -728,7 +726,7 @@ function renderJournal(){jPane(jP);const y=calM.getFullYear(),m=calM.getMonth();
   for(let i=0;i<days;i++){const d=addDays(first,i),fu=d>TODAY,f=fu?0:frac(d),a=(f*.85).toFixed(2);if(!fu){past++;if(showed(d))any++;if(allDone(d))full++}h+='<button data-d="'+d+'" class="'+(fu?'fu ':'')+(f>.55?'dark ':'')+(isRest(d)?'rest ':'')+(d==sel?'sel':'')+'" aria-label="'+d+(isRest(d)?', rest day':'')+'"><i style="opacity:'+a+'"></i><b>'+(i+1)+'</b>'+(evOn(d).length?'<span class="evd"></span>':evSoon(d).length?'<span class="evd soon"></span>':(S.todos||[]).some(t=>t.date==d&&!t.done)?'<span class="evd td"></span>':'')+'</button>'}
   $('#cal').innerHTML=h;$('#calN').style.visibility=y*12+m>=new Date().getFullYear()*12+new Date().getMonth()?'hidden':'visible';
   $('#calSum').textContent=past?any+' of '+past+' days lit · '+full+(full==1?' day':' days')+' all done':'';
-  const sd=parse(sel);$('#dayBox').innerHTML='<div class="lbl">'+WD[sd.getDay()]+', '+MON[sd.getMonth()]+' '+sd.getDate()+(S.energy[sel]?' · energy '+S.energy[sel]+' of 5':'')+'</div>'+evDay(sel)+tdDay(sel)+(sel>TODAY?'':'<ul class="list">'+S.habits.map(x=>{const dn=isDone(sel,x.id);return'<li class="row'+(dn?' done':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span>'+(isPart(sel,x.id)?'<span class="small muted"> · small version</span>':'')+'</div></li>'}).join('')+'</ul>')+(S.notes[sel]?'<div class="past"><b>Note</b>'+esc(S.notes[sel])+'</div>':'')+(S.screen[sel]!=null?'<p class="small muted" style="margin:4px 0 0">Screen time: '+S.screen[sel]+' h</p>':'');
+  const sd=parse(sel);$('#dayBox').innerHTML='<div class="lbl">'+WD[sd.getDay()]+', '+MON[sd.getMonth()]+' '+sd.getDate()+(S.energy[sel]?' · energy '+S.energy[sel]+' of 5':'')+'</div>'+evDay(sel)+(sel>TODAY?'':'<ul class="list">'+S.habits.map(x=>{const dn=isDone(sel,x.id);return'<li class="row'+(dn?' done':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span>'+(isPart(sel,x.id)?'<span class="small muted"> · small version</span>':'')+'</div></li>'}).join('')+'</ul>')+(S.notes[sel]?'<div class="past"><b>Note</b>'+esc(S.notes[sel])+'</div>':'')+(S.screen[sel]!=null?'<p class="small muted" style="margin:4px 0 0">Screen time: '+S.screen[sel]+' h</p>':'');
   $('#h30').innerHTML=S.habits.length?S.habits.map(x=>{let c=0,dd=0,cells='';for(let i=29;i>=0;i--){const d=addDays(TODAY,-i),due=dueOn(x,d),dn=isDone(d,x.id);if(due||dn)dd++;if(dn)c++;cells+='<i class="'+(dn?(isPart(d,x.id)?'p':'d'):due?'':'x')+'"></i>'}dd=Math.max(dd,c,1);return'<div class="hrow"><div class="top">'+esc(x.name)+'<span>'+c+' of '+dd+'</span></div><div class="strip">'+cells+'</div></div>'}).join(''):'<p class="small muted">No habits yet.</p>';
   renderReview();renderFocusStats();renderUp();
   renderBook()}
@@ -1193,27 +1191,22 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 let tdView='today',tdEdit=null;
 const tdNew=(text,date,time)=>({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),text,date,time:time||'',done:false,doneAt:0,at:Date.now()});
 const tdShort=d=>{const n=dDiff(d,TODAY);return n==0?'today':n==1?'tomorrow':n==-1?'yesterday':n<0?'from '+WD[parse(d).getDay()].slice(0,3)+' '+MON[parse(d).getMonth()].slice(0,3)+' '+parse(d).getDate():WD[parse(d).getDay()].slice(0,3)+' '+MON[parse(d).getMonth()].slice(0,3)+' '+parse(d).getDate()};
-function tdFor(view){const tom=addDays(TODAY,1);return(S.todos||[]).filter(t=>!t.done&&(view=='today'?t.date<=TODAY:t.date==tom)).sort((a,b)=>(a.date<TODAY?0:1)-(b.date<TODAY?0:1)||(a.time||'99').localeCompare(b.time||'99')||a.at-b.at)}
-function tdRow(t,ctx){const meta=[t.time?fmtT(t.time):'',t.date<TODAY&&!t.done?'<span class="t over" style="display:inline">'+tdShort(t.date)+'</span>':'',ctx=='done'&&t.doneAt?'done '+new Date(t.doneAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):''].filter(Boolean).join(' · ');
+function tdFor(){return(S.todos||[]).filter(t=>!t.done).sort((a,b)=>a.at-b.at)}
+function tdRow(t,ctx){const meta=[ctx=='done'&&t.doneAt?'done '+new Date(t.doneAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):''].filter(Boolean).join(' · ');
   return'<li class="row todo'+(t.done?' done':'')+'" data-td="'+esc(t.id)+'"><button class="chk" aria-label="'+(t.done?'Undo ':'Done: ')+esc(t.text)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx">'+(tdEdit==t.id?'<input class="tdedit" value="'+esc(t.text)+'" maxlength="140" enterkeyhint="done">':'<span class="n">'+esc(t.text)+'</span>')+(meta?'<span class="t">'+meta+'</span>':'')+'</div><button class="tdx" aria-label="Delete '+esc(t.text)+'">✕</button></li>'}
-function renderTodo(){S.todos=S.todos||[];document.querySelectorAll('#tdSeg button').forEach(b=>b.classList.toggle('on',b.dataset.w==tdView));
-  const L=tdFor(tdView);$('#tdList').innerHTML=L.map(t=>tdRow(t)).join('');
-  $('#tdEmpty').hidden=!!L.length;$('#tdEmpty').textContent=tdView=='today'?'Nothing to do yet. Add one thing you want done today.':'Nothing for tomorrow yet. Plan one thing tonight.';
-  $('#tdIn').placeholder=tdView=='today'?'Add a to-do for today':'Add a to-do for tomorrow';
-  const dn=(S.todos||[]).filter(t=>t.done&&(t.doneAt?ymd(new Date(t.doneAt))==TODAY:t.date==TODAY));$('#tdDoneBox').hidden=!dn.length||tdView!='today';$('#tdDoneSum').textContent='Done today ('+dn.length+')';$('#tdDone').innerHTML=dn.map(t=>tdRow(t,'done')).join('');
-  const tom=addDays(TODAY,1),nT=(S.todos||[]).filter(t=>!t.done&&t.date==tom).length,nL=(S.todos||[]).filter(t=>!t.done&&t.date>tom).length;
-  $('#tdNext').textContent=tdView=='today'?[nT?nT+' tomorrow':'',nL?nL+' later':''].filter(Boolean).join(' · '):(nL?nL+' later':'');
+function renderTodo(){S.todos=S.todos||[];
+  const L=tdFor();$('#tdList').innerHTML=L.map(t=>tdRow(t)).join('');
+  $('#tdEmpty').hidden=!!L.length;$('#tdEmpty').textContent='Your list is empty. Add something you want to get done.';
+  $('#tdIn').placeholder='Add a to-do';
+  const dn=(S.todos||[]).filter(t=>t.done&&(t.doneAt?ymd(new Date(t.doneAt))==TODAY:t.date==TODAY));$('#tdDoneBox').hidden=!dn.length;$('#tdDoneSum').textContent='Done today ('+dn.length+')';$('#tdDone').innerHTML=dn.map(t=>tdRow(t,'done')).join('');
   if(tdEdit){const i=document.querySelector('.tdedit');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}
-$('#tdSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;tdView=b.dataset.w;$('#tdDate').value='';renderTodo()});
-$('#tdMore').onclick=()=>{const o=$('#tdOpt');o.hidden=!o.hidden;if(!o.hidden&&!$('#tdDate').value)$('#tdDate').value=tdView=='today'?TODAY:addDays(TODAY,1);$('#tdMore').textContent=o.hidden?'Pick a day or time':'Hide day and time'};
-$('#tdForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#tdIn').value.trim();if(!v)return;let d=(!$('#tdOpt').hidden&&$('#tdDate').value)||(tdView=='today'?TODAY:addDays(TODAY,1));if(d<TODAY)d=TODAY;const tm=$('#tdOpt').hidden?'':$('#tdTime').value;
-  S.todos=S.todos||[];S.todos.push(tdNew(v,d,tm));save();$('#tdIn').value='';$('#tdTime').value='';
-  if(d!=TODAY&&!(tdView=='tom'&&d==addDays(TODAY,1)))toast('Added for '+tdShort(d));renderTodo();try{renderJournal&&$('#v-journal').classList.contains('on')&&renderJournal()}catch(_){}});
+$('#tdForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#tdIn').value.trim();if(!v)return;
+  S.todos=S.todos||[];S.todos.push(tdNew(v,TODAY,''));save();$('#tdIn').value='';renderTodo();try{renderJournal&&$('#v-journal').classList.contains('on')&&renderJournal()}catch(_){}});
 function tdFind(id){return(S.todos||[]).find(t=>t.id==id)}
 function tdClick(e){const r=e.target.closest('.row[data-td]');if(!r)return;const t=tdFind(r.dataset.td);if(!t)return;
   if(e.target.closest('.tdx')){S.todos=S.todos.filter(x=>x.id!=t.id);save();toast('To-do deleted');renderTodo();if($('#v-journal').classList.contains('on'))renderJournal();return}
   if(e.target.closest('.chk')){if(t.done){t.done=false;t.doneAt=0;if(t.date<TODAY)t.date=TODAY;save();renderTodo();if($('#v-journal').classList.contains('on'))renderJournal();return}
-    burnEl(r,e.clientX,e.clientY,()=>{t.done=true;t.doneAt=Date.now();save();renderTodo();if($('#v-journal').classList.contains('on'))renderJournal();const left=tdFor('today').length;if(!left&&tdView=='today')toast('All of today’s to-dos are done');try{if(FIRE)FIRE.flare(.6)}catch(_){}});return}
+    burnEl(r,e.clientX,e.clientY,()=>{t.done=true;t.doneAt=Date.now();save();renderTodo();if($('#v-journal').classList.contains('on'))renderJournal();if(!tdFor().length)toast('Your to-do list is clear');try{if(FIRE)FIRE.flare(.6)}catch(_){}});return}
   if(e.target.closest('.n')&&!t.done){tdEdit=t.id;renderTodo()}}
 function tdEditDone(inp){const r=inp.closest('.row[data-td]'),t=r&&tdFind(r.dataset.td);tdEdit=null;if(t){const v=inp.value.trim();if(v&&v!=t.text){t.text=v;save()}}renderTodo()}
 ['#tdList','#tdDone'].forEach(q=>{$(q).addEventListener('click',tdClick);$(q).addEventListener('keydown',e=>{if(e.target.classList.contains('tdedit')&&e.key=='Enter'){e.preventDefault();e.target.blur()}});$(q).addEventListener('focusout',e=>{if(e.target.classList.contains('tdedit'))tdEditDone(e.target)})});
@@ -1447,7 +1440,7 @@ function remindRows(){const out=[],now=Date.now(),H=60;
       out.push({key:e.id+'|'+d+'|'+k,at:r.when.toISOString(),title,body:occTxt(e,d)+(e.note?' · '+e.note:'')})}}}
   for(let i=0;i<3;i++){const d=addDays(TODAY,i);for(const h of S.habits){if(!h.time||isDone(d,h.id)||!dueOn(h,d))continue;const w=parse(d),[hh,mm]=h.time.split(':').map(Number);w.setHours(hh,mm,0,0);if(w.getTime()<now-60000)continue;
     out.push({key:'h|'+h.id+'|'+d,at:w.toISOString(),title:'🔥 It’s time: '+h.name,body:(h.cue||'Gently, one thing at a time.')+(h.mins?' · '+fmtM(h.mins):'')})}}
-  for(const t of S.todos||[]){if(t.done||!t.time||t.date<TODAY)continue;const w=parse(t.date),[hh,mm]=t.time.split(':').map(Number);w.setHours(hh,mm,0,0);if(w.getTime()<now-60000)continue;out.push({key:'td|'+t.id,at:w.toISOString(),title:'🔥 To do: '+t.text,body:'Tap it off when it’s done.'})}
+  for(const t of[]){if(t.done||!t.time||t.date<TODAY)continue;const w=parse(t.date),[hh,mm]=t.time.split(':').map(Number);w.setHours(hh,mm,0,0);if(w.getTime()<now-60000)continue;out.push({key:'td|'+t.id,at:w.toISOString(),title:'🔥 To do: '+t.text,body:'Tap it off when it’s done.'})}
   return out.sort((a,b)=>a.at.localeCompare(b.at)).slice(0,1500)}
 let remT=0,remLast='';function remindSoon(){clearTimeout(remT);remT=setTimeout(()=>remindNow().catch(()=>{}),3000)}
 async function remindNow(extra){if(!S.space&&!pushOn())return;ensureSpace();const rows=remindRows();let keep=[];try{keep=JSON.parse(localStorage.getItem('goalTracker.pushExtra')||'[]').filter(x=>Date.parse(x.at)>Date.now()-60000)}catch(_){}
