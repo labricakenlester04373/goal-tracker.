@@ -47,24 +47,29 @@ async function gh(path, key) {
 }
 
 async function findGist(key) {
-  if (Keychain.contains(GIST)) return Keychain.get(GIST);
+  // Always pick the most recently updated Goal Tracker sync (there can be older copies).
+  let best = null;
   for (let pg = 1; pg <= 3; pg++) {
     const list = await gh("/gists?per_page=100&page=" + pg, key);
-    const g = list.find(x => x.description === DESC && x.files && x.files[FILE]);
-    if (g) { Keychain.set(GIST, g.id); return g.id; }
+    for (const g of list) {
+      if (g.description === DESC && g.files && g.files[FILE] && (!best || g.updated_at > best.updated_at)) best = g;
+    }
     if (list.length < 100) break;
   }
-  throw new Error("nogist");
+  if (!best) throw new Error("nogist");
+  return best.id;
 }
 
 async function loadState(key) {
   const id = await findGist(key);
   const g = await gh("/gists/" + id, key);
   const f = g.files && g.files[FILE];
-  if (!f) { Keychain.remove(GIST); throw new Error("nogist"); }
+  if (!f) throw new Error("nogist");
   let text = f.content;
   if (f.truncated) text = await new Request(f.raw_url + "?t=" + Date.now()).loadString();
-  return JSON.parse(text);
+  const S = JSON.parse(text);
+  S.__info = { id: id.slice(0, 6), updated: g.updated_at };
+  return S;
 }
 
 function ymd(d) {
@@ -76,7 +81,7 @@ function summarize(S) {
   const open = all.filter(t => !t.done).sort((a, b) => (a.at || 0) - (b.at || 0));
   const today = ymd(new Date());
   const doneToday = all.filter(t => t.done && t.doneAt && ymd(new Date(t.doneAt)) === today).length;
-  return { open: open.map(t => t.text), doneToday, at: Date.now() };
+  return { open: open.map(t => t.text), doneToday, at: Date.now(), info: S.__info, total: all.length };
 }
 
 async function getData() {
@@ -180,6 +185,7 @@ const widget = buildWidget(data);
 if (config.runsInWidget) {
   Script.setWidget(widget);
 } else {
+  if (data.info) console.log("Sync " + data.info.id + "… updated " + data.info.updated + " · " + data.open.length + " open of " + data.total + " to-dos");
   await widget.presentLarge();
 }
 Script.complete();
