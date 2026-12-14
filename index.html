@@ -304,6 +304,7 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
 .bookin::before{height:3px!important;bottom:3px!important;background:linear-gradient(180deg,rgba(120,80,40,.5),rgba(215,190,145,.9) 50%,rgba(110,70,35,.6))!important}
 .page{height:500px!important}.rtext,.rtextarea{height:160px!important;max-height:160px!important}.collage{height:160px!important}
 @media(min-width:700px){.page{height:640px!important}.rtext,.rtextarea{height:224px!important;max-height:224px!important}.collage{height:224px!important}.book,.booknav{max-width:560px}}
+.secret{-webkit-text-security:disc;text-security:disc;font-family:inherit}
 </style>
 </head>
 <body>
@@ -369,7 +370,7 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
 <ellipse class="kglow lheat" cx="40" cy="79" rx="12" ry="11" fill="url(#plKeyGlow)" opacity=".6"/><circle cx="40" cy="74" r="5.4" fill="#050404" stroke="#7a3a16" stroke-width="1.4"/><path d="M37.6 76.5h4.8l1.8 11.5h-8.4z" fill="#050404"/>
 </svg></div>
         <canvas class="lkfire" id="lkFire" aria-hidden="true"></canvas>
-        <div class="lkbot"><form class="lkform" id="lkForm" autocomplete="off"><input type="password" id="lkIn" placeholder="Password" autocomplete="current-password" enterkeyhint="go"><button class="btn solid sm" type="submit">Unlock</button></form>
+        <div class="lkbot"><form class="lkform" id="lkForm" autocomplete="off"><input type="text" id="lkIn" placeholder="Password" autocomplete="off" enterkeyhint="go" class="secret" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other"><button class="btn solid sm" type="submit">Unlock</button></form>
         <p class="lkerr" id="lkErr" aria-live="polite"></p><button class="linkb lkforgot" id="lkForgot" type="button">Forgot password?</button></div></div>
       <div class="bookin" id="bookin"><div class="page" id="pgA"></div><div class="page" id="pgB" hidden></div><div class="spine" aria-hidden="true"></div></div></div>
       <div class="booknav"><button class="btn sm" id="bkPrev" aria-label="Older page">‹ Older</button><button class="btn solid sm" id="bkAdd">Add photos</button><button class="btn sm" id="bkNext" aria-label="Newer page">Newer ›</button></div>
@@ -418,7 +419,7 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
     <p class="small" id="syncStatus" style="margin:0;color:var(--ink2)"></p>
     <div id="syncSetup"><ol class="steps"><li>Tap <b>Get a sync key</b>. GitHub opens with the key already set up. Sign in if asked, set <b>Expiration</b> to <b>No expiration</b>, then scroll down and tap <b>Generate token</b>.</li><li>Copy the key (it starts with <b>ghp_</b>), come back here, paste it below and tap <b>Connect</b>.</li><li>Do the same on your other device. Both use the same private sync file in your GitHub account.</li></ol>
       <div class="btns"><a class="btn" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Goal%20Tracker%20sync" target="_blank" rel="noopener">Get a sync key</a></div>
-      <div class="strow" style="margin-top:10px"><input id="syncTok" type="password" placeholder="ghp_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sync key" style="max-width:none"><button class="btn solid" id="syncGo" style="flex:none">Connect</button></div>
+      <div class="strow" style="margin-top:10px"><input id="syncTok" type="text" placeholder="ghp_…" autocomplete="off" class="secret" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-form-type="other" aria-label="Sync key" style="max-width:none"><button class="btn solid" id="syncGo" style="flex:none">Connect</button></div>
       <p class="small" id="syncErr" style="color:var(--seal);margin:6px 0 0" hidden></p></div>
     <div class="btns" id="syncOn" hidden><button class="btn" id="syncNowBtn">Sync now</button><button class="btn quiet" id="syncOff">Disconnect</button></div></div>
   <div class="card" data-pane="app"><h2>Alarms and backup</h2>
@@ -426,7 +427,7 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 68 · Shorter journal, cleaner page edges</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 69 · No iPhone password pop-up on the journal lock</p>
 </section>
 </main>
 
@@ -483,8 +484,8 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
   <input id="subUrl" readonly style="font-size:12px;margin-top:4px"><div class="btns"><button class="btn solid" id="subCopy">Copy link</button><button class="btn" id="subDone">I’ve subscribed</button><button class="btn quiet" id="subClose2">Close</button></div>
   <p class="small muted" style="margin:8px 0 0">New activities show up in Calendar within about 15 minutes. The link is private, but anyone who has it can see your activities, so don’t share it.</p></div></div></div>
 <div class="dlg" id="lkSet"><div class="card evcard"><h2 id="lkSetT" style="margin:0 0 10px">Lock your journal</h2>
-  <div id="lkNew"><p class="small muted" style="margin:0 0 8px">Choose a password. You’ll type it to open your journal on both devices.</p><input type="password" id="lkP1" placeholder="New password" autocomplete="new-password"><input type="password" id="lkP2" placeholder="Type it again" autocomplete="new-password" style="margin-top:8px"></div>
-  <div id="lkFg" hidden><p class="small muted" style="margin:0 0 8px">To remove the lock, paste a GitHub sync key from your account (it starts with ghp_). You can make a new one at github.com → Settings → Developer settings → Tokens, with only “gist” ticked. Your writing and photos stay.</p><input type="password" id="lkKey" placeholder="ghp_…" autocomplete="off"></div>
+  <div id="lkNew"><p class="small muted" style="margin:0 0 8px">Choose a password. You’ll type it to open your journal on both devices.</p><input type="text" id="lkP1" placeholder="New password" autocomplete="off" class="secret" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other"><input type="text" id="lkP2" placeholder="Type it again" autocomplete="off" style="margin-top:8px" class="secret" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other"></div>
+  <div id="lkFg" hidden><p class="small muted" style="margin:0 0 8px">To remove the lock, paste a GitHub sync key from your account (it starts with ghp_). You can make a new one at github.com → Settings → Developer settings → Tokens, with only “gist” ticked. Your writing and photos stay.</p><input type="text" id="lkKey" placeholder="ghp_…" autocomplete="off" class="secret" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other"></div>
   <div id="lkHave"><p class="small muted" style="margin:0">Your journal is locked with a password. It locks again when you leave the Journal or the app.</p></div>
   <p class="small" id="lkSetErr" style="color:var(--seal);margin:8px 0 0" hidden></p>
   <div class="btns" id="lkSetBtns"></div></div></div>
