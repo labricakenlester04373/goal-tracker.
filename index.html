@@ -427,13 +427,13 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
       <div class="btns"><a class="btn" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Goal%20Tracker%20sync" target="_blank" rel="noopener">Get a sync key</a></div>
       <div class="strow" style="margin-top:10px"><input id="syncTok" type="text" placeholder="ghp_…" autocomplete="off" class="secret" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-form-type="other" aria-label="Sync key" style="max-width:none"><button class="btn solid" id="syncGo" style="flex:none">Connect</button></div>
       <p class="small" id="syncErr" style="color:var(--seal);margin:6px 0 0" hidden></p></div>
-    <div class="btns" id="syncOn" hidden><button class="btn" id="syncNowBtn">Sync now</button><button class="btn quiet" id="syncOff">Disconnect</button></div></div>
+    <div class="btns" id="syncOn" hidden><button class="btn" id="syncNowBtn">Sync now</button><button class="btn quiet" id="syncOff">Disconnect</button><button class="btn quiet" id="syncCopy">Copy key for widget</button></div></div>
   <div class="card" data-pane="app"><h2>Alarms and backup</h2>
     <p class="small muted" style="margin:0">Alarms here chime only while the app is open. For alarms when your phone is locked, add your habit times to Calendar.</p>
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 70 · To-do history with bring back and undo</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 71 · Copy sync key for the to-do widget</p>
 </section>
 </main>
 
@@ -1500,6 +1500,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)rtStop();el
 $('#syncGo').onclick=()=>{const t=$('#syncTok').value.trim();if(!/^(ghp_|github_pat_|gho_)/.test(t)||t.length<20){const e=$('#syncErr');e.hidden=false;e.textContent='Paste the whole key. It starts with ghp_.';return}$('#syncTok').value='';syncConnect(t)};
 $('#syncTok').addEventListener('input',()=>{$('#syncErr').hidden=true});
 $('#syncNowBtn').onclick=()=>{syncStatus('Syncing…');syncNow()};
+$('#syncCopy').onclick=async()=>{if(!SY.token)return toast('Connect sync first');try{await navigator.clipboard.writeText(SY.token);toast('Sync key copied. Paste it into Scriptable.')}catch(_){prompt('Copy your sync key:',SY.token)}};
 $('#syncOff').onclick=()=>ask('Turn off sync on this device? Your progress stays here, and your other device keeps its copy.',()=>{SY={};saveSY();localStorage.removeItem(SBK);syncStatus()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SY.token)syncNow()});
 setInterval(()=>{if(SY.token&&!document.hidden)syncNow()},45000);setInterval(()=>{if($('#v-set').classList.contains('on'))syncStatus()},15000);
