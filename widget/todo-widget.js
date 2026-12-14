@@ -37,7 +37,7 @@ async function askKey(reset) {
 }
 
 async function gh(path, key) {
-  const r = new Request("https://api.github.com" + path);
+  const r = new Request("https://api.github.com" + path + (path.includes("?") ? "&" : "?") + "t=" + Date.now());
   r.headers = { Authorization: "token " + key, Accept: "application/vnd.github+json" };
   const j = await r.loadJSON();
   const code = r.response && r.response.statusCode;
@@ -63,7 +63,7 @@ async function loadState(key) {
   const f = g.files && g.files[FILE];
   if (!f) { Keychain.remove(GIST); throw new Error("nogist"); }
   let text = f.content;
-  if (f.truncated) text = await new Request(f.raw_url).loadString();
+  if (f.truncated) text = await new Request(f.raw_url + "?t=" + Date.now()).loadString();
   return JSON.parse(text);
 }
 
@@ -110,7 +110,7 @@ function buildWidget(d) {
   const fam = config.widgetFamily || "large";
   const w = new ListWidget();
   w.url = APP_URL;
-  w.refreshAfterDate = new Date(Date.now() + 15 * 60 * 1000);
+  w.refreshAfterDate = new Date(Date.now() + 5 * 60 * 1000);
 
   if (fam.startsWith("accessory")) {
     if (d.error) { addLine(w, "To do · open Scriptable", 12, Color.white()); return w; }
