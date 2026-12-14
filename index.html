@@ -305,6 +305,12 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
 .page{height:500px!important}.rtext,.rtextarea{height:160px!important;max-height:160px!important}.collage{height:160px!important}
 @media(min-width:700px){.page{height:640px!important}.rtext,.rtextarea{height:224px!important;max-height:224px!important}.collage{height:224px!important}.book,.booknav{max-width:560px}}
 .secret{-webkit-text-security:disc;text-security:disc;font-family:inherit}
+.tdhist{margin:8px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(127,127,127,.06);max-height:340px;overflow-y:auto}
+.th-sum{font-size:14px;color:var(--ink2)}.th-sum b{color:var(--ink);font-weight:600}.th-sec{margin:12px 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.th-list{list-style:none;margin:0;padding:0}.th-day{font-size:12px;color:var(--mute);margin:8px 0 2px}.th-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.th-ck{width:18px;text-align:center;color:var(--mute);flex:none}.th-n{flex:1;min-width:0;overflow-wrap:anywhere}.th-t{font-size:12px;color:var(--mute);flex:none}
+.th-b{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;min-height:34px}
+#toast.act{pointer-events:auto;z-index:300;display:flex;align-items:center;gap:14px;padding:7px 8px 7px 18px}.tundo{border:0;border-radius:999px;padding:7px 14px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -330,7 +336,7 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
   <div class="card" id="upToday" hidden><div class="lbl">Coming up</div><div id="upTodayL"></div></div>
   <div class="card" id="routCard" hidden><div class="lbl">Routines</div><div id="routList"></div></div>
   <div class="card"><div class="lbl">Today</div><p class="small muted" id="restBanner" style="margin:8px 0 0" hidden></p><ul class="list" id="list"></ul><details class="later" id="laterBox" hidden><summary id="laterSum"></summary><ul class="list" id="later"></ul></details></div>
-  <div class="card" id="todoCard"><div class="lbl">To do</div>
+  <div class="card" id="todoCard"><div class="jhead"><div class="lbl">To do</div><button type="button" class="btn sm" id="tdHistBtn" aria-expanded="false">History</button></div><div class="tdhist" id="tdHist" hidden></div>
     <ul class="list" id="tdList"></ul><p class="small muted" id="tdEmpty" style="margin:10px 0 0" hidden></p>
     <form class="tdadd" id="tdForm" autocomplete="off"><input id="tdIn" maxlength="140" placeholder="Add a to-do" enterkeyhint="done"><button class="btn solid sm" type="submit">Add</button></form>
             <details class="later" id="tdDoneBox" hidden><summary id="tdDoneSum"></summary><ul class="list" id="tdDone"></ul></details></div>
@@ -427,7 +433,7 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 69 · No iPhone password pop-up on the journal lock</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 70 · To-do history with bring back and undo</p>
 </section>
 </main>
 
@@ -629,7 +635,7 @@ const DEF=[['wake','04:00',0],['detox','04:15',60],['study','05:30',180],['water
 if(!S.v2){for(const h of S.habits){const m=DEF.find(([k])=>h.name.toLowerCase().includes(k));if(m&&h.time===undefined){h.time=m[1];h.mins=m[2]}}S.v2=1}
 function fixS(){S.habits=S.habits||[];S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.events=S.events||[];S.todos=S.todos||[];S.book=S.book||{};if(!S.reset1210){const D0='2026-12-10';for(const k of['log','part','notes','screen','energy','rest'])if(S[k])delete S[k][D0];S.sessions=(S.sessions||[]).filter(x=>x.d!==D0);S.events=[];S.reset1210=1;try{localStorage.removeItem('goalTracker.pushExtra');localStorage.removeItem('goalTracker.evFired')}catch(_){}window.__gtReset=1}if(!S.evMig){for(const e of S.events){const r=e.rem||[];if(r.includes('4d')&&r.includes('1d')&&!r.includes('3d')&&!r.includes('2d'))e.rem=[...r,'3d','2d']}S.evMig=1}S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.qf=S.qf||{m:25,id:'free'};S.seenRev=S.seenRev||{};if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto'}fixS();if(window.__gtReset){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
 if(S.focus&&!S.focus.pe){const o=S.focus;S.focus={id:o.id,mins:Math.max(1,Math.round((o.end-(o.start||o.end-15e5))/6e4)),phase:'work',work:0,round:1,leaves:0,away:0,t0:o.start||Date.now(),ps:o.start||Date.now(),pe:o.end}}if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto';
-let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('act');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
 const saveRaw=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
 const save=()=>{saveRaw();if(typeof syncSoon=='function')syncSoon();if(typeof remindSoon=='function')remindSoon()};
 saveRaw();
@@ -746,7 +752,7 @@ let calM=parse(TODAY.slice(0,8)+'01'),sel=TODAY;
 function renderJournal(){jPane(jP);const y=calM.getFullYear(),m=calM.getMonth();$('#calT').textContent=MON[m]+' '+y;
   const first=ymd(calM),off=(calM.getDay()+6)%7,days=new Date(y,m+1,0).getDate();let h='MTWTFSS'.split('').map(c=>'<div class="h">'+c+'</div>').join('');let full=0,any=0,past=0;
   for(let i=0;i<off;i++)h+='<div></div>';
-  for(let i=0;i<days;i++){const d=addDays(first,i),fu=d>TODAY,f=fu?0:frac(d),a=(f*.85).toFixed(2);if(!fu){past++;if(showed(d))any++;if(allDone(d))full++}h+='<button data-d="'+d+'" class="'+(fu?'fu ':'')+(f>.55?'dark ':'')+(isRest(d)?'rest ':'')+(d==sel?'sel':'')+'" aria-label="'+d+(isRest(d)?', rest day':'')+'"><i style="opacity:'+a+'"></i><b>'+(i+1)+'</b>'+(evOn(d).length?'<span class="evd"></span>':evSoon(d).length?'<span class="evd soon"></span>':(S.todos||[]).some(t=>t.date==d&&!t.done)?'<span class="evd td"></span>':'')+'</button>'}
+  for(let i=0;i<days;i++){const d=addDays(first,i),fu=d>TODAY,f=fu?0:frac(d),a=(f*.85).toFixed(2);if(!fu){past++;if(showed(d))any++;if(allDone(d))full++}h+='<button data-d="'+d+'" class="'+(fu?'fu ':'')+(f>.55?'dark ':'')+(isRest(d)?'rest ':'')+(d==sel?'sel':'')+'" aria-label="'+d+(isRest(d)?', rest day':'')+'"><i style="opacity:'+a+'"></i><b>'+(i+1)+'</b>'+(evOn(d).length?'<span class="evd"></span>':evSoon(d).length?'<span class="evd soon"></span>':'')+'</button>'}
   $('#cal').innerHTML=h;$('#calN').style.visibility=y*12+m>=new Date().getFullYear()*12+new Date().getMonth()?'hidden':'visible';
   $('#calSum').textContent=past?any+' of '+past+' days lit · '+full+(full==1?' day':' days')+' all done':'';
   const sd=parse(sel);$('#dayBox').innerHTML='<div class="lbl">'+WD[sd.getDay()]+', '+MON[sd.getMonth()]+' '+sd.getDate()+(S.energy[sel]?' · energy '+S.energy[sel]+' of 5':'')+'</div>'+evDay(sel)+(sel>TODAY?'':'<ul class="list">'+S.habits.map(x=>{const dn=isDone(sel,x.id);return'<li class="row'+(dn?' done':'')+'" data-id="'+esc(x.id)+'"><button class="chk" aria-label="'+(dn?'Undo ':'Mark done: ')+esc(x.name)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx"><span class="n">'+esc(x.name)+'</span>'+(isPart(sel,x.id)?'<span class="small muted"> · small version</span>':'')+'</div></li>'}).join('')+'</ul>')+(S.notes[sel]?'<div class="past"><b>Note</b>'+esc(S.notes[sel])+'</div>':'')+(S.screen[sel]!=null?'<p class="small muted" style="margin:4px 0 0">Screen time: '+S.screen[sel]+' h</p>':'');
@@ -1214,22 +1220,32 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 let tdView='today',tdEdit=null;
 const tdNew=(text,date,time)=>({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),text,date,time:time||'',done:false,doneAt:0,at:Date.now()});
 const tdShort=d=>{const n=dDiff(d,TODAY);return n==0?'today':n==1?'tomorrow':n==-1?'yesterday':n<0?'from '+WD[parse(d).getDay()].slice(0,3)+' '+MON[parse(d).getMonth()].slice(0,3)+' '+parse(d).getDate():WD[parse(d).getDay()].slice(0,3)+' '+MON[parse(d).getMonth()].slice(0,3)+' '+parse(d).getDate()};
-function tdFor(){return(S.todos||[]).filter(t=>!t.done).sort((a,b)=>a.at-b.at)}
+function tdFor(){return(S.todos||[]).filter(t=>!t.done&&!t.deleted).sort((a,b)=>a.at-b.at)}
 function tdRow(t,ctx){const meta=[ctx=='done'&&t.doneAt?'done '+new Date(t.doneAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):''].filter(Boolean).join(' · ');
   return'<li class="row todo'+(t.done?' done':'')+'" data-td="'+esc(t.id)+'"><button class="chk" aria-label="'+(t.done?'Undo ':'Done: ')+esc(t.text)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tx">'+(tdEdit==t.id?'<input class="tdedit" value="'+esc(t.text)+'" maxlength="140" enterkeyhint="done">':'<span class="n">'+esc(t.text)+'</span>')+(meta?'<span class="t">'+meta+'</span>':'')+'</div><button class="tdx" aria-label="Delete '+esc(t.text)+'">✕</button></li>'}
 function renderTodo(){S.todos=S.todos||[];
   const L=tdFor();$('#tdList').innerHTML=L.map(t=>tdRow(t)).join('');
   $('#tdEmpty').hidden=!!L.length;$('#tdEmpty').textContent='Your list is empty. Add something you want to get done.';
   $('#tdIn').placeholder='Add a to-do';
-  const dn=(S.todos||[]).filter(t=>t.done&&(t.doneAt?ymd(new Date(t.doneAt))==TODAY:t.date==TODAY));$('#tdDoneBox').hidden=!dn.length;$('#tdDoneSum').textContent='Done today ('+dn.length+')';$('#tdDone').innerHTML=dn.map(t=>tdRow(t,'done')).join('');
+  const dn=(S.todos||[]).filter(t=>t.done&&!t.deleted&&(t.doneAt?ymd(new Date(t.doneAt))==TODAY:t.date==TODAY));$('#tdDoneBox').hidden=true;if(!$('#tdHist').hidden)tdHist();$('#tdDoneSum').textContent='Done today ('+dn.length+')';$('#tdDone').innerHTML=dn.map(t=>tdRow(t,'done')).join('');
   if(tdEdit){const i=document.querySelector('.tdedit');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}
 $('#tdForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#tdIn').value.trim();if(!v)return;
   S.todos=S.todos||[];S.todos.push(tdNew(v,TODAY,''));save();$('#tdIn').value='';renderTodo();try{renderJournal&&$('#v-journal').classList.contains('on')&&renderJournal()}catch(_){}});
+function toastUndo(m,fn){const t=$('#toast');t.innerHTML='';const sp=document.createElement('span');sp.textContent=m.length>34?m.slice(0,33)+'…':m;const b=document.createElement('button');b.className='tundo';b.textContent='Undo';b.onclick=()=>{fn();t.classList.remove('on');try{if($('#v-journal').classList.contains('on'))renderJournal()}catch(_){}};t.append(sp,b);t.classList.add('on','act');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on','act'),5000)}
+function tdHist(){const H=$('#tdHist'),now=Date.now(),cut=now-30*864e5;S.todos=(S.todos||[]).filter(t=>!(t.deleted&&t.deleted<cut));
+  const dn=S.todos.filter(t=>t.done&&!t.deleted&&(t.doneAt||0)>cut).sort((a,b)=>b.doneAt-a.doneAt),del=S.todos.filter(t=>t.deleted).sort((a,b)=>b.deleted-a.deleted),open=tdFor().length;
+  const dayL=ms=>{const d=ymd(new Date(ms));return d==TODAY?'Today':d==addDays(TODAY,-1)?'Yesterday':(x=>WD[x.getDay()].slice(0,3)+', '+MON[x.getMonth()].slice(0,3)+' '+x.getDate())(parse(d))};
+  const tm=ms=>new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});let h='<div class="th-sum"><b>'+dn.filter(t=>ymd(new Date(t.doneAt))==TODAY).length+'</b> done today · <b>'+open+'</b> still to do</div>';
+  if(dn.length){let last='';h+='<div class="th-sec">Done</div><ul class="th-list">';for(const t of dn){const dl=dayL(t.doneAt);if(dl!=last){h+='<li class="th-day">'+dl+'</li>';last=dl}h+='<li class="th-row" data-td="'+esc(t.id)+'"><span class="th-ck">✓</span><span class="th-n">'+esc(t.text)+'</span><span class="th-t">'+tm(t.doneAt)+'</span><button class="th-b" data-a="back">Bring back</button></li>'}h+='</ul>'}
+  if(del.length){h+='<div class="th-sec">Deleted</div><ul class="th-list">';for(const t of del)h+='<li class="th-row" data-td="'+esc(t.id)+'"><span class="th-ck">✕</span><span class="th-n">'+esc(t.text)+'</span><span class="th-t">'+dayL(t.deleted)+'</span><button class="th-b" data-a="undel">Restore</button></li>';h+='</ul>'}
+  if(!dn.length&&!del.length)h+='<p class="small muted" style="margin:6px 0 0">Nothing yet. Things you finish or delete show up here for 30 days.</p>';H.innerHTML=h}
+$('#tdHistBtn').onclick=()=>{const H=$('#tdHist');H.hidden=!H.hidden;$('#tdHistBtn').setAttribute('aria-expanded',!H.hidden);$('#tdHistBtn').classList.toggle('solid',!H.hidden);if(!H.hidden)tdHist()};
+$('#tdHist').addEventListener('click',e=>{const b=e.target.closest('.th-b');if(!b)return;const t=tdFind(b.closest('.th-row').dataset.td);if(!t)return;if(b.dataset.a=='back'){t.done=false;t.doneAt=0;toast('Back on your list')}else{delete t.deleted;toast('Restored')}save();renderTodo();tdHist()});
 function tdFind(id){return(S.todos||[]).find(t=>t.id==id)}
 function tdClick(e){const r=e.target.closest('.row[data-td]');if(!r)return;const t=tdFind(r.dataset.td);if(!t)return;
-  if(e.target.closest('.tdx')){S.todos=S.todos.filter(x=>x.id!=t.id);save();toast('To-do deleted');renderTodo();if($('#v-journal').classList.contains('on'))renderJournal();return}
+  if(e.target.closest('.tdx')){t.deleted=Date.now();save();toastUndo('To-do deleted',()=>{delete t.deleted;save();renderTodo()});renderTodo();if($('#v-journal').classList.contains('on'))renderJournal();return}
   if(e.target.closest('.chk')){if(t.done){t.done=false;t.doneAt=0;if(t.date<TODAY)t.date=TODAY;save();renderTodo();if($('#v-journal').classList.contains('on'))renderJournal();return}
-    burnEl(r,e.clientX,e.clientY,()=>{t.done=true;t.doneAt=Date.now();save();renderTodo();if($('#v-journal').classList.contains('on'))renderJournal();if(!tdFor().length)toast('Your to-do list is clear');try{if(FIRE)FIRE.flare(.6)}catch(_){}});return}
+    burnEl(r,e.clientX,e.clientY,()=>{t.done=true;t.doneAt=Date.now();save();renderTodo();toastUndo('Done: '+t.text,()=>{t.done=false;t.doneAt=0;save();renderTodo()});if($('#v-journal').classList.contains('on'))renderJournal();try{if(FIRE)FIRE.flare(.6)}catch(_){}});return}
   if(e.target.closest('.n')&&!t.done){tdEdit=t.id;renderTodo()}}
 function tdEditDone(inp){const r=inp.closest('.row[data-td]'),t=r&&tdFind(r.dataset.td);tdEdit=null;if(t){const v=inp.value.trim();if(v&&v!=t.text){t.text=v;save()}}renderTodo()}
 ['#tdList','#tdDone'].forEach(q=>{$(q).addEventListener('click',tdClick);$(q).addEventListener('keydown',e=>{if(e.target.classList.contains('tdedit')&&e.key=='Enter'){e.preventDefault();e.target.blur()}});$(q).addEventListener('focusout',e=>{if(e.target.classList.contains('tdedit'))tdEditDone(e.target)})});
