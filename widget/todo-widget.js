@@ -166,7 +166,7 @@ function buildWidget(d) {
   const foot = w.addStack(); foot.centerAlignContent();
   const more = d.open.length - max;
   const left = foot.addText(
-    (more > 0 ? "+" + more + " more · " : "") + (d.doneToday ? d.doneToday + " done today" : d.open.length + " left")
+    !d.open.length ? "Updated" : (more > 0 ? "+" + more + " more · " : "") + (d.doneToday ? d.doneToday + " done today" : d.open.length + " left")
   );
   left.font = Font.systemFont(11); left.textColor = d.stale ? C.warn : C.mute;
   foot.addSpacer();
