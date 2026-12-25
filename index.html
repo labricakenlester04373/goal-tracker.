@@ -311,6 +311,24 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
 .th-ck{width:18px;text-align:center;color:var(--mute);flex:none}.th-n{flex:1;min-width:0;overflow-wrap:anywhere}.th-t{font-size:12px;color:var(--mute);flex:none}
 .th-b{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;min-height:34px}
 #toast.act{pointer-events:auto;z-index:300;display:flex;align-items:center;gap:14px;padding:7px 8px 7px 18px}.tundo{border:0;border-radius:999px;padding:7px 14px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600}
+
+/* money */
+.mbig{font:400 34px Georgia,"Times New Roman",serif;margin-top:4px}.mbig span{font:14px system-ui,-apple-system,sans-serif;color:var(--mute);margin-left:6px}.mbig2{font:400 22px Georgia,serif;margin-top:2px}
+.mbar{position:relative;height:10px;border-radius:99px;background:rgba(127,127,127,.18);margin-top:12px;overflow:visible}.mbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--ink)}.mbar i.warn{background:#c98a3a}.mbar i.over{background:#c0503a}.mbar b{position:absolute;top:-3px;width:2px;height:16px;background:var(--mute);border-radius:2px}.mbar.mgoal i{background:#5f9a6b}
+.mline{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink2);margin-top:8px}.msafe{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.mbad{color:#c0503a;font-style:normal}.mgood{color:#5f9a6b;font-style:normal}
+#mKind{margin:0 0 12px;width:100%!important;max-width:none!important}#mKind button{white-space:nowrap}.mamt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-bottom:10px}.mcur{font:400 26px Georgia,serif;color:var(--mute)}.mamt input{border:0;padding:8px 0;font:400 30px Georgia,serif;min-width:0;flex:1}
+.mcats{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.mcat{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;color:var(--ink2);min-height:38px}.mcat span{font-size:15px}.mcat.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mrow{display:flex;align-items:flex-end;gap:10px}.mday{flex:1;font-size:12px;color:var(--mute)}.mday input{display:block;margin-top:3px;min-height:44px;-webkit-appearance:none;appearance:none;box-sizing:border-box;min-width:0}.mrow .btn{min-height:44px;padding:0 26px}
+.mtot{font:400 20px Georgia,serif}.mlist{list-style:none;margin:8px 0 0;padding:0}.mrowi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.mrowi:first-child{border-top:0}
+.mic{width:30px;height:30px;border-radius:50%;background:rgba(127,127,127,.12);display:grid;place-items:center;font-size:15px;flex:none}.mtx{flex:1;min-width:0;display:flex;flex-direction:column}.mtx .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mtx .t{font-size:12px;color:var(--mute)}
+.mam{font-variant-numeric:tabular-nums;flex:none}.mrowi.in .mam{color:#5f9a6b}.mx{flex:none;color:var(--mute);padding:6px 4px 6px 8px;font-size:13px}#mNoSpend{margin-top:12px}
+.mbars{margin-top:10px}.mbr{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;padding:5px 0;font-size:14px}.mbn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbt{height:8px;border-radius:99px;background:rgba(127,127,127,.15);overflow:hidden}.mbt i{display:block;height:100%;background:var(--ink);border-radius:99px}.mbv{font-variant-numeric:tabular-nums;text-align:right}.mbv em{font-style:normal;color:var(--mute);font-size:12px;margin-left:6px}
+.mtips{margin:12px 0 0;padding:12px 0 0 18px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2);line-height:1.5}.mtips li{margin:4px 0}.mtips b{color:var(--ink);font-weight:600}
+.mnav{width:40px;height:40px;border-radius:50%;font-size:22px;color:var(--ink2)}.mnav:disabled{opacity:.25}.mmon{font:400 20px Georgia,serif}
+details.mday{border-top:1px solid var(--line);font-size:inherit;color:inherit}details.mday:first-child{border-top:0;margin-top:8px}details.mday summary{list-style:none;display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;padding:11px 0;cursor:pointer}details.mday summary::-webkit-details-marker{display:none}
+.mdn{font-size:14px}.mdb{height:6px;border-radius:99px;background:rgba(127,127,127,.12);overflow:hidden}.mdb i{display:block;height:100%;background:var(--ink2);border-radius:99px}.mdt{font-variant-numeric:tabular-nums;text-align:right;font-size:14px}.mdt em{font-style:normal}details.mday .mlist{margin:0 0 8px 6px}
+.mset{display:block;font-size:13px;color:var(--mute);margin-top:12px}.mset input{margin-top:4px}
 </style>
 </head>
 <body>
@@ -345,6 +363,28 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
   <div class="card"><div class="lbl">Energy today</div><div class="energy" id="energy"></div></div>
   <div class="card"><label class="lbl" for="note">One line about today</label><textarea id="note" rows="2" maxlength="280" placeholder="What went well, or how you feel" style="margin-top:8px"></textarea></div>
   <div class="card"><label class="lbl" for="stIn">Screen time today</label><div class="strow"><input type="number" id="stIn" step="0.5" min="0" max="24" inputmode="decimal" placeholder="Hours"><span id="stMsg"></span></div></div>
+</section>
+
+<section class="view" id="v-money">
+  <h1>Money</h1>
+  <div class="card mhero" id="mHero"></div>
+  <div class="card" id="mAddCard">
+    <div class="seg wseg" id="mKind"><button type="button" data-k="out" class="on">Spent</button><button type="button" data-k="in">Got money</button></div>
+    <form id="mForm" autocomplete="off">
+      <div class="mamt"><span class="mcur" id="mCur">₱</span><input id="mAmt" inputmode="decimal" placeholder="0" enterkeyhint="next" aria-label="Amount"></div>
+      <input id="mNote" maxlength="80" placeholder="What was it for? e.g. lunch, jeep, load" enterkeyhint="done">
+      <div class="mcats" id="mCats"></div>
+      <div class="mrow"><label class="mday">Day <input type="date" id="mDate"></label><button class="btn solid" type="submit" id="mAddBtn">Add</button></div>
+    </form>
+  </div>
+  <div class="card" id="mTodayCard"><div class="jhead"><div class="lbl" id="mTodayLbl">Today</div><b class="mtot" id="mTodayTot"></b></div><ul class="mlist" id="mTodayList"></ul><p class="small muted" id="mTodayEmpty" style="margin:8px 0 0"></p><button type="button" class="btn sm" id="mNoSpend" hidden>Mark today as a no-spend day</button></div>
+  <div class="card" id="mInsight"></div>
+  <div class="card" id="mHist"><div class="jhead"><button type="button" class="mnav" id="mPrev" aria-label="Previous month">‹</button><div class="mmon" id="mMonLbl"></div><button type="button" class="mnav" id="mNext" aria-label="Next month">›</button></div><div class="small muted" id="mMonSum" style="text-align:center;margin-top:2px"></div><div id="mDays"></div></div>
+  <div class="card" id="mSetCard"><div class="lbl">Budget &amp; goals</div>
+    <label class="mset">Monthly spending budget<input id="mBudget" inputmode="decimal" placeholder="e.g. 8000"></label>
+    <label class="mset">Save this much each month<input id="mGoal" inputmode="decimal" placeholder="e.g. 2000"></label>
+    <label class="mset">Currency symbol<input id="mCurIn" maxlength="4" placeholder="₱"></label>
+    <p class="small muted" style="margin:8px 0 0">Your money list syncs to your other device like everything else.</p></div>
 </section>
 
 <section class="view" id="v-journal">
@@ -433,12 +473,13 @@ html.night .page{background:#cfbb92 var(--parch,none) center/cover!important;bac
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 72 · Chains always show on the locked journal</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 73 · Money tracker</p>
 </section>
 </main>
 
 <nav class="tabs">
   <button data-v="today" class="on"><svg viewBox="0 0 24 24"><path d="M15.5 4.2A8.5 8.5 0 1 1 12 3.5"/></svg>Today</button>
+  <button data-v="money"><svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M15.5 14.5h2"/></svg>Money</button>
   <button data-v="journal"><svg viewBox="0 0 24 24"><path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v15H7.5A1.5 1.5 0 0 1 6 18.5z"/><path d="M6 17.5A1.5 1.5 0 0 1 7.5 16h11M10 8h5"/></svg>Journal</button>
   <button data-v="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
@@ -633,7 +674,7 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!Array.isArray(S.habits)){S={habits:[],log:{},notes:{}};importInto(S,SEED)}
 const DEF=[['wake','04:00',0],['detox','04:15',60],['study','05:30',180],['water','07:00',0],['quizlet','19:30',30],['sleep','22:30',0]];
 if(!S.v2){for(const h of S.habits){const m=DEF.find(([k])=>h.name.toLowerCase().includes(k));if(m&&h.time===undefined){h.time=m[1];h.mins=m[2]}}S.v2=1}
-function fixS(){S.habits=S.habits||[];S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.events=S.events||[];S.todos=S.todos||[];S.book=S.book||{};if(!S.reset1210){const D0='2026-12-10';for(const k of['log','part','notes','screen','energy','rest'])if(S[k])delete S[k][D0];S.sessions=(S.sessions||[]).filter(x=>x.d!==D0);S.events=[];S.reset1210=1;try{localStorage.removeItem('goalTracker.pushExtra');localStorage.removeItem('goalTracker.evFired')}catch(_){}window.__gtReset=1}if(!S.evMig){for(const e of S.events){const r=e.rem||[];if(r.includes('4d')&&r.includes('1d')&&!r.includes('3d')&&!r.includes('2d'))e.rem=[...r,'3d','2d']}S.evMig=1}S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.qf=S.qf||{m:25,id:'free'};S.seenRev=S.seenRev||{};if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto'}fixS();if(window.__gtReset){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
+function fixS(){S.money=S.money||[];S.noSpend=S.noSpend||{};S.mset=S.mset||{};S.habits=S.habits||[];S.notes=S.notes||{};S.log=S.log||{};S.screen=S.screen||{};S.reflect=S.reflect||{};S.part=S.part||{};S.rest=S.rest||{};S.sessions=S.sessions||[];S.routines=S.routines||[];S.goals=S.goals||[];S.energy=S.energy||{};S.events=S.events||[];S.todos=S.todos||[];S.book=S.book||{};if(!S.reset1210){const D0='2026-12-10';for(const k of['log','part','notes','screen','energy','rest'])if(S[k])delete S[k][D0];S.sessions=(S.sessions||[]).filter(x=>x.d!==D0);S.events=[];S.reset1210=1;try{localStorage.removeItem('goalTracker.pushExtra');localStorage.removeItem('goalTracker.evFired')}catch(_){}window.__gtReset=1}if(!S.evMig){for(const e of S.events){const r=e.rem||[];if(r.includes('4d')&&r.includes('1d')&&!r.includes('3d')&&!r.includes('2d'))e.rem=[...r,'3d','2d']}S.evMig=1}S.pomo=S.pomo||{on:true,work:25,brk:5};if(!S.sound)S.sound='none';S.qf=S.qf||{m:25,id:'free'};S.seenRev=S.seenRev||{};if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto'}fixS();if(window.__gtReset){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
 if(S.focus&&!S.focus.pe){const o=S.focus;S.focus={id:o.id,mins:Math.max(1,Math.round((o.end-(o.start||o.end-15e5))/6e4)),phase:'work',work:0,round:1,leaves:0,away:0,t0:o.start||Date.now(),ps:o.start||Date.now(),pe:o.end}}if(!S.screenGoal)S.screenGoal=3;if(!S.theme)S.theme='auto';
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('act');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
 const saveRaw=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
@@ -1160,13 +1201,13 @@ function mergeS(L,R,B){L=JSON.parse(J(L));const res=JSON.parse(J(R));const first
   if(first){const map={};for(const h of L.habits||[]){const m=(R.habits||[]).find(x=>x.name.trim().toLowerCase()==h.name.trim().toLowerCase());if(m&&m.id!=h.id)map[h.id]=m.id}
     const re=id=>map[id]||id;if(Object.keys(map).length){L.habits=(L.habits||[]).filter(h=>!map[h.id]);for(const k of['log','part'])for(const d in L[k]||{})L[k][d]=[...new Set(L[k][d].map(re))];for(const x of L.sessions||[])x.id=re(x.id);for(const x of L.routines||[])x.ids=x.ids.map(re);for(const g of L.goals||[])if(g.ids)g.ids=g.ids.map(re);if(L.qf)L.qf.id=re(L.qf.id)}}
   for(const k of['log','part']){res[k]=res[k]||{};const l=L[k]||{},b=B[k]||{};for(const d of new Set([...Object.keys(l),...Object.keys(b)])){const ls=new Set(l[d]||[]),bs=new Set(b[d]||[]),rs=new Set(res[k][d]||[]);for(const x of ls)if(!bs.has(x))rs.add(x);for(const x of bs)if(!ls.has(x))rs.delete(x);if(rs.size)res[k][d]=[...rs];else delete res[k][d]}}
-  for(const k of['notes','screen','energy','reflect','rest','seenRev','book','bookDate']){res[k]=res[k]||{};const l=L[k]||{},b=B[k]||{};for(const key of new Set([...Object.keys(l),...Object.keys(b)]))if(J(l[key])!==J(b[key])){if(l[key]===undefined)delete res[k][key];else res[k][key]=l[key]}}
-  for(const k of['habits','routines','goals','events','todos']){res[k]=res[k]||[];const l=L[k]||[],b=B[k]||[],bm={},lm={};for(const x of b)bm[x.id]=x;for(const x of l)lm[x.id]=x;
+  for(const k of['notes','screen','energy','reflect','rest','seenRev','book','bookDate','noSpend']){res[k]=res[k]||{};const l=L[k]||{},b=B[k]||{};for(const key of new Set([...Object.keys(l),...Object.keys(b)]))if(J(l[key])!==J(b[key])){if(l[key]===undefined)delete res[k][key];else res[k][key]=l[key]}}
+  for(const k of['habits','routines','goals','events','todos','money']){res[k]=res[k]||[];const l=L[k]||[],b=B[k]||[],bm={},lm={};for(const x of b)bm[x.id]=x;for(const x of l)lm[x.id]=x;
     for(const x of l)if(J(x)!==J(bm[x.id])){const i=res[k].findIndex(y=>y.id==x.id);if(i>=0)res[k][i]=x;else res[k].push(x)}
     for(const x of b)if(!lm[x.id])res[k]=res[k].filter(y=>y.id!=x.id);
     if(J(l.map(x=>x.id))!==J(b.map(x=>x.id))&&!first){const o=l.map(x=>x.id),ix=id=>{const i=o.indexOf(id);return i<0?1e9:i};res[k].sort((p,q)=>ix(p.id)-ix(q.id))}}
   res.sessions=res.sessions||[];const sk=x=>x.d+'|'+x.id+'|'+x.at+'|'+x.mins,have=new Set(res.sessions.map(sk)),inB=new Set((B.sessions||[]).map(sk));for(const x of L.sessions||[])if(!have.has(sk(x))&&!inB.has(sk(x)))res.sessions.push(x);const inL=new Set((L.sessions||[]).map(sk));res.sessions=res.sessions.filter(x=>!(inB.has(sk(x))&&!inL.has(sk(x))));
-  const SKIP=['log','part','notes','screen','energy','reflect','rest','seenRev','habits','routines','goals','events','todos','sessions','focus','run'];for(const k of Object.keys(L))if(!SKIP.includes(k)&&J(L[k])!==J(B[k]))res[k]=L[k];
+  const SKIP=['log','part','notes','screen','energy','reflect','rest','seenRev','habits','routines','goals','events','todos','money','noSpend','sessions','focus','run'];for(const k of Object.keys(L))if(!SKIP.includes(k)&&J(L[k])!==J(B[k]))res[k]=L[k];
   if((L.backupAt||0)>(res.backupAt||0))res.backupAt=L.backupAt;
   const ids=new Set((res.habits||[]).map(h=>h.id));for(const k of['log','part'])for(const d in res[k]){res[k][d]=res[k][d].filter(x=>ids.has(x));if(!res[k][d].length)delete res[k][d]}
   for(const k of LOCALK)delete res[k];return res}
@@ -1232,6 +1273,80 @@ function renderTodo(){S.todos=S.todos||[];
 $('#tdForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#tdIn').value.trim();if(!v)return;
   S.todos=S.todos||[];S.todos.push(tdNew(v,TODAY,''));save();$('#tdIn').value='';renderTodo();try{renderJournal&&$('#v-journal').classList.contains('on')&&renderJournal()}catch(_){}});
 function toastUndo(m,fn){const t=$('#toast');t.innerHTML='';const sp=document.createElement('span');sp.textContent=m.length>34?m.slice(0,33)+'…':m;const b=document.createElement('button');b.className='tundo';b.textContent='Undo';b.onclick=()=>{fn();t.classList.remove('on');try{if($('#v-journal').classList.contains('on'))renderJournal()}catch(_){}};t.append(sp,b);t.classList.add('on','act');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on','act'),5000)}
+
+/* ===== Money ===== */
+const MCATS=[['food','🍚','Food'],['transport','🚌','Transport'],['bills','💡','Bills'],['school','📚','School'],['shop','🛍️','Shopping'],['health','💊','Health'],['fun','🎮','Fun'],['family','🏠','Family'],['other','•','Other']];
+const MIN=[['salary','💼','Salary'],['allow','👛','Allowance'],['side','🧰','Side job'],['gift','🎁','Gift'],['other','•','Other']];
+let mKind='out',mCat='food',mMon=null,mEdit=null;
+const mCatOf=(k,c)=>(k=='in'?MIN:MCATS).find(x=>x[0]==c)||['other','•','Other'];
+const mNum=v=>{const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(n)?Math.round(n*100)/100:0};
+const fmtP=n=>{const c=(S.mset&&S.mset.cur)||'₱',a=Math.abs(n);return(n<0?'−':'')+c+a.toLocaleString('en-PH',{minimumFractionDigits:a%1?2:0,maximumFractionDigits:2})};
+const mLive=()=>(S.money||[]).filter(x=>!x.deleted);
+const mOut=(d0,d1)=>mLive().filter(x=>x.kind!='in'&&x.date>=d0&&x.date<=d1);
+const mIn=(d0,d1)=>mLive().filter(x=>x.kind=='in'&&x.date>=d0&&x.date<=d1);
+const mSum=L=>Math.round(L.reduce((a,x)=>a+x.amt,0)*100)/100;
+const mMonth=ym=>{const[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate();return[ym+'-01',ym+'-'+pad(last),last]};
+function renderMoney(){S.money=S.money||[];S.mset=S.mset||{};S.noSpend=S.noSpend||{};const ym=TODAY.slice(0,7);if(!mMon)mMon=ym;
+  $('#mCur').textContent=S.mset.cur||'₱';if(!$('#mDate').value)$('#mDate').value=TODAY;$('#mDate').max=TODAY;
+  document.querySelectorAll('#mKind button').forEach(b=>b.classList.toggle('on',b.dataset.k==mKind));
+  const cats=mKind=='in'?MIN:MCATS;if(!cats.some(c=>c[0]==mCat))mCat=cats[0][0];
+  $('#mCats').innerHTML=cats.map(c=>'<button type="button" class="mcat'+(c[0]==mCat?' on':'')+'" data-c="'+c[0]+'"><span>'+c[1]+'</span>'+c[2]+'</button>').join('');
+  $('#mNote').placeholder=mKind=='in'?'Where from? e.g. salary, allowance':'What was it for? e.g. lunch, jeep, load';$('#mAddBtn').textContent=mEdit?'Save':'Add';
+  mHero();mToday();mInsights();mHistory();
+  if(document.activeElement!==$('#mBudget'))$('#mBudget').value=S.mset.budget||'';if(document.activeElement!==$('#mGoal'))$('#mGoal').value=S.mset.goal||'';if(document.activeElement!==$('#mCurIn'))$('#mCurIn').value=S.mset.cur||''}
+function mHero(){const[m0,m1,days]=mMonth(TODAY.slice(0,7)),spent=mSum(mOut(m0,m1)),got=mSum(mIn(m0,m1)),b=S.mset.budget||0,g=S.mset.goal||0,day=+TODAY.slice(8),left=days-day+1,today=mSum(mOut(TODAY,TODAY));
+  let h='<div class="lbl">'+MON[+TODAY.slice(5,7)-1]+'</div><div class="mbig">'+fmtP(spent)+'<span> spent</span></div>';
+  if(b){const rem=b-spent,pct=Math.min(100,spent/b*100),safe=Math.max(0,(b-(spent-today))/left),over=rem<0,pace=spent/(b*day/days||1);
+    h+='<div class="mbar"><i style="width:'+pct+'%" class="'+(over?'over':pct>85?'warn':'')+'"></i><b style="left:'+Math.min(100,day/days*100)+'%" title="Where you should be today"></b></div>';
+    h+='<div class="mline"><span>'+(over?'<em class="mbad">Over budget by '+fmtP(-rem)+'</em>':fmtP(rem)+' left of '+fmtP(b))+'</span><span>'+left+' day'+(left>1?'s':'')+' to go</span></div>';
+    h+='<div class="msafe"><div><div class="small muted">Safe to spend today</div><div class="mbig2'+(today>safe?' mbad':'')+'">'+fmtP(Math.round(safe))+'</div></div><div style="text-align:right"><div class="small muted">Spent today</div><div class="mbig2">'+fmtP(today)+'</div></div></div>';
+    h+='<p class="small muted" style="margin:8px 0 0">'+(over?'Try a few no-spend days to recover.':today>safe?'You’re past today’s safe amount. Tomorrow’s will be a bit smaller.':pace>1.08?'You’re spending a little faster than your budget allows. Ease up this week.':'You’re on track. Nice.')+'</p>'}
+  else h+='<p class="small muted" style="margin:6px 0 0">Spent today: <b>'+fmtP(today)+'</b>. Set a monthly budget below to see how much is safe to spend each day.</p>';
+  if(got||g){const kept=got-spent;h+='<div class="mline" style="margin-top:10px"><span>Money in: '+fmtP(got)+'</span><span>'+(kept>=0?'Kept ':'Short ')+fmtP(Math.abs(kept))+'</span></div>';
+    if(g){const p=Math.max(0,Math.min(100,kept/g*100));h+='<div class="small muted" style="margin-top:8px">Savings goal: '+fmtP(Math.max(0,kept))+' of '+fmtP(g)+'</div><div class="mbar mgoal"><i style="width:'+p+'%"></i></div>'}}
+  $('#mHero').innerHTML=h}
+function mRow(x){const c=mCatOf(x.kind,x.cat);return'<li class="mrowi'+(x.kind=='in'?' in':'')+'" data-m="'+esc(x.id)+'"><span class="mic">'+c[1]+'</span><span class="mtx"><span class="n">'+esc(x.note||c[2])+'</span><span class="t">'+c[2]+(x.time?' · '+fmtT(x.time):'')+'</span></span><span class="mam">'+(x.kind=='in'?'+':'')+fmtP(x.amt)+'</span><button class="mx" aria-label="Delete">✕</button></li>'}
+function mToday(){const L=mLive().filter(x=>x.date==TODAY).sort((a,b)=>b.at-a.at),out=mSum(L.filter(x=>x.kind!='in'));$('#mTodayList').innerHTML=L.map(mRow).join('');$('#mTodayTot').textContent=L.length?fmtP(out):'';
+  const ns=S.noSpend[TODAY];$('#mTodayEmpty').textContent=L.length?'':ns?'No-spend day ✓ Nicely done.':'Nothing logged today yet. Add each expense as it happens, it only takes a few seconds.';
+  $('#mNoSpend').hidden=!!L.filter(x=>x.kind!='in').length;$('#mNoSpend').textContent=ns?'Undo no-spend day':'Mark today as a no-spend day'}
+function mInsights(){const[m0,m1,days]=mMonth(TODAY.slice(0,7)),M=mOut(m0,m1),spent=mSum(M),wk0=addDays(TODAY,-6),pw0=addDays(TODAY,-13),pw1=addDays(TODAY,-7),tw=mSum(mOut(wk0,TODAY)),lw=mSum(mOut(pw0,pw1)),day=+TODAY.slice(8);
+  if(!M.length){$('#mInsight').innerHTML='<div class="lbl">Insights</div><p class="small muted" style="margin:8px 0 0">Once you log a few expenses, you’ll see where your money goes, how this week compares to last week, and tips to spend smarter.</p>';return}
+  const by={};for(const x of M)by[x.cat]=(by[x.cat]||0)+x.amt;const top=Object.entries(by).sort((a,b)=>b[1]-a[1]),big=M.slice().sort((a,b)=>b.amt-a.amt)[0];
+  let h='<div class="lbl">Where your money went this month</div><div class="mbars">'+top.map(([k,v])=>{const c=mCatOf('out',k),p=v/spent*100;return'<div class="mbr"><span class="mbn">'+c[1]+' '+c[2]+'</span><span class="mbt"><i style="width:'+p+'%"></i></span><span class="mbv">'+fmtP(Math.round(v))+'<em>'+Math.round(p)+'%</em></span></div>'}).join('')+'</div>';
+  const nsd=Object.keys(S.noSpend||{}).filter(d=>d>=m0&&d<=m1&&!mOut(d,d).length).length,avg=spent/day,proj=Math.round(avg*days);
+  const tips=[];
+  tips.push('Daily average: <b>'+fmtP(Math.round(avg))+'</b>. At this pace you’ll spend about <b>'+fmtP(proj)+'</b> this month'+(S.mset.budget?(proj>S.mset.budget?', '+fmtP(proj-S.mset.budget)+' over budget.':', within budget.'):'.'));
+  if(lw)tips.push('Last 7 days: <b>'+fmtP(tw)+'</b>, '+(tw<=lw?'<span class="mgood">'+Math.round((1-tw/lw)*100)+'% less</span>':'<span class="mbad">'+Math.round((tw/lw-1)*100)+'% more</span>')+' than the 7 days before.');
+  if(top[0]&&top[0][1]/spent>.4&&M.length>4)tips.push('<b>'+mCatOf('out',top[0][0])[2]+'</b> is '+Math.round(top[0][1]/spent*100)+'% of your spending. Cutting it by a tenth saves about '+fmtP(Math.round(top[0][1]*.1*days/day))+' a month.');
+  const small=M.filter(x=>x.amt<=100),sm=mSum(small);if(small.length>=6&&sm/spent>.15)tips.push('Small buys under '+fmtP(100)+' added up to <b>'+fmtP(Math.round(sm))+'</b> ('+small.length+' times). Those are the easiest to skip.');
+  tips.push('Biggest expense: <b>'+esc(big.note||mCatOf('out',big.cat)[2])+'</b>, '+fmtP(big.amt)+' on '+(d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate())(parse(big.date))+'.');
+  if(nsd)tips.push('No-spend days this month: <b>'+nsd+'</b>. Keep them coming.');
+  h+='<ul class="mtips">'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>';$('#mInsight').innerHTML=h}
+function mHistory(){const[m0,m1]=mMonth(mMon),M=mLive().filter(x=>x.date>=m0&&x.date<=m1),out=mSum(M.filter(x=>x.kind!='in')),inn=mSum(M.filter(x=>x.kind=='in')),[y,m]=mMon.split('-').map(Number);
+  $('#mMonLbl').textContent=MON[m-1]+' '+y;$('#mNext').disabled=mMon>=TODAY.slice(0,7);
+  const days=[...new Set([...M.map(x=>x.date),...Object.keys(S.noSpend||{}).filter(d=>d>=m0&&d<=m1)])].sort().reverse();
+  $('#mMonSum').textContent=days.length?'Spent '+fmtP(out)+(inn?' · In '+fmtP(inn):'')+' · '+days.length+' day'+(days.length>1?'s':'')+' logged':'';
+  if(!days.length){$('#mDays').innerHTML='<p class="small muted" style="margin:10px 0 0;text-align:center">Nothing logged in this month.</p>';return}
+  const mx=Math.max(1,...days.map(d=>mSum(M.filter(x=>x.date==d&&x.kind!='in'))));
+  $('#mDays').innerHTML=days.map(d=>{const L=M.filter(x=>x.date==d).sort((a,b)=>b.at-a.at),o=mSum(L.filter(x=>x.kind!='in')),i=mSum(L.filter(x=>x.kind=='in')),dt=parse(d);
+    return'<details class="mday"'+(d==TODAY?' open':'')+'><summary><span class="mdn">'+(d==TODAY?'Today':d==addDays(TODAY,-1)?'Yesterday':WD[dt.getDay()].slice(0,3)+', '+MON[dt.getMonth()].slice(0,3)+' '+dt.getDate())+'</span><span class="mdb"><i style="width:'+(o/mx*100)+'%"></i></span><span class="mdt">'+(o?fmtP(o):'<em class="mgood">No spend</em>')+(i?'<em class="mgood"> +'+fmtP(i)+'</em>':'')+'</span></summary><ul class="mlist">'+L.map(mRow).join('')+'</ul></details>'}).join('')}
+$('#mKind').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;mKind=b.dataset.k;mCat=(mKind=='in'?MIN:MCATS)[0][0];renderMoney()});
+$('#mCats').addEventListener('click',e=>{const b=e.target.closest('.mcat');if(!b)return;mCat=b.dataset.c;document.querySelectorAll('#mCats .mcat').forEach(x=>x.classList.toggle('on',x===b))});
+$('#mAmt').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();$('#mNote').focus()}});
+$('#mForm').addEventListener('submit',e=>{e.preventDefault();const amt=mNum($('#mAmt').value);if(!amt){$('#mAmt').focus();return toast('Type how much first')}let d=$('#mDate').value||TODAY;if(d>TODAY)d=TODAY;const note=$('#mNote').value.trim();
+  if(mEdit){const x=(S.money||[]).find(y=>y.id==mEdit);if(x)Object.assign(x,{amt,note,cat:mCat,kind:mKind,date:d});mEdit=null;toast('Saved')}
+  else{const n=new Date();S.money.push({id:uid(),amt,note,cat:mCat,kind:mKind,date:d,time:d==TODAY?pad(n.getHours())+':'+pad(n.getMinutes()):'',at:Date.now()});if(d==TODAY&&mKind!='in'&&S.noSpend[TODAY])delete S.noSpend[TODAY];
+    if(d!=TODAY)toast('Added to '+(x=>MON[x.getMonth()].slice(0,3)+' '+x.getDate())(parse(d)))}
+  save();$('#mAmt').value='';$('#mNote').value='';$('#mDate').value=TODAY;if(d.slice(0,7)!=mMon)mMon=d.slice(0,7);renderMoney()});
+function mListClick(e){const li=e.target.closest('[data-m]');if(!li)return;const x=(S.money||[]).find(y=>y.id==li.dataset.m);if(!x)return;
+  if(e.target.closest('.mx')){x.deleted=Date.now();save();renderMoney();toastUndo('Deleted '+fmtP(x.amt),()=>{delete x.deleted;save();renderMoney()});return}
+  mEdit=x.id;mKind=x.kind||'out';mCat=x.cat;$('#mAmt').value=x.amt;$('#mNote').value=x.note||'';$('#mDate').value=x.date;renderMoney();$('#mAddCard').scrollIntoView({behavior:'smooth',block:'center'});toast('Editing. Change it and tap Save')}
+['#mTodayList','#mDays'].forEach(q=>$(q).addEventListener('click',mListClick));
+$('#mNoSpend').onclick=()=>{if(S.noSpend[TODAY])delete S.noSpend[TODAY];else{S.noSpend[TODAY]=1;toast('No-spend day ✓')}save();renderMoney()};
+$('#mPrev').onclick=()=>{const[y,m]=mMon.split('-').map(Number),d=new Date(y,m-2,1);mMon=d.getFullYear()+'-'+pad(d.getMonth()+1);mHistory()};
+$('#mNext').onclick=()=>{const[y,m]=mMon.split('-').map(Number),d=new Date(y,m,1),v=d.getFullYear()+'-'+pad(d.getMonth()+1);if(v<=TODAY.slice(0,7)){mMon=v;mHistory()}};
+[['#mBudget','budget'],['#mGoal','goal']].forEach(([q,k])=>$(q).addEventListener('change',e=>{const v=mNum(e.target.value);if(v)S.mset[k]=v;else delete S.mset[k];save();renderMoney()}));
+$('#mCurIn').addEventListener('change',e=>{const v=e.target.value.trim();if(v)S.mset.cur=v;else delete S.mset.cur;save();renderMoney()});
 function tdHist(){const H=$('#tdHist'),now=Date.now(),cut=now-30*864e5;S.todos=(S.todos||[]).filter(t=>!(t.deleted&&t.deleted<cut));
   const dn=S.todos.filter(t=>t.done&&!t.deleted&&(t.doneAt||0)>cut).sort((a,b)=>b.doneAt-a.doneAt),del=S.todos.filter(t=>t.deleted).sort((a,b)=>b.deleted-a.deleted),open=tdFor().length;
   const dayL=ms=>{const d=ymd(new Date(ms));return d==TODAY?'Today':d==addDays(TODAY,-1)?'Yesterday':(x=>WD[x.getDay()].slice(0,3)+', '+MON[x.getMonth()].slice(0,3)+' '+x.getDate())(parse(d))};
@@ -1511,7 +1626,7 @@ setInterval(()=>{if(SY.token&&!document.hidden)syncNow()},45000);setInterval(()=
 let setP='habits';try{setP=localStorage.getItem('goalTracker.setPane')||'habits'}catch(_){}
 function setPane(p){setP=p;try{localStorage.setItem('goalTracker.setPane',p)}catch(_){}document.querySelectorAll('#v-set [data-pane]').forEach(x=>x.hidden=x.dataset.pane!=p);document.querySelectorAll('#setSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p==p))}
 $('#setSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;setPane(b.dataset.p);window.scrollTo(0,0)});
-const R={today:()=>renderToday(),journal:()=>{renderJournal();fireRun()},set:()=>{renderSet();setPane(setP);fireRun()}};
+const R={today:()=>renderToday(),money:()=>renderMoney(),journal:()=>{renderJournal();fireRun()},set:()=>{renderSet();setPane(setP);fireRun()}};
 function show(v){if(v!='journal'&&typeof lkRelock=='function')lkRelock();if(v=='journal')bookTex();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));R[v]();window.scrollTo(0,0)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 applyTheme();renderToday();setTimeout(()=>{pushRefresh();remindSoon()},1500);if(S.focus)showFocus();fireRun();if(SY.token)setTimeout(syncNow,800);setInterval(tick,1000);tick();
