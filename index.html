@@ -581,7 +581,7 @@ body.jwon{overflow:hidden}body.jwon .tabs{display:none}.jw{z-index:200!important
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 79 · Breathe and water sound in Focus</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 80 · Your own Water and Waterfall sounds</p>
 </section>
 </main>
 
@@ -619,7 +619,7 @@ body.jwon{overflow:hidden}body.jwon .tabs{display:none}.jw{z-index:200!important
   <div class="ftime2" id="fcLeft"></div>
   <div class="small muted" id="fcInfo"></div>
   <p class="muted small" id="fcTip" style="margin:8px 0 0;max-width:300px"></p>
-  <div class="snd" id="snd"><button data-s="none">Quiet</button><button data-s="rain">Rain</button><button data-s="fire">Fire</button><button data-s="noise">Soft noise</button><button data-s="water">Water</button></div>
+  <div class="snd" id="snd"><button data-s="none">Quiet</button><button data-s="rain">Rain</button><button data-s="fire">Fire</button><button data-s="noise">Soft noise</button><button data-s="water">Water</button><button data-s="waterfall">Waterfall</button></div>
   <button type="button" class="brbtn" id="fcBreathe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg>Breathe for a minute</button>
   <div class="btns" style="justify-content:center;margin-top:16px"><button class="btn solid" id="fcDone">I'm done</button><button class="btn" id="fcSkip" hidden>Skip break</button><button class="btn quiet" id="fcStop">Stop</button></div>
 </div>
@@ -1411,7 +1411,7 @@ function brMuteUI(){$('#brMute').textContent=BR&&BR.mute?'🔇 Sound off':'🔊 
 $('#fcBreathe').onclick=brOpen;$('#brX').onclick=brClose;$('#brGo').onclick=brClose;
 $('#brMute').onclick=()=>{if(!BR)return;BR.mute=!BR.mute;S.brMute=BR.mute;save();if(BR.mute)stopSound();else sound('water');brMuteUI()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&BR)brClose()});
-AMBURL.water='sounds/water.m4a';
+AMBURL.water='sounds/water.m4a?v=2';AMBURL.waterfall='sounds/waterfall.m4a';
 /* ===== full-page journal writer ===== */
 let jwWk=null,jwT=0;document.body.appendChild($('#jw'));
 function jwFit(){const o=$('#jw');if(!o.classList.contains('on'))return;const vv=window.visualViewport,h=vv?vv.height:innerHeight,top=vv?vv.offsetTop:0;o.style.height=h+'px';o.style.top=top+'px'}
