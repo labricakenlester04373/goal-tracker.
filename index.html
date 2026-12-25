@@ -408,6 +408,22 @@ body.jwon{overflow:hidden}body.jwon .tabs{display:none}.jw{z-index:200!important
 .bcover.open{transition:transform 1.25s cubic-bezier(.6,.02,.25,1),opacity .45s 1s!important}
 .vdust{will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){.vault.vopen .vgate{animation:none}}
+
+/* breathe */
+.brbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--ink2)}.brbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.br{position:fixed;inset:0;z-index:220;display:none;flex-direction:column;color:#fff;background:radial-gradient(120% 90% at 50% 40%,#2b5d63 0%,#1b4248 45%,#0f2a2f 100%);overflow:hidden;opacity:0;transition:opacity .6s ease}
+.br.on{display:flex;animation:brIn .6s ease forwards}@keyframes brIn{to{opacity:1}}
+.brwater{position:absolute;inset:-20%;pointer-events:none;opacity:.5}.brwater i{position:absolute;inset:0;background:radial-gradient(40% 18% at 30% 30%,rgba(255,255,255,.07),transparent 70%),radial-gradient(35% 14% at 70% 60%,rgba(255,255,255,.06),transparent 70%),radial-gradient(30% 12% at 45% 80%,rgba(255,255,255,.05),transparent 70%);animation:brDrift 18s ease-in-out infinite alternate;will-change:transform}
+.brwater i:nth-child(2){animation-duration:23s;animation-delay:-6s;transform:rotate(40deg)}.brwater i:nth-child(3){animation-duration:29s;animation-delay:-12s;opacity:.7}
+@keyframes brDrift{from{transform:translate(-4%,-3%) scale(1)}to{transform:translate(4%,3%) scale(1.08)}}
+.brtop{position:relative;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 18px 0}.brx{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:16px}.brcount{font-size:13px;letter-spacing:.1em;color:rgba(255,255,255,.7)}
+.brstage{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.brring{width:min(78vw,380px);height:min(78vw,380px);will-change:transform,opacity;transform:scale(.76)}.brs1{transform-origin:100px 100px;animation:brSpin 26s linear infinite}.brs2{transform-origin:100px 100px;animation:brSpin 38s linear infinite reverse}@keyframes brSpin{to{transform:rotate(360deg)}}
+.brripple{position:absolute;width:min(78vw,380px);height:min(78vw,380px);border-radius:50%;border:1px solid rgba(255,255,255,.35);opacity:0;pointer-events:none;top:50%;left:50%;margin:calc(min(78vw,380px)/-2) 0 0 calc(min(78vw,380px)/-2)}.brripple.go{animation:brRip 4s ease-out}@keyframes brRip{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+.brword{position:absolute;font:500 30px Georgia,"Times New Roman",serif;letter-spacing:.01em;text-shadow:0 2px 12px rgba(0,0,0,.35)}.brword.fade{animation:brW .7s ease}@keyframes brW{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.brsub{position:absolute;margin-top:76px;font-size:14px;color:rgba(255,255,255,.75)}
+.brbot{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 20px calc(env(safe-area-inset-bottom) + 28px)}.brmute{background:rgba(255,255,255,.14);border-radius:999px;padding:8px 16px;font-size:14px;color:#fff}.brgo{width:min(100%,420px);background:#fff;color:#123;border-radius:999px;padding:14px;font-size:16px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.brs1,.brs2,.brwater i{animation:none}}
 </style>
 </head>
 <body>
@@ -565,7 +581,7 @@ body.jwon{overflow:hidden}body.jwon .tabs{display:none}.jw{z-index:200!important
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 78 · Smoother animations</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 79 · Breathe and water sound in Focus</p>
 </section>
 </main>
 
@@ -585,6 +601,16 @@ body.jwon{overflow:hidden}body.jwon .tabs{display:none}.jw{z-index:200!important
   <div class="btns" style="justify-content:center;margin-top:22px"><button class="btn solid" id="alDone">Done</button><button class="btn" id="alFocus">Start focus</button><button class="btn quiet" id="alSnooze">In 10 minutes</button></div>
 </div>
 
+<div class="br" id="br" role="dialog" aria-modal="true" aria-label="Breathing">
+  <div class="brwater"><i></i><i></i><i></i></div>
+  <div class="brtop"><button type="button" class="brx" id="brX" aria-label="Close">✕</button><div class="brcount" id="brCount"></div><span style="width:44px"></span></div>
+  <div class="brstage"><div class="brripple" id="brRip"></div><svg class="brring" id="brRing" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="brGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+    <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="7" filter="url(#brGlow)"/>
+    <circle class="brs1" cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="120 40 60 30 90 50 40 60" />
+    <circle class="brs2" cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="40 70 90 30 25 80" /></svg>
+    <div class="brword" id="brWord">Get comfortable</div><div class="brsub" id="brSub">Breathe with the ring</div></div>
+  <div class="brbot"><button type="button" class="brmute" id="brMute">🔊 Sound on</button><button type="button" class="brgo" id="brGo" hidden>Back to focus</button></div>
+</div>
 <div class="ov" id="focus" role="dialog" aria-modal="true" aria-labelledby="fcName">
   <div class="lockin" id="lockin" hidden><b>Lock yourself in</b>Triple-click the top button, set the time limit, then tap Start. That stops you leaving the app.<button id="lockX" aria-label="Hide reminder">Got it</button></div>
   <div class="lbl" id="fcPhase">Focus</div>
@@ -593,7 +619,8 @@ body.jwon{overflow:hidden}body.jwon .tabs{display:none}.jw{z-index:200!important
   <div class="ftime2" id="fcLeft"></div>
   <div class="small muted" id="fcInfo"></div>
   <p class="muted small" id="fcTip" style="margin:8px 0 0;max-width:300px"></p>
-  <div class="snd" id="snd"><button data-s="none">Quiet</button><button data-s="rain">Rain</button><button data-s="fire">Fire</button><button data-s="noise">Soft noise</button></div>
+  <div class="snd" id="snd"><button data-s="none">Quiet</button><button data-s="rain">Rain</button><button data-s="fire">Fire</button><button data-s="noise">Soft noise</button><button data-s="water">Water</button></div>
+  <button type="button" class="brbtn" id="fcBreathe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg>Breathe for a minute</button>
   <div class="btns" style="justify-content:center;margin-top:16px"><button class="btn solid" id="fcDone">I'm done</button><button class="btn" id="fcSkip" hidden>Skip break</button><button class="btn quiet" id="fcStop">Stop</button></div>
 </div>
 
@@ -1368,6 +1395,23 @@ function toastUndo(m,fn){const t=$('#toast');t.innerHTML='';const sp=document.cr
 
 
 
+
+/* ===== Breathe (focus) ===== */
+const BRP=[['in','Breathe in',4000],['hold','Hold',2000],['out','Breathe out',6000]],BRN=5;let BR=null;
+function brOpen(){if(BR)return;const o=$('#br');document.body.appendChild(o);BR={cyc:0,step:-1,tm:0,prev:S.sound||'none',mute:!!S.brMute};o.classList.add('on');$('#brGo').hidden=true;$('#brCount').textContent='';
+  $('#brWord').textContent='Get comfortable';$('#brSub').textContent='Breathe with the ring';const rg=$('#brRing');rg.style.transition='none';rg.style.transform='scale(.76)';void rg.offsetWidth;brMuteUI();if(!BR.mute)sound('water');BR.tm=setTimeout(brNext,2200)}
+function brNext(){if(!BR)return;BR.step++;if(BR.step>=BRP.length){BR.step=0;BR.cyc++}if(BR.cyc>=BRN){brEnd();return}const[k,w,ms]=BRP[BR.step],rg=$('#brRing');$('#brCount').textContent=(BR.cyc+1)+' of '+BRN;
+  $('#brWord').textContent=w;$('#brSub').textContent=k=='in'?'Slowly through your nose':k=='hold'?'Stay soft':'Let it all go';const wd=$('#brWord');wd.classList.remove('fade');void wd.offsetWidth;wd.classList.add('fade');
+  if(k!='hold'){rg.style.transition='transform '+ms+'ms cubic-bezier(.45,0,.55,1),opacity '+ms+'ms ease';rg.style.transform=k=='in'?'scale(1)':'scale(.76)';rg.style.opacity=k=='in'?'1':'.75'}
+  if(k=='in'){const r=$('#brRip');r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}
+  try{navigator.vibrate&&navigator.vibrate(k=='in'?18:k=='out'?12:0)}catch(_){}BR.tm=setTimeout(brNext,ms)}
+function brEnd(){$('#brWord').textContent='Well done';$('#brSub').textContent='Carry this calm into your focus';$('#brCount').textContent='';$('#brGo').hidden=false;const rg=$('#brRing');rg.style.transition='transform 2s ease, opacity 2s ease';rg.style.transform='scale(.8)';rg.style.opacity='.9'}
+function brClose(){if(!BR)return;clearTimeout(BR.tm);const prev=BR.prev;BR=null;$('#br').classList.remove('on');stopSound();if(S.focus&&prev&&prev!='none')sound(prev);document.querySelectorAll('#snd button').forEach(x=>x.classList.toggle('on',x.dataset.s==(prev||'none')))}
+function brMuteUI(){$('#brMute').textContent=BR&&BR.mute?'🔇 Sound off':'🔊 Sound on'}
+$('#fcBreathe').onclick=brOpen;$('#brX').onclick=brClose;$('#brGo').onclick=brClose;
+$('#brMute').onclick=()=>{if(!BR)return;BR.mute=!BR.mute;S.brMute=BR.mute;save();if(BR.mute)stopSound();else sound('water');brMuteUI()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&BR)brClose()});
+AMBURL.water='sounds/water.m4a';
 /* ===== full-page journal writer ===== */
 let jwWk=null,jwT=0;document.body.appendChild($('#jw'));
 function jwFit(){const o=$('#jw');if(!o.classList.contains('on'))return;const vv=window.visualViewport,h=vv?vv.height:innerHeight,top=vv?vv.offsetTop:0;o.style.height=h+'px';o.style.top=top+'px'}
