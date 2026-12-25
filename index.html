@@ -353,6 +353,18 @@ html.mhide #v-money :is(.mbig,.mbig2,.mam,.mtot,.mbv,.mdt,.mline span,.mtips b,#
 .vault.vopen .vdoor{transform:rotateY(-112deg);filter:drop-shadow(-18px 10px 18px rgba(0,0,0,.7)) brightness(.8)}.vault.vopen .vglow{opacity:1}
 .vault.vgone{opacity:0;transform:scale(.97);transition:opacity .5s,transform .5s}#mBody.mreveal{animation:mrev .6s ease-out}@keyframes mrev{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.vdoor,.vdial,.vwheel{transition:none}}
+
+/* journal writer */
+.jw{position:fixed;left:0;right:0;top:0;height:100%;z-index:80;display:none;background:rgba(20,14,8,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.jw.on{display:block}
+.jwin{position:absolute;inset:max(10px,env(safe-area-inset-top)) 10px 10px;max-width:760px;margin:0 auto;display:flex;flex-direction:column;border-radius:14px;background:#e9d6ae var(--parch,none) center/cover;box-shadow:inset 22px 0 18px -12px rgba(70,35,8,.4),inset 0 0 30px rgba(120,70,20,.3),0 18px 40px rgba(0,0,0,.35);padding:14px 18px 10px;color:#33220f;overflow:hidden}
+html.night .jwin{background-color:#cfbb92;background-blend-mode:multiply}
+.jwbar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(150,105,45,.45);padding-bottom:10px}.jwt{font:400 22px Georgia,"Times New Roman",serif}.jws{font-size:12px;color:#8a6a40;margin-top:2px}
+.jwbar .btn.solid{background:#5a3a1c;border-color:#5a3a1c;color:#f3e2bd;min-height:38px;padding:0 18px}
+.jwq{font-size:13px;color:#8a6a40;margin:10px 0 4px}
+.jwta{flex:1;min-height:0;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;padding:0 2px 40px;background:repeating-linear-gradient(180deg,transparent 0 35px,rgba(130,90,40,.28) 35px 36px) local;font:22px/36px "Bradley Hand","Segoe Print","Marker Felt",cursive;color:#2e1f0e;letter-spacing:0;caret-color:#7a3d14;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:0}
+.jwta::placeholder{color:#a3865a}
+body.jwon{overflow:hidden}body.jwon .tabs{display:none}.jw{z-index:200!important}
+.rtext{cursor:pointer}
 </style>
 </head>
 <body>
@@ -414,6 +426,11 @@ html.mhide #v-money :is(.mbig,.mbig2,.mam,.mtot,.mbv,.mdt,.mline span,.mtips b,#
   <div class="card" id="mSecCard"><div class="lbl">Security</div><div id="mSecBody"></div></div>
   </div>
 </section>
+<div class="jw" id="jw" role="dialog" aria-modal="true" aria-label="Write in your journal"><div class="jwin">
+  <div class="jwbar"><div class="jwd"><div class="jwt" id="jwT"></div><div class="jws" id="jwS">Saved</div></div><button type="button" class="btn solid sm" id="jwDone">Done</button></div>
+  <div class="jwq" id="jwQ">What went well this week? What would make next week lighter?</div>
+  <textarea id="jwTa" class="jwta" maxlength="20000" placeholder="Write anything. It saves as you type." autocapitalize="sentences"></textarea>
+</div></div>
 <div class="ov" id="vSet" role="dialog" aria-modal="true"><div class="sheet"><h2 id="vSetT">Set a PIN</h2><p class="small muted" id="vSetP" style="margin:4px 0 12px"></p>
   <div id="vSetNew"><input type="text" class="secret" id="vP1" inputmode="numeric" maxlength="6" placeholder="New PIN (4 to 6 numbers)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-form-type="other"><input type="text" class="secret" id="vP2" inputmode="numeric" maxlength="6" placeholder="Type it again" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-form-type="other" style="margin-top:8px"></div>
   <div id="vSetKey" hidden><input type="text" class="secret" id="vKey" placeholder="ghp_…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-form-type="other"></div>
@@ -505,7 +522,7 @@ html.mhide #v-money :is(.mbig,.mbig2,.mam,.mtot,.mbv,.mdt,.mline span,.mtips b,#
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 74 · Money vault lock</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 75 · Full-page journal writing</p>
 </section>
 </main>
 
@@ -1307,6 +1324,20 @@ $('#tdForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#tdIn')
 function toastUndo(m,fn){const t=$('#toast');t.innerHTML='';const sp=document.createElement('span');sp.textContent=m.length>34?m.slice(0,33)+'…':m;const b=document.createElement('button');b.className='tundo';b.textContent='Undo';b.onclick=()=>{fn();t.classList.remove('on');try{if($('#v-journal').classList.contains('on'))renderJournal()}catch(_){}};t.append(sp,b);t.classList.add('on','act');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on','act'),5000)}
 
 
+
+/* ===== full-page journal writer ===== */
+let jwWk=null,jwT=0;document.body.appendChild($('#jw'));
+function jwFit(){const o=$('#jw');if(!o.classList.contains('on'))return;const vv=window.visualViewport,h=vv?vv.height:innerHeight,top=vv?vv.offsetTop:0;o.style.height=h+'px';o.style.top=top+'px'}
+function jwOpen(wk){jwWk=wk;bkEdit=true;const ta=$('#jwTa');ta.value=(S.reflect||{})[wk]||'';const pg=document.querySelector('#pgA .pgdate');$('#jwT').textContent=pg?pg.textContent.trim():'Your journal';$('#jwS').textContent=jwCount();
+  $('#jw').classList.add('on');document.body.classList.add('jwon');jwFit();setTimeout(()=>{ta.focus();const n=ta.value.length;try{ta.setSelectionRange(n,n)}catch(_){}ta.scrollTop=ta.scrollHeight},60)}
+function jwCount(){const v=$('#jwTa').value.trim(),w=v?v.split(/\s+/).length:0;return w?w+' word'+(w>1?'s':'')+' · saved':'Saved as you type'}
+function jwSave(){if(!jwWk)return;const v=$('#jwTa').value;S.reflect=S.reflect||{};if(v.trim())S.reflect[jwWk]=v;else delete S.reflect[jwWk];saveRaw()}
+function jwClose(){if(!jwWk)return;jwSave();save();jwWk=null;bkEdit=false;$('#jwTa').blur();$('#jw').classList.remove('on');document.body.classList.remove('jwon');renderBook();
+  setTimeout(()=>{const r=document.querySelector('#pgA .rtext');if(r)r.scrollTop=r.scrollHeight},60)}
+$('#jwTa').addEventListener('input',()=>{clearTimeout(jwT);$('#jwS').textContent='Saving…';jwT=setTimeout(()=>{jwSave();$('#jwS').textContent=jwCount()},350)});
+$('#jwDone').onclick=jwClose;
+if(window.visualViewport){visualViewport.addEventListener('resize',jwFit);visualViewport.addEventListener('scroll',jwFit)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&jwWk){jwSave();save();jwWk=null;bkEdit=false;$('#jw').classList.remove('on');document.body.classList.remove('jwon')}},true);
 /* ===== Money vault ===== */
 let mOpen=false,vPin='',vBusy=false;
 const mLocked=()=>!!(S.moneyLock&&S.moneyLock.hash)&&!mOpen;
@@ -1622,8 +1653,7 @@ async function bkTurn(dir){if(bkBusy||bkLocked())return;const W=bookWeeks(),ni=b
 $('#bkNext').onclick=()=>bkTurn(1);$('#bkPrev').onclick=()=>bkTurn(-1);
 (()=>{let sx=0,sy=0;$('#book').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});$('#book').addEventListener('touchend',e=>{if(bkEdit)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)bkTurn(dx<0?1:-1)},{passive:true})})();
 $('#book').addEventListener('change',e=>{const t=e.target.closest('.pgdin');if(!t)return;S.bookDate=S.bookDate||{};if(t.value)S.bookDate[t.dataset.wk]=t.value;else delete S.bookDate[t.dataset.wk];save();renderBook()});
-$('#book').addEventListener('click',e=>{if(bkBusy)return;if(e.target.closest('.pgdate'))return;const t=e.target.closest('.rtext');if(t){const wk=t.dataset.wk;bkEdit=true;const ta=document.createElement('textarea');ta.className='rtextarea lined';ta.maxLength=2000;ta.value=(S.reflect||{})[wk]||'';ta.placeholder='A few honest lines';ta.rows=Math.max(5,ta.value.split('\n').length+1);t.replaceWith(ta);ta.focus();
-    ta.addEventListener('input',()=>{ta.rows=Math.max(5,ta.value.split('\n').length+1);if(ta.value.trim())S.reflect[wk]=ta.value;else delete S.reflect[wk];saveRaw()});ta.addEventListener('blur',()=>{bkEdit=false;save();renderBook()});return}
+$('#book').addEventListener('click',e=>{if(bkBusy)return;if(e.target.closest('.pgdate'))return;const t=e.target.closest('.rtext');if(t){jwOpen(t.dataset.wk);return}
   const f=e.target.closest('.pol');if(f){const id=f.dataset.ph;phSrc(id).then(u=>{if(u){$('#phvImg').src=u;$('#phv').dataset.id=id;$('#phv').classList.add('on')}})}});
 $('#phvX').onclick=()=>$('#phv').classList.remove('on');
 $('#phvDel').onclick=()=>{const id=$('#phv').dataset.id;ask('Remove this photo from your journal?',()=>{for(const k in S.book)S.book[k]=S.book[k].filter(p=>p.id!=id);for(const k in S.book)if(!S.book[k].length)delete S.book[k];save();$('#phv').classList.remove('on');idbDel(id);bkPendSet(bkPend().filter(x=>x!=id));if(S.space)fetch(PHF_(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({space:S.space,id,op:'del'})}).catch(()=>{});renderBook()})};
