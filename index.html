@@ -552,6 +552,8 @@ body.jwon{overflow:hidden}body.jwon .tabs{display:none}.jw{z-index:200!important
     <form id="gForm" style="margin-top:12px"><input id="gName" maxlength="50" placeholder="Pass the board exam"><div class="opts"><label>Measure<select id="gType"><option value="hours">Focus hours</option><option value="times">Times done</option></select></label><label>Target<input id="gTarget" type="number" min="1" max="10000" inputmode="numeric" placeholder="300"></label></div>
     <label class="small muted" style="display:block;margin-top:8px">Finish by (optional)<input id="gDue" type="date" style="margin-top:4px"></label><div class="small muted" style="margin-top:8px">Counts these habits (none ticked counts all)</div><div id="gHabits"></div><p class="small" id="gErr" style="color:var(--seal);margin:6px 0 0" hidden></p><div class="btns"><button class="btn solid">Add goal</button></div></form></div>
   <div class="card" data-pane="focus"><h2>Focus</h2>
+    <div class="lbl">Your own water sound</div><p class="small muted" id="myWInfo" style="margin:6px 0 8px">Pick a sound file on this device to use as the Water sound in Focus and Breathe. It stays only on this device.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><label class="btn sm" style="cursor:pointer">Choose sound file<input type="file" id="myWFile" accept="audio/*,.mp3,.m4a,.wav,.aac" hidden></label><button type="button" class="btn sm quiet" id="myWTest" hidden>Play</button><button type="button" class="btn sm quiet" id="myWDel" hidden>Use built-in</button></div>
     <div class="lbl">Pomodoro rounds</div><div class="seg" id="pomoSeg"><button data-p="1">On</button><button data-p="0">Off</button></div>
     <div class="opts"><label>Work<select id="pWork"><option>25</option><option>30</option><option>45</option><option>50</option></select></label><label>Break<select id="pBrk"><option>5</option><option>10</option><option>15</option></select></label></div>
     <p class="small muted" style="margin:8px 0 0">Longer sessions are split into rounds (minutes) with a short break between. The screen stays on during focus, and leaving the app is counted.</p>
@@ -581,7 +583,7 @@ body.jwon{overflow:hidden}body.jwon .tabs{display:none}.jw{z-index:200!important
     <div class="btns"><button class="btn" id="icsBtn">Add alarms to Calendar</button></div>
     <div class="btns"><button class="btn solid" id="fullBtn">Back up everything</button><label class="btn file">Restore or import<input type="file" id="importIn" accept=".json,.csv,application/json,text/csv,text/plain"></label></div><div class="btns"><button class="btn quiet" id="exportBtn">Export CSV</button><button class="btn quiet" id="resetBtn">Erase all</button></div><p class="small muted" id="bkInfo" style="margin:8px 0 0"></p>
     <textarea id="csvOut" rows="6" readonly></textarea></div>
-  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 81 · Softer, more soothing water sounds</p>
+  <p class="small muted" data-pane="app" style="text-align:center;margin:18px 0 0">Version 82 · Use your own water sound</p>
 </section>
 </main>
 
@@ -619,7 +621,7 @@ body.jwon{overflow:hidden}body.jwon .tabs{display:none}.jw{z-index:200!important
   <div class="ftime2" id="fcLeft"></div>
   <div class="small muted" id="fcInfo"></div>
   <p class="muted small" id="fcTip" style="margin:8px 0 0;max-width:300px"></p>
-  <div class="snd" id="snd"><button data-s="none">Quiet</button><button data-s="rain">Rain</button><button data-s="fire">Fire</button><button data-s="noise">Soft noise</button><button data-s="water">Water</button><button data-s="waterfall">Waterfall</button></div>
+  <div class="snd" id="snd"><button data-s="none">Quiet</button><button data-s="rain">Rain</button><button data-s="fire">Fire</button><button data-s="noise">Soft noise</button><button data-s="water">Water</button></div>
   <button type="button" class="brbtn" id="fcBreathe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg>Breathe for a minute</button>
   <div class="btns" style="justify-content:center;margin-top:16px"><button class="btn solid" id="fcDone">I'm done</button><button class="btn" id="fcSkip" hidden>Skip break</button><button class="btn quiet" id="fcStop">Stop</button></div>
 </div>
@@ -1144,7 +1146,7 @@ function ambBuild(kind){
 let CLK={now:()=>ac.currentTime,later:(f,ms)=>setTimeout(f,ms),cancel:id=>clearTimeout(id)},DEST=null;const LIVECLK=CLK;
 function liveSound(kind){arm();if(!ac)return null;keepAlive(true);try{ac.resume()}catch(_){}CLK=LIVECLK;DEST=sink();return ambBuild(kind)}
 /* pre-recorded focus sounds played through audio elements (works on iPhone and iPad where web audio gets muted) */
-const AMBV='amb4',AMBP=60,AMBX=.6,AMBSR=24000,AMBURL={},AMBBUSY={};
+const AMBPER={},AMBV='amb4',AMBP=60,AMBX=.6,AMBSR=24000,AMBURL={},AMBBUSY={};
 async function ambRender(kind){const secs=AMBP+2.2,oc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,Math.floor(AMBSR*secs),AMBSR);
   const keep={ac,BEDS:Object.assign({},BEDS),NOISE},VQ=[];let vt=0;try{ac=oc;for(const k in BEDS)delete BEDS[k];NOISE=null;CLK={now:()=>vt,later:(f,ms)=>{VQ.push({t:vt+ms/1000,f});return VQ.length},cancel:()=>{}};DEST=oc.destination;ambBuild(kind);
     while(VQ.length){VQ.sort((a,b)=>a.t-b.t);const e=VQ.shift();if(e.t>secs)break;vt=e.t;try{e.f()}catch(_){}}}
@@ -1161,8 +1163,9 @@ const AMB={els:[],i:0,tm:0,on:false,kind:'',
   mk(){if(this.els.length)return;for(let k=0;k<2;k++){const a=document.createElement('audio');a.setAttribute('playsinline','');a.preload='auto';a.src=silentUrl();document.body.appendChild(a);this.els.push(a)}},
   prime(){this.mk();for(const a of this.els){if(!a.paused)continue;a.muted=true;const p=a.play();if(p&&p.then)p.then(()=>{if(!this.on||a!==this.els[this.i]){a.pause()}a.muted=false}).catch(()=>{a.muted=false});else a.muted=false}},
   start(kind){this.mk();const u=AMBURL[kind];if(!u)return false;this.stop();this.on=true;this.kind=kind;for(const a of this.els)if(a.src!==u)a.src=u;this.i=0;const a=this.els[0];a.muted=false;try{a.currentTime=0}catch(_){}const p=a.play();if(p&&p.catch)p.catch(()=>{});
-    const b=this.els[1];b.muted=true;const q=b.play();if(q&&q.then)q.then(()=>{b.pause();try{b.currentTime=0}catch(_){}b.muted=false}).catch(()=>{b.muted=false});this.loop(AMBP*1000);return true},
-  loop(ms){clearTimeout(this.tm);this.tm=setTimeout(()=>{if(!this.on)return;this.i^=1;const a=this.els[this.i];a.muted=false;try{a.currentTime=0}catch(_){}const p=a.play();if(p&&p.catch)p.catch(()=>{});this.loop(AMBP*1000)},ms)},
+    const b=this.els[1];b.muted=true;const q=b.play();if(q&&q.then)q.then(()=>{b.pause();try{b.currentTime=0}catch(_){}b.muted=false}).catch(()=>{b.muted=false});this.loop(this.per(kind));return true},
+  per(kind){return AMBPER[kind]||AMBP*1000},
+  loop(ms){clearTimeout(this.tm);this.tm=setTimeout(()=>{if(!this.on)return;this.i^=1;const a=this.els[this.i];a.muted=false;try{a.currentTime=0}catch(_){}const p=a.play();if(p&&p.catch)p.catch(()=>{});this.loop(this.per(this.kind))},ms)},
   stop(){this.on=false;clearTimeout(this.tm);for(const a of this.els){try{a.pause()}catch(_){}}}};
 function sound(kind){stopSound();if(!kind||kind=='none')return;AMB.prime();if(AMBURL[kind]&&AMB.start(kind)){SND={stop(){AMB.stop()}};return}
   const live=liveSound(kind);SND=live;ambPrep(kind).then(u=>{if(u&&SND===live&&S.focus&&S.sound===kind){try{live.stop()}catch(_){}keepAlive(false);if(AMB.start(kind))SND={stop(){AMB.stop()}}}})}
@@ -1411,7 +1414,18 @@ function brMuteUI(){$('#brMute').textContent=BR&&BR.mute?'🔇 Sound off':'🔊 
 $('#fcBreathe').onclick=brOpen;$('#brX').onclick=brClose;$('#brGo').onclick=brClose;
 $('#brMute').onclick=()=>{if(!BR)return;BR.mute=!BR.mute;S.brMute=BR.mute;save();if(BR.mute)stopSound();else sound('water');brMuteUI()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&BR)brClose()});
-AMBURL.water='sounds/water.m4a?v=3';AMBURL.waterfall='sounds/waterfall.m4a?v=3';
+AMBURL.water='sounds/water.m4a?v=3';
+/* own water sound, stored only on this device */
+async function myWLoad(){try{const b=await idbGet('myWater');if(!b){delete AMBPER.water;AMBURL.water='sounds/water.m4a?v=3';myWUI(null);return}const u=URL.createObjectURL(b);const a=new Audio();a.preload='metadata';a.src=u;
+  await new Promise(r=>{a.onloadedmetadata=r;a.onerror=r;setTimeout(r,4000)});const d=isFinite(a.duration)?a.duration:0;AMBURL.water=u;if(d>8)AMBPER.water=Math.max(5000,(d-2.4)*1000);else delete AMBPER.water;myWUI(b,d)}catch(_){}}
+function myWUI(b,d){const i=$('#myWInfo');if(!i)return;$('#myWTest').hidden=!b;$('#myWDel').hidden=!b;i.textContent=b?'Using '+(b.name||'your sound')+(d?' ('+Math.round(d/60)+' min)':'')+' as the Water sound on this device.':'Pick a sound file on this device to use as the Water sound in Focus and Breathe. It stays only on this device.'}
+$('#myWFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(f.size>80e6)return toast('That file is too big (over 80 MB)');toast('Saving your sound…');
+  const b=new Blob([f],{type:f.type||'audio/mpeg'});await idbPut('myWater',b);try{localStorage.setItem('goalTracker.myWName',f.name)}catch(_){}await myWLoad();const nm=localStorage.getItem('goalTracker.myWName');if(nm)$('#myWInfo').textContent=$('#myWInfo').textContent.replace('your sound',nm);
+  S.sound='water';save();toast('Your water sound is ready')});
+$('#myWTest').onclick=()=>{if(AMB.on&&AMB.kind=='water'&&!S.focus){AMB.stop();$('#myWTest').textContent='Play';return}AMB.prime();if(AMB.start('water'))$('#myWTest').textContent='Stop'};
+$('#myWDel').onclick=async()=>{await idbDel('myWater');try{localStorage.removeItem('goalTracker.myWName')}catch(_){}if(AMB.kind=='water')AMB.stop();$('#myWTest').textContent='Play';await myWLoad();toast('Back to the built-in water sound')};
+setTimeout(()=>myWLoad().then(()=>{const nm=localStorage.getItem('goalTracker.myWName');if(nm&&$('#myWInfo'))$('#myWInfo').textContent=$('#myWInfo').textContent.replace('your sound',nm)}),0);
+if(S.sound=='waterfall'){S.sound='water';save()}
 /* ===== full-page journal writer ===== */
 let jwWk=null,jwT=0;document.body.appendChild($('#jw'));
 function jwFit(){const o=$('#jw');if(!o.classList.contains('on'))return;const vv=window.visualViewport,h=vv?vv.height:innerHeight,top=vv?vv.offsetTop:0;o.style.height=h+'px';o.style.top=top+'px'}
